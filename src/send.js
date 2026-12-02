@@ -2,23 +2,24 @@
 const nodemailer = require('nodemailer');
 const { getSetting } = require('./db');
 
-function env(name) {
-  return process.env[name] || '';
+// Настройка берётся из админки (БД), fallback — переменная окружения.
+function cfg(key, envName) {
+  return getSetting(key) || (envName ? process.env[envName] : '') || '';
 }
 
 async function sendEmail({ pdfBuffer, filename, subject, text }) {
-  const host = env('SMTP_HOST');
-  const user = env('SMTP_USER');
-  const to = getSetting('manager_email') || env('MANAGER_EMAIL');
-  if (!host || !to) return { ok: false, error: 'SMTP/MANAGER_EMAIL не настроены' };
+  const host = cfg('smtp_host', 'SMTP_HOST');
+  const user = cfg('smtp_user', 'SMTP_USER');
+  const to = cfg('manager_email', 'MANAGER_EMAIL');
+  if (!host || !to) return { ok: false, error: 'SMTP/Email менеджера не настроены (админка → Цены и доставка)' };
   const transporter = nodemailer.createTransport({
     host,
-    port: Number(env('SMTP_PORT')) || 465,
-    secure: env('SMTP_SECURE') !== 'false',
-    auth: user ? { user, pass: env('SMTP_PASS') } : undefined,
+    port: Number(cfg('smtp_port', 'SMTP_PORT')) || 465,
+    secure: cfg('smtp_secure', 'SMTP_SECURE') !== 'false',
+    auth: user ? { user, pass: cfg('smtp_pass', 'SMTP_PASS') } : undefined,
   });
   await transporter.sendMail({
-    from: env('SMTP_FROM') || user,
+    from: cfg('smtp_from', 'SMTP_FROM') || user,
     to,
     subject,
     text,
@@ -28,8 +29,8 @@ async function sendEmail({ pdfBuffer, filename, subject, text }) {
 }
 
 async function sendTelegram({ pdfBuffer, filename, caption }) {
-  const token = env('TELEGRAM_BOT_TOKEN');
-  const chatId = getSetting('telegram_chat_id') || env('TELEGRAM_CHAT_ID');
+  const token = cfg('telegram_bot_token', 'TELEGRAM_BOT_TOKEN');
+  const chatId = cfg('telegram_chat_id', 'TELEGRAM_CHAT_ID');
   if (!token || !chatId) return { ok: false, error: 'Telegram бот/chat_id не настроены' };
   const form = new FormData();
   form.append('chat_id', chatId);
@@ -47,8 +48,8 @@ async function sendTelegram({ pdfBuffer, filename, caption }) {
 const MAX_API = 'https://botapi.max.ru';
 
 async function sendMax({ pdfBuffer, filename, caption }) {
-  const token = env('MAX_BOT_TOKEN');
-  const chatId = getSetting('max_chat_id') || env('MAX_CHAT_ID');
+  const token = cfg('max_bot_token', 'MAX_BOT_TOKEN');
+  const chatId = cfg('max_chat_id', 'MAX_CHAT_ID');
   if (!token || !chatId) return { ok: false, error: 'MAX бот/chat_id не настроены' };
 
   // 1. Получаем URL для загрузки файла

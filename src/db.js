@@ -56,6 +56,14 @@ const DEFAULT_SETTINGS = {
   manager_email: '',
   telegram_chat_id: '',
   max_chat_id: '',
+  smtp_host: '',
+  smtp_port: '465',
+  smtp_secure: 'true',
+  smtp_user: '',
+  smtp_pass: '',
+  smtp_from: '',
+  telegram_bot_token: '',
+  max_bot_token: '',
 };
 
 const getSettingStmt = db.prepare('SELECT value FROM settings WHERE key = ?');

@@ -77,7 +77,15 @@ async function sendOrder(btn){
 loadCatalog();`
 );
 
-// 5. Блок "Новинка": без хардкода цены/ключа mousse
+// 5. Блок «Новинка»: контент вправо + без хардкода цены/ключа mousse
+replaceOnce(
+  'padding:clamp(20px,4vw,48px) 14px 34px;text-align:center}',
+  'padding:clamp(20px,4vw,48px) clamp(16px,5vw,64px) 34px 14px;text-align:right}'
+);
+replaceOnce(
+  '.cover{width:min(340px,72%);margin:-10px auto 0;',
+  '.cover{width:min(340px,72%);margin:-10px 0 0 auto;'
+);
 replaceOnce('${money(unit(780))}', '${money(unit(m.items[0][2]))}');
 replaceOnce('data-k="mousse0"', 'data-k="${m.id}0"');
 replaceOnce('src="${IMG.mousse}"', 'src="${IMG[m.id]}"');

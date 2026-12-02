@@ -76,12 +76,34 @@ td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-s
       </div>
     </div>
     <div class="card">
-      <h2>Куда отправлять заказы</h2>
+      <h2>Куда отправлять заказы и прайс</h2>
       <label>Email менеджера</label><input id="s_manager_email">
-      <label>Telegram chat_id менеджера</label><input id="s_telegram_chat_id">
-      <label>MAX chat_id менеджера</label><input id="s_max_chat_id">
-      <p class="mut">SMTP и токены ботов задаются в файле .env на сервере.</p>
+      <div class="grid2">
+        <div><label>Telegram chat_id менеджера</label><input id="s_telegram_chat_id"></div>
+        <div><label>MAX chat_id менеджера</label><input id="s_max_chat_id"></div>
+      </div>
     </div>
+    <div class="card">
+      <h2>SMTP (отправка email)</h2>
+      <div class="grid2">
+        <div><label>SMTP хост</label><input id="s_smtp_host" placeholder="smtp.gmail.com"></div>
+        <div><label>Порт</label><input id="s_smtp_port" placeholder="465"></div>
+        <div><label>Логин</label><input id="s_smtp_user" autocomplete="off"></div>
+        <div><label>Пароль</label><input id="s_smtp_pass" type="password" autocomplete="new-password"></div>
+        <div><label>From (если отличается от логина)</label><input id="s_smtp_from"></div>
+        <div><label>SSL/TLS (true/false)</label><input id="s_smtp_secure" placeholder="true"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Telegram-бот</h2>
+      <label>Токен бота (от @BotFather)</label><input id="s_telegram_bot_token" autocomplete="off">
+      <p class="mut">Менеджер должен один раз написать боту /start — иначе бот не сможет ему отправить документ.</p>
+    </div>
+    <div class="card">
+      <h2>MAX-бот</h2>
+      <label>Токен бота</label><input id="s_max_bot_token" autocomplete="off">
+    </div>
+    <p class="mut">Значения из этого раздела имеют приоритет над переменными окружения из .env / стека Portainer.</p>
     <button class="primary" id="savesettings">Сохранить настройки</button>
     <div class="msg" id="setmsg"></div>
   </section>
@@ -199,12 +221,13 @@ $('#addcat').onclick=async()=>{
 };
 
 // ===== настройки =====
+const SETTING_KEYS=['rate_usd','rate_eur','tier_pct','tier_from_rub','manager_email','telegram_chat_id','max_chat_id','smtp_host','smtp_port','smtp_secure','smtp_user','smtp_pass','smtp_from','telegram_bot_token','max_bot_token'];
 async function loadSettings(){
   const {settings:s}=await api('/api/admin/settings');
-  for(const k of ['rate_usd','rate_eur','tier_pct','tier_from_rub','manager_email','telegram_chat_id','max_chat_id'])$('#s_'+k).value=s[k]||'';
+  for(const k of SETTING_KEYS)$('#s_'+k).value=s[k]||'';
 }
 $('#savesettings').onclick=async()=>{
-  const body={};for(const k of ['rate_usd','rate_eur','tier_pct','tier_from_rub','manager_email','telegram_chat_id','max_chat_id'])body[k]=$('#s_'+k).value;
+  const body={};for(const k of SETTING_KEYS)body[k]=$('#s_'+k).value;
   await api('/api/admin/settings',{method:'PUT',body});flash('setmsg','Сохранено');
 };
 
