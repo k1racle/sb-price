@@ -1,0 +1,101 @@
+// Отправка PDF менеджеру: email (SMTP), Telegram Bot API, MAX Bot API.
+const nodemailer = require('nodemailer');
+const { getSetting } = require('./db');
+
+function env(name) {
+  return process.env[name] || '';
+}
+
+async function sendEmail({ pdfBuffer, filename, subject, text }) {
+  const host = env('SMTP_HOST');
+  const user = env('SMTP_USER');
+  const to = getSetting('manager_email') || env('MANAGER_EMAIL');
+  if (!host || !to) return { ok: false, error: 'SMTP/MANAGER_EMAIL не настроены' };
+  const transporter = nodemailer.createTransport({
+    host,
+    port: Number(env('SMTP_PORT')) || 465,
+    secure: env('SMTP_SECURE') !== 'false',
+    auth: user ? { user, pass: env('SMTP_PASS') } : undefined,
+  });
+  await transporter.sendMail({
+    from: env('SMTP_FROM') || user,
+    to,
+    subject,
+    text,
+    attachments: [{ filename, content: pdfBuffer }],
+  });
+  return { ok: true };
+}
+
+async function sendTelegram({ pdfBuffer, filename, caption }) {
+  const token = env('TELEGRAM_BOT_TOKEN');
+  const chatId = getSetting('telegram_chat_id') || env('TELEGRAM_CHAT_ID');
+  if (!token || !chatId) return { ok: false, error: 'Telegram бот/chat_id не настроены' };
+  const form = new FormData();
+  form.append('chat_id', chatId);
+  form.append('caption', caption.slice(0, 1024));
+  form.append('document', new Blob([pdfBuffer], { type: 'application/pdf' }), filename);
+  const res = await fetch(`https://api.telegram.org/bot${token}/sendDocument`, {
+    method: 'POST',
+    body: form,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) return { ok: false, error: data.description || `HTTP ${res.status}` };
+  return { ok: true };
+}
+
+const MAX_API = 'https://botapi.max.ru';
+
+async function sendMax({ pdfBuffer, filename, caption }) {
+  const token = env('MAX_BOT_TOKEN');
+  const chatId = getSetting('max_chat_id') || env('MAX_CHAT_ID');
+  if (!token || !chatId) return { ok: false, error: 'MAX бот/chat_id не настроены' };
+
+  // 1. Получаем URL для загрузки файла
+  const up = await fetch(`${MAX_API}/uploads?type=file&access_token=${token}`, { method: 'POST' });
+  const upData = await up.json().catch(() => ({}));
+  if (!up.ok || !upData.url) return { ok: false, error: 'MAX uploads: ' + (upData.message || `HTTP ${up.status}`) };
+
+  // 2. Загружаем файл
+  const form = new FormData();
+  form.append('data', new Blob([pdfBuffer], { type: 'application/pdf' }), filename);
+  const upRes = await fetch(upData.url, { method: 'POST', body: form });
+  const upResData = await upRes.json().catch(() => ({}));
+  const fileToken = upResData.token || (upResData.result && upResData.result.token);
+  if (!upRes.ok || !fileToken) return { ok: false, error: 'MAX upload: ' + (upResData.message || `HTTP ${upRes.status}`) };
+
+  // 3. Отправляем сообщение с вложением
+  const msg = await fetch(`${MAX_API}/messages?chat_id=${encodeURIComponent(chatId)}&access_token=${token}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      text: caption,
+      attachments: [{ type: 'file', payload: { token: fileToken } }],
+    }),
+  });
+  const msgData = await msg.json().catch(() => ({}));
+  if (!msg.ok) return { ok: false, error: 'MAX message: ' + (msgData.message || `HTTP ${msg.status}`) };
+  return { ok: true };
+}
+
+// Шлёт во все настроенные каналы, возвращает результат по каждому.
+async function sendToManager({ pdfBuffer, filename, caption, subject }) {
+  const jobs = {
+    email: () => sendEmail({ pdfBuffer, filename, subject, text: caption }),
+    telegram: () => sendTelegram({ pdfBuffer, filename, caption }),
+    max: () => sendMax({ pdfBuffer, filename, caption }),
+  };
+  const results = {};
+  await Promise.all(
+    Object.entries(jobs).map(async ([name, fn]) => {
+      try {
+        results[name] = await fn();
+      } catch (e) {
+        results[name] = { ok: false, error: String(e.message || e) };
+      }
+    })
+  );
+  return results;
+}
+
+module.exports = { sendToManager, sendEmail, sendTelegram, sendMax };

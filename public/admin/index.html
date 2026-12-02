@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SARKISIAN — админка прайса</title>
+<style>
+:root{--bg:#121212;--ink:#f4f4f4;--mut:#9b9b9d;--line:#2e2e30;--soft:#1b1b1c;--acc:#a4c8f4;--err:#f28b82;--ok:#81c995}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,system-ui,Arial,sans-serif}
+h1{font-size:20px;letter-spacing:.4em;font-weight:600;margin:0}
+h2{font-size:17px;margin:0 0 12px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:6px;padding:7px 14px}
+button:hover{border-color:var(--acc)}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+button.danger{color:var(--err)}
+input,textarea,select{font:inherit;background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:7px 10px;width:100%}
+textarea{min-height:60px;resize:vertical}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 80px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.tabs button.on{background:var(--ink);color:var(--bg);font-weight:600}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.row{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.row input{flex:1}
+.row .price{max-width:110px}
+.row .sort{max-width:64px}
+.mut{color:var(--mut);font-size:13px}
+.ok{color:var(--ok)}.err{color:var(--err)}
+img.thumb{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.hidden{display:none}
+.msg{margin:10px 0;font-size:14px;min-height:20px}
+table{border-collapse:collapse;width:100%}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
+#login{max-width:340px;margin:15vh auto 0}
+</style>
+</head>
+<body>
+<div id="login" class="card hidden">
+  <h1>SARKISIAN</h1>
+  <p class="mut">Вход в админку прайса</p>
+  <label>Пароль</label>
+  <input type="password" id="pw" autocomplete="current-password">
+  <div class="msg" id="loginmsg"></div>
+  <button class="primary" id="loginbtn" style="width:100%">Войти</button>
+</div>
+
+<div class="wrap hidden" id="app">
+  <div class="top">
+    <h1>SARKISIAN <span class="mut" style="letter-spacing:0;font-size:13px">админка прайса</span></h1>
+    <button id="logout">Выйти</button>
+  </div>
+  <div class="tabs">
+    <button data-tab="catalog" class="on">Категории и товары</button>
+    <button data-tab="settings">Цены и доставка</button>
+    <button data-tab="orders">Заказы</button>
+    <button data-tab="send">Рассылка прайса</button>
+  </div>
+
+  <section id="tab-catalog">
+    <div id="cats"></div>
+    <button class="primary" id="addcat">+ Добавить категорию</button>
+    <div class="msg" id="catmsg"></div>
+  </section>
+
+  <section id="tab-settings" class="hidden">
+    <div class="card">
+      <h2>Курсы и скидки</h2>
+      <div class="grid2">
+        <div><label>Курс USD (₽)</label><input id="s_rate_usd"></div>
+        <div><label>Курс EUR (₽)</label><input id="s_rate_eur"></div>
+        <div><label>Скидки по уровням, % (через запятую)</label><input id="s_tier_pct"></div>
+        <div><label>Пороги сумм в ₽ (через запятую)</label><input id="s_tier_from_rub"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Куда отправлять заказы</h2>
+      <label>Email менеджера</label><input id="s_manager_email">
+      <label>Telegram chat_id менеджера</label><input id="s_telegram_chat_id">
+      <label>MAX chat_id менеджера</label><input id="s_max_chat_id">
+      <p class="mut">SMTP и токены ботов задаются в файле .env на сервере.</p>
+    </div>
+    <button class="primary" id="savesettings">Сохранить настройки</button>
+    <div class="msg" id="setmsg"></div>
+  </section>
+
+  <section id="tab-orders" class="hidden">
+    <div class="card"><h2>Последние заказы</h2><div id="orders"></div></div>
+  </section>
+
+  <section id="tab-send" class="hidden">
+    <div class="card">
+      <h2>Разослать полный прайс менеджеру</h2>
+      <div class="grid2">
+        <div><label>Язык</label><select id="send_lang"><option value="ru">Русский</option><option value="en">English</option></select></div>
+        <div><label>Валюта</label><select id="send_cur"><option value="USD">USD</option><option value="EUR">EUR</option></select></div>
+      </div>
+      <div style="margin-top:12px"><button class="primary" id="sendprice">Сформировать PDF и отправить</button></div>
+      <div class="msg" id="sendmsg"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const api=async(url,opt={})=>{
+  if(opt.body&&typeof opt.body!=='string'&&!(opt.body instanceof FormData)){opt.body=JSON.stringify(opt.body);opt.headers={'Content-Type':'application/json',...(opt.headers||{})}}
+  const r=await fetch(url,opt);
+  if(r.status===401){showLogin();throw new Error('unauthorized')}
+  return r.json();
+};
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+function showLogin(){$('#login').classList.remove('hidden');$('#app').classList.add('hidden')}
+function showApp(){$('#login').classList.add('hidden');$('#app').classList.remove('hidden');loadCatalog();loadSettings()}
+
+$('#loginbtn').onclick=async()=>{
+  const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#pw').value})});
+  if(r.ok){showApp()}else{$('#loginmsg').innerHTML='<span class="err">Неверный пароль</span>'}
+};
+$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#loginbtn').click()});
+$('#logout').onclick=async()=>{await fetch('/api/admin/logout',{method:'POST'});showLogin()};
+
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+  $('#tab-'+b.dataset.tab).classList.remove('hidden');
+  if(b.dataset.tab==='orders')loadOrders();
+});
+
+// ===== каталог =====
+async function loadCatalog(){
+  const {categories}=await api('/api/admin/catalog');
+  $('#cats').innerHTML=categories.map(c=>`
+  <div class="card" data-cat="${c.id}">
+    <div style="display:flex;gap:12px;align-items:flex-start">
+      <img class="thumb" src="${c.image||''}" onerror="this.style.visibility='hidden'">
+      <div style="flex:1">
+        <div class="grid2">
+          <div><label>Название (RU)</label><input data-f="title_ru" value="${esc(c.title.ru)}"></div>
+          <div><label>Название (EN)</label><input data-f="title_en" value="${esc(c.title.en)}"></div>
+        </div>
+        <div class="grid2">
+          <div><label>Описание (RU)</label><textarea data-f="desc_ru">${esc(c.desc.ru)}</textarea></div>
+          <div><label>Описание (EN)</label><textarea data-f="desc_en">${esc(c.desc.en)}</textarea></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
+          <button data-act="savecat">Сохранить</button>
+          <label style="margin:0"><input type="file" accept="image/*" data-act="img" style="display:none"><span class="mut" style="border:1px solid var(--line);border-radius:6px;padding:7px 14px;cursor:pointer">Картинка…</span></label>
+          <button class="danger" data-act="delcat">Удалить категорию</button>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <div class="mut" style="display:flex;gap:8px"><span style="flex:2">Товар (RU)</span><span style="flex:2">Товар (EN)</span><span style="max-width:110px">Цена ₽</span><span style="max-width:64px"></span><span style="max-width:64px"></span></div>
+      ${c.items.map(it=>`
+      <div class="row" data-item="${it.id}">
+        <input style="flex:2" data-f="name_ru" value="${esc(it.name.ru)}">
+        <input style="flex:2" data-f="name_en" value="${esc(it.name.en)}">
+        <input class="price" data-f="price_rub" value="${it.priceRub}">
+        <button data-act="saveitem">✓</button>
+        <button class="danger" data-act="delitem">×</button>
+      </div>`).join('')}
+      <div class="row" data-newitem>
+        <input style="flex:2" data-f="name_ru" placeholder="Новый товар (RU)">
+        <input style="flex:2" data-f="name_en" placeholder="Name (EN)">
+        <input class="price" data-f="price_rub" placeholder="Цена ₽">
+        <button data-act="additem">+</button><span style="max-width:64px"></span>
+      </div>
+    </div>
+  </div>`).join('');
+}
+
+$('#cats').addEventListener('click',async e=>{
+  const btn=e.target.closest('button');if(!btn)return;
+  const card=btn.closest('[data-cat]');const catId=card.dataset.cat;
+  const act=btn.dataset.act;
+  const fields=el=>{const o={};el.querySelectorAll('[data-f]').forEach(i=>o[i.dataset.f]=i.value);return o};
+  try{
+    if(act==='savecat'){await api('/api/admin/categories/'+catId,{method:'PUT',body:fields(card)});flash('catmsg','Сохранено')}
+    if(act==='delcat'){if(!confirm('Удалить категорию со всеми товарами?'))return;await api('/api/admin/categories/'+catId,{method:'DELETE'});loadCatalog()}
+    if(act==='saveitem'){const row=btn.closest('[data-item]');await api('/api/admin/items/'+row.dataset.item,{method:'PUT',body:fields(row)});flash('catmsg','Сохранено')}
+    if(act==='delitem'){const row=btn.closest('[data-item]');await api('/api/admin/items/'+row.dataset.item,{method:'DELETE'});loadCatalog()}
+    if(act==='additem'){const row=btn.closest('[data-newitem]');const f=fields(row);f.category_id=catId;await api('/api/admin/items',{method:'POST',body:f});loadCatalog()}
+  }catch(err){if(err.message!=='unauthorized')flash('catmsg','Ошибка: '+err.message,true)}
+});
+$('#cats').addEventListener('change',async e=>{
+  const inp=e.target.closest('input[type=file][data-act="img"]');if(!inp||!inp.files[0])return;
+  const catId=inp.closest('[data-cat]').dataset.cat;
+  const fd=new FormData();fd.append('image',inp.files[0]);
+  await api('/api/admin/categories/'+catId+'/image',{method:'POST',body:fd});
+  loadCatalog();
+});
+$('#addcat').onclick=async()=>{
+  const t=prompt('Название категории (RU):');if(!t)return;
+  await api('/api/admin/categories',{method:'POST',body:{title_ru:t}});loadCatalog();
+};
+
+// ===== настройки =====
+async function loadSettings(){
+  const {settings:s}=await api('/api/admin/settings');
+  for(const k of ['rate_usd','rate_eur','tier_pct','tier_from_rub','manager_email','telegram_chat_id','max_chat_id'])$('#s_'+k).value=s[k]||'';
+}
+$('#savesettings').onclick=async()=>{
+  const body={};for(const k of ['rate_usd','rate_eur','tier_pct','tier_from_rub','manager_email','telegram_chat_id','max_chat_id'])body[k]=$('#s_'+k).value;
+  await api('/api/admin/settings',{method:'PUT',body});flash('setmsg','Сохранено');
+};
+
+// ===== заказы =====
+async function loadOrders(){
+  const {orders}=await api('/api/admin/orders');
+  $('#orders').innerHTML=orders.length?`<table><tr><th>#</th><th>Дата</th><th>Валюта</th><th>Доставка</th></tr>${orders.map(o=>`
+    <tr><td>${o.id}</td><td>${new Date(o.created_at).toLocaleString('ru-RU')}</td><td>${o.currency}</td>
+    <td>${Object.entries(o.results).map(([ch,r])=>`<span class="${r.ok?'ok':'err'}">${ch}: ${r.ok?'OK':esc(r.error)}</span>`).join(' · ')}</td></tr>`).join('')}</table>`
+  :'<p class="mut">Заказов пока нет.</p>';
+}
+
+// ===== рассылка =====
+$('#sendprice').onclick=async()=>{
+  $('#sendmsg').textContent='Формируем PDF и отправляем…';
+  try{
+    const r=await api('/api/admin/send-price',{method:'POST',body:{lang:$('#send_lang').value,currency:$('#send_cur').value}});
+    $('#sendmsg').innerHTML=Object.entries(r.results).map(([ch,res])=>`<span class="${res.ok?'ok':'err'}">${ch}: ${res.ok?'отправлено':esc(res.error)}</span>`).join('<br>');
+  }catch(e){if(e.message!=='unauthorized')$('#sendmsg').innerHTML='<span class="err">Ошибка: '+esc(e.message)+'</span>'}
+};
+
+function flash(id,text,isErr){$('#'+id).innerHTML=`<span class="${isErr?'err':'ok'}">${esc(text)}</span>`;setTimeout(()=>$('#'+id).textContent='',3000)}
+
+// авто-вход по cookie
+fetch('/api/admin/settings').then(r=>{if(r.ok)showApp();else showLogin()}).catch(showLogin);
+</script>
+</body>
+</html>

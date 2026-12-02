@@ -1,0 +1,97 @@
+const path = require('node:path');
+const fs = require('node:fs');
+const { DatabaseSync } = require('node:sqlite');
+
+const DATA_DIR = path.join(__dirname, '..', 'data');
+const DB_PATH = path.join(DATA_DIR, 'app.db');
+
+fs.mkdirSync(DATA_DIR, { recursive: true });
+
+const db = new DatabaseSync(DB_PATH);
+
+db.exec(`
+CREATE TABLE IF NOT EXISTS categories (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug TEXT NOT NULL UNIQUE,
+  sort INTEGER NOT NULL DEFAULT 0,
+  title_en TEXT NOT NULL DEFAULT '',
+  title_ru TEXT NOT NULL DEFAULT '',
+  desc_en TEXT NOT NULL DEFAULT '',
+  desc_ru TEXT NOT NULL DEFAULT '',
+  image TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS items (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  category_id INTEGER NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
+  sort INTEGER NOT NULL DEFAULT 0,
+  name_en TEXT NOT NULL DEFAULT '',
+  name_ru TEXT NOT NULL DEFAULT '',
+  price_rub REAL NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_items_cat ON items(category_id);
+CREATE TABLE IF NOT EXISTS settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  token TEXT PRIMARY KEY,
+  created_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS orders (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at INTEGER NOT NULL,
+  lang TEXT NOT NULL DEFAULT 'ru',
+  currency TEXT NOT NULL DEFAULT 'USD',
+  payload TEXT NOT NULL DEFAULT '{}',
+  pdf_path TEXT NOT NULL DEFAULT '',
+  results TEXT NOT NULL DEFAULT '{}'
+);
+`);
+
+const DEFAULT_SETTINGS = {
+  rate_usd: '80',
+  rate_eur: '90',
+  tier_pct: '15,25,35,40',
+  tier_from_rub: '30000,100000,300000,500000',
+  manager_email: '',
+  telegram_chat_id: '',
+  max_chat_id: '',
+};
+
+const getSettingStmt = db.prepare('SELECT value FROM settings WHERE key = ?');
+const setSettingStmt = db.prepare(
+  'INSERT INTO settings(key, value) VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value'
+);
+
+function getSetting(key) {
+  const row = getSettingStmt.get(key);
+  if (row) return row.value;
+  return DEFAULT_SETTINGS[key] ?? '';
+}
+
+function setSetting(key, value) {
+  setSettingStmt.run(key, String(value));
+}
+
+function getSettings() {
+  const out = { ...DEFAULT_SETTINGS };
+  for (const row of db.prepare('SELECT key, value FROM settings').all()) out[row.key] = row.value;
+  return out;
+}
+
+function getCatalog() {
+  const cats = db.prepare('SELECT * FROM categories ORDER BY sort, id').all();
+  const items = db.prepare('SELECT * FROM items ORDER BY sort, id').all();
+  return cats.map((c) => ({
+    id: c.id,
+    slug: c.slug,
+    title: { en: c.title_en, ru: c.title_ru },
+    desc: { en: c.desc_en, ru: c.desc_ru },
+    image: c.image ? '/uploads/' + c.image : '',
+    items: items
+      .filter((i) => i.category_id === c.id)
+      .map((i) => ({ id: i.id, name: { en: i.name_en, ru: i.name_ru }, priceRub: i.price_rub })),
+  }));
+}
+
+module.exports = { db, getSetting, setSetting, getSettings, getCatalog, DEFAULT_SETTINGS, DATA_DIR };
