@@ -36,7 +36,7 @@ function buildPricing(d){
  RATE=d.rates;TIER_PCT=d.tierPct;TIER_FROM=d.tierFrom;P={};
  for(const c of d.categories)for(const it of c.items){
   const rub=it.priceRub;if(P[rub])continue;
-  P[rub]=['USD','EUR'].map(cu=>[round2(rub/RATE[cu]),...TIER_PCT.map(p=>round2(rub*(1-p/100)/RATE[cu]))]);
+  P[rub]=['USD','EUR','RUB'].map(cu=>[round2(rub/RATE[cu]),...TIER_PCT.map(p=>round2(rub*(1-p/100)/RATE[cu]))]);
  }
 }`
 );
@@ -123,6 +123,36 @@ replaceOnce(
 replaceOnce(
   "else if(t.id==='bk')renderCart();",
   "else if(t.id==='bk')renderCart();\n else if(t.id==='send')sendOrder(t);"
+);
+
+// 11. Валюта RUB: кнопка в гейте + индекс валюты
+replaceOnce(
+  '<button class="big" data-cur="EUR">EUR · €</button>',
+  '<button class="big" data-cur="EUR">EUR · €</button>\n    <button class="big" data-cur="RUB">RUB · ₽</button>'
+);
+replaceOnce(
+  "const ci=()=>cur==='USD'?0:1",
+  "const ci=()=>({USD:0,EUR:1,RUB:2})[cur]"
+);
+
+// 12. Шрифты: Mont (текст) + заголовки Intro/Mont
+replaceOnce(
+  ':root{color-scheme:dark',
+  `@font-face{font-family:Mont;src:url(/fonts/Mont-ExtraLightDEMO.otf) format('opentype');font-weight:100 500}
+@font-face{font-family:Mont;src:url(/fonts/Mont-HeavyDEMO.otf) format('opentype');font-weight:600 900}
+/* Купленный Intro: положите файлы в public/fonts и раскомментируйте
+@font-face{font-family:Intro;src:url(/fonts/Intro-Bold.woff2);font-weight:700}
+@font-face{font-family:Intro;src:url(/fonts/Intro-Black.woff2);font-weight:800 900}
+*/
+:root{color-scheme:dark`
+);
+replaceOnce(
+  'font:400 16px/1.55 Inter,system-ui,Arial,sans-serif',
+  'font:400 16px/1.55 Mont,Inter,system-ui,Arial,sans-serif'
+);
+replaceOnce(
+  '.h2{font-weight:800;',
+  ".h2{font-family:Intro,Mont,Unbounded,Inter,sans-serif;font-weight:800;"
 );
 
 fs.writeFileSync(OUT, html);

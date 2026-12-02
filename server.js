@@ -68,7 +68,7 @@ app.get('/api/catalog', (req, res) => {
 app.post('/api/order', async (req, res) => {
   try {
     const { lang = 'ru', currency = 'USD', contact = {}, items = [] } = req.body || {};
-    if (!['USD', 'EUR'].includes(currency)) return res.status(400).json({ ok: false, error: 'bad currency' });
+    if (!['USD', 'EUR', 'RUB'].includes(currency)) return res.status(400).json({ ok: false, error: 'bad currency' });
     const name = str(contact.name);
     const email = str(contact.email);
     const phone = str(contact.phone);
@@ -246,7 +246,7 @@ app.get('/api/admin/orders', requireAuth, (req, res) => {
 app.post('/api/admin/send-price', requireAuth, async (req, res) => {
   try {
     const { lang = 'ru', currency = 'USD' } = req.body || {};
-    if (!['USD', 'EUR'].includes(currency)) return res.status(400).json({ ok: false, error: 'bad currency' });
+    if (!['USD', 'EUR', 'RUB'].includes(currency)) return res.status(400).json({ ok: false, error: 'bad currency' });
     const pricing = getPricing();
     const pdfBuffer = await generatePricePdf({ catalog: getCatalog(), pricing, lang, currency });
     const filename = `SARKISIAN-price-${currency}.pdf`;

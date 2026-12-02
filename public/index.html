@@ -6,16 +6,22 @@
 <title>SARKISIAN — commercial offer</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Unbounded:wght@800&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Mont;src:url(/fonts/Mont-ExtraLightDEMO.otf) format('opentype');font-weight:100 500}
+@font-face{font-family:Mont;src:url(/fonts/Mont-HeavyDEMO.otf) format('opentype');font-weight:600 900}
+/* Купленный Intro: положите файлы в public/fonts и раскомментируйте
+@font-face{font-family:Intro;src:url(/fonts/Intro-Bold.woff2);font-weight:700}
+@font-face{font-family:Intro;src:url(/fonts/Intro-Black.woff2);font-weight:800 900}
+*/
 :root{color-scheme:dark;--bg:#121212;--ink:#f4f4f4;--mut:#9b9b9d;--line:#2e2e30;--soft:#1b1b1c;--btn:#f4f4f4;--btnt:#121212;--blue:#a4c8f4;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .card,.sheet{--bg:#ededed;--ink:#111;--mut:#67676a;--line:#a9a9ac;--soft:#dcdcdf;--btn:#111;--btnt:#fff;background-color:var(--bg);background-image:var(--grain);color:var(--ink)}
 *{box-sizing:border-box}html{scroll-padding-top:12px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Mont,Inter,system-ui,Arial,sans-serif}
 h1,h2,h3,p{margin:0}button{font:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .logo{font-weight:400;letter-spacing:.55em;font-size:clamp(28px,7vw,56px);text-indent:.55em}
 .logo small{display:block;font-size:.2em;letter-spacing:.5em;margin-top:.5em}
 .ser{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500}
 .wm{font-family:Unbounded,Inter,sans-serif;font-weight:800;line-height:.95;white-space:nowrap}
-.h2{font-weight:800;font-size:clamp(40px,8.4vw,112px);letter-spacing:-.055em;line-height:.9;overflow-wrap:break-word}
+.h2{font-family:Intro,Mont,Unbounded,Inter,sans-serif;font-weight:800;font-size:clamp(40px,8.4vw,112px);letter-spacing:-.055em;line-height:.9;overflow-wrap:break-word}
 .gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;padding:24px}
 .gate[hidden]{display:none}
 .choices{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
@@ -120,6 +126,7 @@ body{padding-bottom:120px!important}
   <div class="choices">
     <button class="big" data-cur="USD">USD · $</button>
     <button class="big" data-cur="EUR">EUR · €</button>
+    <button class="big" data-cur="RUB">RUB · ₽</button>
   </div>
 </div>
 
@@ -153,7 +160,7 @@ function buildPricing(d){
  RATE=d.rates;TIER_PCT=d.tierPct;TIER_FROM=d.tierFrom;P={};
  for(const c of d.categories)for(const it of c.items){
   const rub=it.priceRub;if(P[rub])continue;
-  P[rub]=['USD','EUR'].map(cu=>[round2(rub/RATE[cu]),...TIER_PCT.map(p=>round2(rub*(1-p/100)/RATE[cu]))]);
+  P[rub]=['USD','EUR','RUB'].map(cu=>[round2(rub/RATE[cu]),...TIER_PCT.map(p=>round2(rub*(1-p/100)/RATE[cu]))]);
  }
 }
 
@@ -212,7 +219,7 @@ async function sendOrder(btn){
 loadCatalog();
 const $=s=>document.querySelector(s),tr=k=>T[lang][k];
 const money=v=>new Intl.NumberFormat(LOCALE[lang],{style:'currency',currency:cur,minimumFractionDigits:0,maximumFractionDigits:2}).format(v);
-const ci=()=>cur==='USD'?0:1,pk=(rub,k)=>P[rub][ci()][k+1],unit=rub=>pk(rub,-1);
+const ci=()=>({USD:0,EUR:1,RUB:2})[cur],pk=(rub,k)=>P[rub][ci()][k+1],unit=rub=>pk(rub,-1);
 const nm=i=>i[lang==='ru'?1:0];
 const flat=()=>CATS.flatMap(c=>c.items.map((it,i)=>({key:c.id+i,iid:it[3],name:nm(it),rub:it[2],p:unit(it[2])})));
 function tier(sub){let k=-1;TIER_FROM[cur].forEach((v,i)=>{if(sub>=v)k=i});return k}

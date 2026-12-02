@@ -7,9 +7,9 @@ function getPricing() {
   const s = getSettings();
   const tierPct = s.tier_pct.split(',').map((x) => Number(x.trim())).filter((x) => !isNaN(x));
   const tierFromRub = s.tier_from_rub.split(',').map((x) => Number(x.trim())).filter((x) => !isNaN(x));
-  const rates = { USD: Number(s.rate_usd) || 80, EUR: Number(s.rate_eur) || 90 };
+  const rates = { USD: Number(s.rate_usd) || 80, EUR: Number(s.rate_eur) || 90, RUB: 1 };
   const tierFrom = {};
-  for (const cur of ['USD', 'EUR']) {
+  for (const cur of ['USD', 'EUR', 'RUB']) {
     tierFrom[cur] = tierFromRub.map((v) => Math.ceil(v / rates[cur]));
   }
   return { rates, tierPct, tierFromRub, tierFrom };
