@@ -23,6 +23,13 @@ services:
     volumes:
       - sb-data:/app/data
       - sb-uploads:/app/public/uploads
+    networks:
+      - default
+      - web
+
+networks:
+  web:
+    external: true
 
 volumes:
   sb-data:

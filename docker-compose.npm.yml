@@ -12,10 +12,10 @@ services:
       - npm-letsencrypt:/etc/letsencrypt
     networks:
       - default
-      - sb-price_default
+      - web
 
 networks:
-  sb-price_default:
+  web:
     external: true
 
 volumes:
