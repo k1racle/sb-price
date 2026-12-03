@@ -116,12 +116,13 @@ replaceOnce(
 // 9. Кнопки документа заказа: «Отправить менеджеру» с иконками; копирование и скачивание убраны
 const ICO = {
   send: '<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:7px" fill="currentColor"><path d="M2.7 21.3 23 12 2.7 2.7 2 10l14 2-14 2z"/></svg>',
+  dl: '<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:7px" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
   print: '<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:7px" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',
   back: '<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:7px" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg>',
 };
 replaceOnce(
   '<div class="acts"><button class="btn" id="cp">${tr(\'copy\')}</button><button class="btn alt" id="dl">${tr(\'dl\')}</button><button class="btn alt" id="pr">${tr(\'print\')}</button><button class="btn alt" id="bk">${tr(\'back\')}</button></div>',
-  `<div class="acts"><button class="btn" id="send">${ICO.send}\${tr('send')}</button><button class="btn alt" id="pr">${ICO.print}\${tr('print')}</button><button class="btn alt" id="bk">${ICO.back}\${tr('back')}</button></div>`
+  `<div class="acts"><button class="btn" id="send">${ICO.send}\${tr('send')}</button><button class="btn alt" id="dl">${ICO.dl}\${tr('dl')}</button><button class="btn alt" id="pr">${ICO.print}\${tr('print')}</button><button class="btn alt" id="bk">${ICO.back}\${tr('back')}</button></div>`
 );
 // (статусная строка под попапом убрана — результат показывает сама кнопка)
 
@@ -131,7 +132,38 @@ replaceOnce(
   "else if(t.id==='bk')renderCart();\n else if(t.id==='send')sendOrder(t);"
 );
 
-// 10a. (удалено: скачивание PDF по кнопке убрано, осталась только печать)
+// 10a. Скачивание PDF заказа
+replaceOnce(
+  "else if(t.id==='dl'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#sheet').dataset.text],{type:'text/plain'}));a.download='SARKISIAN-order.txt';a.click()}",
+  "else if(t.id==='dl')downloadPdf(t);"
+);
+replaceOnce(
+  'async function sendOrder(btn){',
+  `async function downloadPdf(btn){
+ if(!lastOrder)return;
+ btn.disabled=true;
+ try{
+  const items=calc().lines.map(l=>({id:l.iid,qty:l.q}));
+  const r=await fetch('/api/order-pdf',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({lang,currency:cur,contact:lastOrder.contact,items})});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const b=await r.blob();
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='SARKISIAN-order.pdf';a.click();
+ }catch(e){alert(e.message)}
+ btn.disabled=false;
+}
+async function sendOrder(btn){`
+);
+
+// 10b. Плитки категорий: без серой плашки, чёрное название поверх низа изображения
+replaceOnce(
+  '<span class="cap"><b>${c.t[lang]}</b><i>${c.items.length} ${tr(\'pos\')} · ${tr(\'from\')} ${money(Math.min(...c.items.map(it=>unit(it[2]))))}</i></span>',
+  '<span class="cap"><b>${c.t[lang]}</b></span>'
+);
+replaceOnce(
+  '.cap{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(40,40,40,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;border-radius:4px;padding:10px 12px;font-size:14px;line-height:1.3}',
+  '.cap{position:absolute;left:12px;right:12px;bottom:16px;color:#111;padding:0;font-size:15px;line-height:1.25;text-align:center}'
+);
 
 // 11. Валюта RUB: кнопка в гейте + индекс валюты
 replaceOnce(
@@ -223,6 +255,7 @@ replaceOnce(
   "T.en.send='Send to manager';T.ru.send='Отправить менеджеру';",
   `T.en.send='Send to manager';T.ru.send='Отправить менеджеру';
 T.en.sent='Sent!';T.ru.sent='Отправлено!';
+T.en.dl='Download PDF';T.ru.dl='Скачать PDF';
 T.en.print='Print';T.ru.print='Печать';
 T.en.subT='Stay in touch';T.ru.subT='Будьте в курсе';
 T.en.subN='New products and wholesale offers — first in your inbox.';T.ru.subN='Новинки и оптовые предложения — первыми на вашей почте.';
