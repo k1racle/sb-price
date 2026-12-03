@@ -154,6 +154,14 @@ replaceOnce(
   '.h2{font-weight:800;',
   ".h2{font-family:Intro,Mont,Unbounded,Inter,sans-serif;font-weight:800;"
 );
+replaceOnce(
+  '.wm{font-family:Unbounded,Inter,sans-serif;',
+  '.wm{font-family:Intro,Mont,Unbounded,Inter,sans-serif;'
+);
+replaceOnce(
+  '.logo{font-weight:400;',
+  '.logo{font-family:Intro,Mont,Unbounded,Inter,sans-serif;font-weight:400;'
+);
 
 // 13. Виджет подписки: CSS
 replaceOnce(
