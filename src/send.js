@@ -66,18 +66,27 @@ async function sendMax({ pdfBuffer, filename, caption }) {
   const fileToken = upResData.token || (upResData.result && upResData.result.token);
   if (!upRes.ok || !fileToken) return { ok: false, error: 'MAX upload: ' + (upResData.message || `HTTP ${upRes.status}`) };
 
-  // 3. Отправляем сообщение с вложением
-  const msg = await fetch(`${MAX_API}/messages?chat_id=${encodeURIComponent(chatId)}`, {
-    method: 'POST',
-    headers: { ...auth, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      text: caption,
-      attachments: [{ type: 'file', payload: { token: fileToken } }],
-    }),
+  // 3. Отправляем сообщение с вложением.
+  // MAX обрабатывает файл асинхронно: пока не готов, API отвечает
+  // errors.process.attachment.file.not.processed — повторяем с паузой.
+  const body = JSON.stringify({
+    text: caption,
+    attachments: [{ type: 'file', payload: { token: fileToken } }],
   });
-  const msgData = await msg.json().catch(() => ({}));
-  if (!msg.ok) return { ok: false, error: 'MAX message: ' + (msgData.message || `HTTP ${msg.status}`) };
-  return { ok: true };
+  let lastErr = '';
+  for (let attempt = 0; attempt < 6; attempt++) {
+    if (attempt) await new Promise((r) => setTimeout(r, 1500));
+    const msg = await fetch(`${MAX_API}/messages?chat_id=${encodeURIComponent(chatId)}`, {
+      method: 'POST',
+      headers: { ...auth, 'Content-Type': 'application/json' },
+      body,
+    });
+    const msgData = await msg.json().catch(() => ({}));
+    if (msg.ok) return { ok: true };
+    lastErr = msgData.message || `HTTP ${msg.status}`;
+    if (!String(lastErr).includes('not.processed')) break;
+  }
+  return { ok: false, error: 'MAX message: ' + lastErr };
 }
 
 // Тестовые текстовые сообщения (проверка настроек из админки)
