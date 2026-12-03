@@ -67,15 +67,28 @@ function maskProxy(p) {
   }
 }
 
+// Конфигурация сайта: какие языки и валюты доступны (для раздельных RU/EN-развёртываний)
+function siteConfig() {
+  const allLangs = ['en', 'ru'], allCurs = ['USD', 'EUR', 'RUB'];
+  const pick = (env, allowed) => {
+    const list = (process.env[env] || '').split(',').map((s) => s.trim()).filter((x) => allowed.includes(x));
+    return list.length ? list : allowed;
+  };
+  return { langs: pick('SITE_LANGS', allLangs), currencies: pick('SITE_CURRENCIES', allCurs) };
+}
+
 // --- публичное API ---
 app.get('/api/catalog', (req, res) => {
   const pricing = getPricing();
+  const cfgSite = siteConfig();
   res.json({
     categories: getCatalog(),
     rates: pricing.rates,
     tierPct: pricing.tierPct,
     tierFromRub: pricing.tierFromRub,
     tierFrom: pricing.tierFrom,
+    langs: cfgSite.langs,
+    currencies: cfgSite.currencies,
     social: {
       telegram: getSetting('soc_telegram'),
       facebook: getSetting('soc_facebook'),
@@ -90,8 +103,8 @@ app.get('/api/catalog', (req, res) => {
 
 app.post('/api/order', async (req, res) => {
   try {
-    const { lang = 'ru', currency = 'USD', contact = {}, items = [] } = req.body || {};
-    if (!['USD', 'EUR', 'RUB'].includes(currency)) return res.status(400).json({ ok: false, error: 'bad currency' });
+    const { lang = siteConfig().langs[0], currency = siteConfig().currencies[0], contact = {}, items = [] } = req.body || {};
+    if (!siteConfig().currencies.includes(currency)) return res.status(400).json({ ok: false, error: 'bad currency' });
     const name = str(contact.name);
     const email = str(contact.email);
     const phone = str(contact.phone);
@@ -337,8 +350,8 @@ app.get('/api/admin/subscribers', requireAuth, (req, res) => {
 
 app.post('/api/admin/send-price', requireAuth, async (req, res) => {
   try {
-    const { lang = 'ru', currency = 'USD' } = req.body || {};
-    if (!['USD', 'EUR', 'RUB'].includes(currency)) return res.status(400).json({ ok: false, error: 'bad currency' });
+    const { lang = siteConfig().langs[0], currency = siteConfig().currencies[0] } = req.body || {};
+    if (!siteConfig().currencies.includes(currency)) return res.status(400).json({ ok: false, error: 'bad currency' });
     const pricing = getPricing();
     const pdfBuffer = await generatePricePdf({ catalog: getCatalog(), pricing, lang, currency });
     const filename = `SARKISIAN-price-${currency}.pdf`;

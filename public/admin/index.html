@@ -318,6 +318,12 @@ function flash(id,text,isErr){$('#'+id).innerHTML=`<span class="${isErr?'err':'o
 
 // авто-вход по cookie
 fetch('/api/admin/settings').then(r=>{if(r.ok)showApp();else showLogin()}).catch(showLogin);
+
+// языки/валюты сайта — из конфига
+fetch('/api/catalog').then(r=>r.json()).then(d=>{
+  if(d.langs)$('#send_lang').innerHTML=d.langs.map(l=>'<option value="'+l+'">'+(l==='ru'?'Русский':'English')+'</option>').join('');
+  if(d.currencies)$('#send_cur').innerHTML=d.currencies.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+}).catch(()=>{});
 </script>
 </body>
 </html>

@@ -54,7 +54,7 @@ h1,h2,h3,p{margin:0}button{font:inherit;cursor:pointer}:focus-visible{outline:2p
 .feat{position:relative;margin:6px 0;border-radius:6px;overflow:hidden;background:#161616 center/cover;padding:clamp(20px,4vw,48px) clamp(16px,5vw,64px) 34px 14px;text-align:right}
 .feat:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
 .feat>*{position:relative}.feat .h2{text-align:left;font-size:clamp(48px,10vw,130px)}
-.cover{width:min(340px,72%);margin:-10px 0 0 auto;background:#fff;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.6)}.cover img{display:block;width:100%}
+.cover{width:min(280px,60%);margin:10px 0 0 auto;background:#fff;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.6)}.cover img{display:block;width:100%}
 .fc{margin-top:18px;font-weight:500}.addp{margin-top:10px;background:none;border:0;color:#fff;font-weight:600;font-size:16px;text-decoration:underline}
 .cat{margin-top:6px;border-radius:6px;padding:clamp(18px,3vw,40px)}
 .ch{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start}
@@ -108,7 +108,7 @@ th,td{padding:8px 6px;border-bottom:1px dotted var(--line);text-align:left}th:no
 .soc{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .15s}
 .soc:hover{transform:translateY(-2px)}
 .soc svg{width:20px;height:20px}
-@media(max-width:760px){#subw{bottom:110px}}
+@media(max-width:760px){#subw{bottom:16px}}
 @media print{body{background:#fff}body>*:not(#doc-print){display:none!important}#doc-print{display:block!important;--ink:#000;--bg:#fff;--line:#ccc;--mut:#555;color:#000}}
 #doc-print{display:none}
 
@@ -138,19 +138,12 @@ body{padding-bottom:120px!important}
 <div class="gate" id="g1">
   <div class="logo">SARKISIAN<small id="g1s">from master to masters</small></div>
   <p style="margin:0;color:var(--mut)">Choose language · Выберите язык</p>
-  <div class="choices">
-    <button class="big" data-lang="en">English</button>
-    <button class="big" data-lang="ru">Русский</button>
-  </div>
+  <div class="choices" id="langs"><button class="big" data-lang="en">English</button><button class="big" data-lang="ru">Русский</button></div>
 </div>
 <div class="gate" id="g2" hidden>
   <div class="logo">SARKISIAN</div>
   <p id="g2t" style="margin:0;color:var(--mut)"></p>
-  <div class="choices">
-    <button class="big" data-cur="USD">USD · $</button>
-    <button class="big" data-cur="EUR">EUR · €</button>
-    <button class="big" data-cur="RUB">RUB · ₽</button>
-  </div>
+  <div class="choices" id="curs"><button class="big" data-cur="USD">USD · $</button><button class="big" data-cur="EUR">EUR · €</button><button class="big" data-cur="RUB">RUB · ₽</button></div>
 </div>
 
 <main id="app" hidden>
@@ -260,6 +253,14 @@ function loadCatalog(){
   CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id])}));
   for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;
   SOCIAL=d.social||{};
+  const langs=d.langs||['en','ru'],curs=d.currencies||['USD','EUR','RUB'];
+  $('#langs').innerHTML=langs.map(l=>'<button class="big" data-lang="'+l+'">'+(l==='ru'?'Русский':'English')+'</button>').join('');
+  $('#curs').innerHTML=curs.map(c=>'<button class="big" data-cur="'+c+'">'+({USD:'USD · $',EUR:'EUR · €',RUB:'RUB · ₽'}[c])+'</button>').join('');
+  if(langs.length===1){
+   lang=langs[0];$('#g1').hidden=true;
+   if(curs.length===1){cur=curs[0];$('#g2').hidden=true;$('#app').hidden=false;build();scrollTo(0,0)}
+   else{$('#g2t').textContent=tr('cur');$('#g2').hidden=false}
+  }
  });
  return catalogPromise;
 }

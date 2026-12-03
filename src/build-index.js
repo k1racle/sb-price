@@ -84,7 +84,7 @@ replaceOnce(
 );
 replaceOnce(
   '.cover{width:min(340px,72%);margin:-10px auto 0;',
-  '.cover{width:min(340px,72%);margin:-10px 0 0 auto;'
+  '.cover{width:min(280px,60%);margin:10px 0 0 auto;'
 );
 replaceOnce('${money(unit(780))}', '${money(unit(m.items[0][2]))}');
 replaceOnce('data-k="mousse0"', 'data-k="${m.id}0"');
@@ -188,7 +188,7 @@ replaceOnce(
 .soc{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .15s}
 .soc:hover{transform:translateY(-2px)}
 .soc svg{width:20px;height:20px}
-@media(max-width:760px){#subw{bottom:110px}}
+@media(max-width:760px){#subw{bottom:16px}}
 @media print{body{background:#fff}`
 );
 
@@ -226,7 +226,15 @@ T.en.subSoc='We are on social media';T.ru.subSoc='Мы в соцсетях';`
 replaceOnce(
   'for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;',
   `for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;
-  SOCIAL=d.social||{};`
+  SOCIAL=d.social||{};
+  const langs=d.langs||['en','ru'],curs=d.currencies||['USD','EUR','RUB'];
+  $('#langs').innerHTML=langs.map(l=>'<button class="big" data-lang="'+l+'">'+(l==='ru'?'Русский':'English')+'</button>').join('');
+  $('#curs').innerHTML=curs.map(c=>'<button class="big" data-cur="'+c+'">'+({USD:'USD · $',EUR:'EUR · €',RUB:'RUB · ₽'}[c])+'</button>').join('');
+  if(langs.length===1){
+   lang=langs[0];$('#g1').hidden=true;
+   if(curs.length===1){cur=curs[0];$('#g2').hidden=true;$('#app').hidden=false;build();scrollTo(0,0)}
+   else{$('#g2t').textContent=tr('cur');$('#g2').hidden=false}
+  }`
 );
 
 replaceOnce(
@@ -252,6 +260,14 @@ function renderSubSoc(){
 );
 
 // 16. Виджет: тексты при смене языка + обработчики
+replaceOnce(
+  '<div class="choices">\n    <button class="big" data-lang="en">English</button>\n    <button class="big" data-lang="ru">Русский</button>\n  </div>',
+  '<div class="choices" id="langs"><button class="big" data-lang="en">English</button><button class="big" data-lang="ru">Русский</button></div>'
+);
+replaceOnce(
+  '<div class="choices">\n    <button class="big" data-cur="USD">USD · $</button>\n    <button class="big" data-cur="EUR">EUR · €</button>\n    <button class="big" data-cur="RUB">RUB · ₽</button>\n  </div>',
+  '<div class="choices" id="curs"><button class="big" data-cur="USD">USD · $</button><button class="big" data-cur="EUR">EUR · €</button><button class="big" data-cur="RUB">RUB · ₽</button></div>'
+);
 replaceOnce(
   "$('#open').textContent=tr('review');",
   "$('#open').textContent=tr('review');\n subTexts();"

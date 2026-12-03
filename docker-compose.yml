@@ -1,12 +1,14 @@
 services:
   sb-price:
     build: .
-    container_name: sb-price
+    container_name: ${CONTAINER_NAME:-sb-price}
     restart: unless-stopped
     ports:
       - "${HOST_PORT:-3000}:3000"
     environment:
       PORT: 3000
+      SITE_LANGS: ${SITE_LANGS:-en,ru}
+      SITE_CURRENCIES: ${SITE_CURRENCIES:-USD,EUR,RUB}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
       SESSION_SECRET: ${SESSION_SECRET:-}
       SMTP_HOST: ${SMTP_HOST:-}
