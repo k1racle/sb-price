@@ -109,10 +109,14 @@ replaceOnce(
  lastOrder={contact:{name:v('name'),company:v('company'),email:v('email'),phone:v('phone'),country:v('country'),comment:v('comment')}};`
 );
 
-// 9. Кнопка «Отправить менеджеру» в документе заказа
+// 9. Кнопка «Отправить менеджеру» в документе заказа (без «Скачать PDF», печать — отдельно)
 replaceOnce(
   '<div class="acts"><button class="btn" id="cp">${tr(\'copy\')}</button>',
   '<div class="acts"><button class="btn" id="send">${tr(\'send\')}</button><button class="btn" id="cp">${tr(\'copy\')}</button>'
+);
+replaceOnce(
+  '<button class="btn alt" id="dl">${tr(\'dl\')}</button>',
+  ''
 );
 replaceOnce(
   '<button class="btn alt" id="bk">${tr(\'back\')}</button></div>`;',
@@ -125,28 +129,7 @@ replaceOnce(
   "else if(t.id==='bk')renderCart();\n else if(t.id==='send')sendOrder(t);"
 );
 
-// 10a. Скачивание PDF вместо .txt
-replaceOnce(
-  "else if(t.id==='dl'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#sheet').dataset.text],{type:'text/plain'}));a.download='SARKISIAN-order.txt';a.click()}",
-  "else if(t.id==='dl')downloadPdf(t);"
-);
-replaceOnce(
-  'async function sendOrder(btn){',
-  `async function downloadPdf(btn){
- if(!lastOrder)return;
- btn.disabled=true;
- try{
-  const items=calc().lines.map(l=>({id:l.iid,qty:l.q}));
-  const r=await fetch('/api/order-pdf',{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({lang,currency:cur,contact:lastOrder.contact,items})});
-  if(!r.ok)throw new Error('HTTP '+r.status);
-  const b=await r.blob();
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='SARKISIAN-order.pdf';a.click();
- }catch(e){alert(e.message)}
- btn.disabled=false;
-}
-async function sendOrder(btn){`
-);
+// 10a. (удалено: скачивание PDF по кнопке убрано, осталась только печать)
 
 // 11. Валюта RUB: кнопка в гейте + индекс валюты
 replaceOnce(
@@ -238,6 +221,7 @@ replaceOnce(
   "T.en.send='Send to manager';T.ru.send='Отправить менеджеру';",
   `T.en.send='Send to manager';T.ru.send='Отправить менеджеру';
 T.en.dl='Download PDF';T.ru.dl='Скачать PDF';
+T.en.print='Print';T.ru.print='Печать';
 T.en.subT='Stay in touch';T.ru.subT='Будьте в курсе';
 T.en.subN='New products and wholesale offers — first in your inbox.';T.ru.subN='Новинки и оптовые предложения — первыми на вашей почте.';
 T.en.subEmail='Your email';T.ru.subEmail='Ваш email';
