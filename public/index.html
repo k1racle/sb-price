@@ -239,7 +239,7 @@ function renderSubSoc(){
  $('#subsoc').style.display=el.innerHTML?'':'none';
 }
 T.en.send='Send to manager';T.ru.send='Отправить менеджеру';
-T.en.dl='Download PDF';T.ru.dl='Скачать PDF';
+T.en.sent='Sent!';T.ru.sent='Отправлено!';
 T.en.print='Print';T.ru.print='Печать';
 T.en.subT='Stay in touch';T.ru.subT='Будьте в курсе';
 T.en.subN='New products and wholesale offers — first in your inbox.';T.ru.subN='Новинки и оптовые предложения — первыми на вашей почте.';
@@ -275,8 +275,12 @@ async function sendOrder(btn){
    body:JSON.stringify({lang,currency:cur,contact:lastOrder.contact,items})});
   const d=await r.json();
   if(!d.ok)throw new Error(d.error||'error');
-  $('#sendres').innerHTML=Object.entries(d.results).map(([ch,res])=>ch+': '+(res.ok?'✓':'✗ '+res.error)).join(' · ');
- }catch(e){$('#sendres').textContent='✗ '+e.message}
+  const res=Object.values(d.results||{});
+  if(!res.some(x=>x.ok))throw new Error(res.map(x=>x.error).join('; ')||'send failed');
+  btn.textContent=tr('sent');
+  btn.style.background='var(--blue)';btn.style.color='#111';btn.style.borderColor='var(--blue)';
+  return;
+ }catch(e){alert(e.message)}
  btn.disabled=false;btn.textContent=tr('send');
 }
 loadCatalog();
@@ -301,7 +305,7 @@ function build(){
  const m=CATS.find(c=>c.id==='mousse');
  $('#feat').style.backgroundImage=`url(${IMG.tex})`;
  $('#feat').innerHTML=`<h2 class="h2">${tr('newH')}</h2><div class="cover"><img src="${IMG[m.id]}" alt=""></div><p class="fc">${m.t[lang]} · ${money(unit(m.items[0][2]))}</p><button class="addp" data-d="1" data-k="${m.id}0">+ ${tr('add')}</button>`;
- $('#tk2').innerHTML=`<h2 class="ser">${tr('tH')}</h2><p class="note">${tr('tN')}</p><div class="acts"><button class="btn" data-act="open">${tr('review')}</button></div><div class="note" id="sendres"></div>`;
+ $('#tk2').innerHTML=`<h2 class="ser">${tr('tH')}</h2><p class="note">${tr('tN')}</p><div class="acts"><button class="btn" data-act="open">${tr('review')}</button></div>`;
  $('#open').textContent=tr('review');
  subTexts();
  $('#catalog').innerHTML=CATS.map(c=>`<section class="cat card" id="c-${c.id}"><div class="ch"><h2 class="h2">${c.t[lang]}</h2><div class="cimg"><img src="${IMG[c.id]}" alt=""></div></div><p class="story">${c.d[lang]}</p><div class="th"><span>${tr('item')}</span><span>${tr('price')}</span><span>${tr('qty')}</span></div>`+

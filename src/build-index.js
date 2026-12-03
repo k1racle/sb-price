@@ -70,8 +70,12 @@ async function sendOrder(btn){
    body:JSON.stringify({lang,currency:cur,contact:lastOrder.contact,items})});
   const d=await r.json();
   if(!d.ok)throw new Error(d.error||'error');
-  $('#sendres').innerHTML=Object.entries(d.results).map(([ch,res])=>ch+': '+(res.ok?'✓':'✗ '+res.error)).join(' · ');
- }catch(e){$('#sendres').textContent='✗ '+e.message}
+  const res=Object.values(d.results||{});
+  if(!res.some(x=>x.ok))throw new Error(res.map(x=>x.error).join('; ')||'send failed');
+  btn.textContent=tr('sent');
+  btn.style.background='var(--blue)';btn.style.color='#111';btn.style.borderColor='var(--blue)';
+  return;
+ }catch(e){alert(e.message)}
  btn.disabled=false;btn.textContent=tr('send');
 }
 loadCatalog();`
@@ -119,10 +123,7 @@ replaceOnce(
   '<div class="acts"><button class="btn" id="cp">${tr(\'copy\')}</button><button class="btn alt" id="dl">${tr(\'dl\')}</button><button class="btn alt" id="pr">${tr(\'print\')}</button><button class="btn alt" id="bk">${tr(\'back\')}</button></div>',
   `<div class="acts"><button class="btn" id="send">${ICO.send}\${tr('send')}</button><button class="btn alt" id="pr">${ICO.print}\${tr('print')}</button><button class="btn alt" id="bk">${ICO.back}\${tr('back')}</button></div>`
 );
-replaceOnce(
-  '</button></div>`;',
-  '</button></div><div class="note" id="sendres"></div>`;'
-);
+// (статусная строка под попапом убрана — результат показывает сама кнопка)
 
 // 10. Обработчик кнопки отправки
 replaceOnce(
@@ -221,7 +222,7 @@ replaceOnce(
 replaceOnce(
   "T.en.send='Send to manager';T.ru.send='Отправить менеджеру';",
   `T.en.send='Send to manager';T.ru.send='Отправить менеджеру';
-T.en.dl='Download PDF';T.ru.dl='Скачать PDF';
+T.en.sent='Sent!';T.ru.sent='Отправлено!';
 T.en.print='Print';T.ru.print='Печать';
 T.en.subT='Stay in touch';T.ru.subT='Будьте в курсе';
 T.en.subN='New products and wholesale offers — first in your inbox.';T.ru.subN='Новинки и оптовые предложения — первыми на вашей почте.';
