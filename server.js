@@ -18,7 +18,7 @@ const { db, getCatalog, getSettings, getSetting, setSetting, DEFAULT_SETTINGS } 
 const { seed } = require('./src/seed');
 const { getPricing, computeOrder } = require('./src/pricing');
 const { generateOrderPdf, generatePricePdf, PDF_DIR } = require('./src/pdf');
-const { sendToManager } = require('./src/send');
+const { sendToManager, sendTelegramText, sendMaxText, sendEmailText } = require('./src/send');
 
 seed();
 
@@ -259,6 +259,22 @@ app.put('/api/admin/settings', requireAuth, (req, res) => {
 app.get('/api/admin/orders', requireAuth, (req, res) => {
   const rows = db.prepare('SELECT id, created_at, lang, currency, results FROM orders ORDER BY id DESC LIMIT 100').all();
   res.json({ orders: rows.map((r) => ({ ...r, results: JSON.parse(r.results || '{}') })) });
+});
+
+// Тестовая отправка в один канал
+app.post('/api/admin/test-send', requireAuth, async (req, res) => {
+  const ch = str((req.body || {}).channel);
+  const text = 'SARKISIAN: тестовое сообщение. Канал настроен верно ✓';
+  try {
+    let r;
+    if (ch === 'telegram') r = await sendTelegramText(text);
+    else if (ch === 'max') r = await sendMaxText(text);
+    else if (ch === 'email') r = await sendEmailText('SARKISIAN — тест', text);
+    else return res.status(400).json({ ok: false, error: 'unknown channel' });
+    res.json(r);
+  } catch (e) {
+    res.json({ ok: false, error: String(e.message || e) });
+  }
 });
 
 // Помощник: найти chat_id менеджера по последним событиям бота

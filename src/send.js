@@ -80,6 +80,48 @@ async function sendMax({ pdfBuffer, filename, caption }) {
   return { ok: true };
 }
 
+// Тестовые текстовые сообщения (проверка настроек из админки)
+async function sendTelegramText(text) {
+  const token = cfg('telegram_bot_token', 'TELEGRAM_BOT_TOKEN');
+  const chatId = cfg('telegram_chat_id', 'TELEGRAM_CHAT_ID');
+  if (!token || !chatId) return { ok: false, error: 'Telegram бот/chat_id не настроены' };
+  const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: chatId, text }),
+  });
+  const d = await r.json().catch(() => ({}));
+  return d.ok ? { ok: true } : { ok: false, error: d.description || `HTTP ${r.status}` };
+}
+
+async function sendMaxText(text) {
+  const token = cfg('max_bot_token', 'MAX_BOT_TOKEN');
+  const chatId = cfg('max_chat_id', 'MAX_CHAT_ID');
+  if (!token || !chatId) return { ok: false, error: 'MAX бот/chat_id не настроены' };
+  const r = await fetch(`${MAX_API}/messages?chat_id=${encodeURIComponent(chatId)}`, {
+    method: 'POST',
+    headers: { Authorization: token, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+  });
+  const d = await r.json().catch(() => ({}));
+  return r.ok ? { ok: true } : { ok: false, error: d.message || `HTTP ${r.status}` };
+}
+
+async function sendEmailText(subject, text) {
+  const host = cfg('smtp_host', 'SMTP_HOST');
+  const user = cfg('smtp_user', 'SMTP_USER');
+  const to = cfg('manager_email', 'MANAGER_EMAIL');
+  if (!host || !to) return { ok: false, error: 'SMTP/Email менеджера не настроены' };
+  const transporter = nodemailer.createTransport({
+    host,
+    port: Number(cfg('smtp_port', 'SMTP_PORT')) || 465,
+    secure: cfg('smtp_secure', 'SMTP_SECURE') !== 'false',
+    auth: user ? { user, pass: cfg('smtp_pass', 'SMTP_PASS') } : undefined,
+  });
+  await transporter.sendMail({ from: cfg('smtp_from', 'SMTP_FROM') || user, to, subject, text });
+  return { ok: true };
+}
+
 // Шлёт во все настроенные каналы, возвращает результат по каждому.
 async function sendToManager({ pdfBuffer, filename, caption, subject }) {
   const jobs = {
@@ -100,4 +142,4 @@ async function sendToManager({ pdfBuffer, filename, caption, subject }) {
   return results;
 }
 
-module.exports = { sendToManager, sendEmail, sendTelegram, sendMax };
+module.exports = { sendToManager, sendEmail, sendTelegram, sendMax, sendTelegramText, sendMaxText, sendEmailText };

@@ -86,6 +86,12 @@ td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-s
           <button type="button" data-find="max" style="margin-top:6px">Найти chat_id</button></div>
       </div>
       <p class="mut">Как найти chat_id: сохраните токен бота ниже → менеджер пишет боту любое сообщение (в Telegram — /start) → нажмите «Найти chat_id» → подставится автоматически.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button type="button" data-test="email">Тест email</button>
+        <button type="button" data-test="telegram">Тест Telegram</button>
+        <button type="button" data-test="max">Тест MAX</button>
+      </div>
+      <div class="msg" id="testmsg"></div>
     </div>
     <div class="card">
       <h2>SMTP (отправка email)</h2>
@@ -246,10 +252,23 @@ async function loadSettings(){
   const {settings:s}=await api('/api/admin/settings');
   for(const k of SETTING_KEYS)$('#s_'+k).value=s[k]||'';
 }
+function collectSettings(){const body={};for(const k of SETTING_KEYS)body[k]=$('#s_'+k).value;return body}
 $('#savesettings').onclick=async()=>{
-  const body={};for(const k of SETTING_KEYS)body[k]=$('#s_'+k).value;
-  await api('/api/admin/settings',{method:'PUT',body});flash('setmsg','Сохранено');
+  await api('/api/admin/settings',{method:'PUT',body:collectSettings()});flash('setmsg','Сохранено');
 };
+
+// ===== тест каналов =====
+document.querySelectorAll('[data-test]').forEach(b=>b.onclick=async()=>{
+  const ch=b.dataset.test;
+  b.disabled=true;
+  $('#testmsg').textContent='Сохраняем настройки и отправляем тест…';
+  try{
+    await api('/api/admin/settings',{method:'PUT',body:collectSettings()});
+    const r=await api('/api/admin/test-send',{method:'POST',body:{channel:ch}});
+    $('#testmsg').innerHTML=r.ok?`<span class="ok">${ch}: отправлено ✓ — проверьте, что сообщение дошло</span>`:`<span class="err">${ch}: ${esc(r.error)}</span>`;
+  }catch(e){if(e.message!=='unauthorized')$('#testmsg').innerHTML='<span class="err">Ошибка: '+esc(e.message)+'</span>'}
+  b.disabled=false;
+});
 
 // ===== заказы =====
 async function loadOrders(){
