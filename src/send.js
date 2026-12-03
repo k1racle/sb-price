@@ -8,6 +8,9 @@ function cfg(key, envName) {
   return getSetting(key) || (envName ? process.env[envName] : '') || '';
 }
 
+// список получателей через запятую/пробел
+const list = (v) => String(v || '').split(/[,;\s]+/).map((s) => s.trim()).filter(Boolean);
+
 // fetch с опциональным прокси (для Telegram с RU-серверов).
 // Важно: используем fetch из npm-undici — глобальный fetch Node
 // несовместим с npm-овским ProxyAgent для socks5 (UND_ERR_INVALID_ARG).
@@ -32,8 +35,8 @@ function tgProxy() {
 async function sendEmail({ pdfBuffer, filename, subject, text }) {
   const host = cfg('smtp_host', 'SMTP_HOST');
   const user = cfg('smtp_user', 'SMTP_USER');
-  const to = cfg('manager_email', 'MANAGER_EMAIL');
-  if (!host || !to) return { ok: false, error: 'SMTP/Email менеджера не настроены (админка → Цены и доставка)' };
+  const to = list(cfg('manager_email', 'MANAGER_EMAIL'));
+  if (!host || !to.length) return { ok: false, error: 'SMTP/Email менеджера не настроены (админка → Цены и доставка)' };
   const transporter = nodemailer.createTransport({
     host,
     port: Number(cfg('smtp_port', 'SMTP_PORT')) || 465,
@@ -52,29 +55,32 @@ async function sendEmail({ pdfBuffer, filename, subject, text }) {
 
 async function sendTelegram({ pdfBuffer, filename, caption }) {
   const token = cfg('telegram_bot_token', 'TELEGRAM_BOT_TOKEN');
-  const chatId = cfg('telegram_chat_id', 'TELEGRAM_CHAT_ID');
-  if (!token || !chatId) return { ok: false, error: 'Telegram бот/chat_id не настроены' };
-  // FormData из npm-undici: глобальный FormData Node несовместим
-  // с npm-овским fetch — файл теряется ("no document in the request")
-  const form = new UndiciFormData();
-  form.append('chat_id', chatId);
-  form.append('caption', caption.slice(0, 1024));
-  form.append('document', new Blob([pdfBuffer], { type: 'application/pdf' }), filename);
-  const res = await proxiedFetch(`https://api.telegram.org/bot${token}/sendDocument`, {
-    method: 'POST',
-    body: form,
-  }, tgProxy());
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.ok) return { ok: false, error: data.description || `HTTP ${res.status}` };
-  return { ok: true };
+  const chatIds = list(cfg('telegram_chat_id', 'TELEGRAM_CHAT_ID'));
+  if (!token || !chatIds.length) return { ok: false, error: 'Telegram бот/chat_id не настроены' };
+  const failed = [];
+  for (const chatId of chatIds) {
+    // FormData из npm-undici: глобальный FormData Node несовместим
+    // с npm-овским fetch — файл теряется ("no document in the request")
+    const form = new UndiciFormData();
+    form.append('chat_id', chatId);
+    form.append('caption', caption.slice(0, 1024));
+    form.append('document', new Blob([pdfBuffer], { type: 'application/pdf' }), filename);
+    const res = await proxiedFetch(`https://api.telegram.org/bot${token}/sendDocument`, {
+      method: 'POST',
+      body: form,
+    }, tgProxy());
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) failed.push(`${chatId}: ${data.description || 'HTTP ' + res.status}`);
+  }
+  return failed.length ? { ok: false, error: failed.join('; ') } : { ok: true };
 }
 
 const MAX_API = 'https://platform-api2.max.ru';
 
 async function sendMax({ pdfBuffer, filename, caption }) {
   const token = cfg('max_bot_token', 'MAX_BOT_TOKEN');
-  const chatId = cfg('max_chat_id', 'MAX_CHAT_ID');
-  if (!token || !chatId) return { ok: false, error: 'MAX бот/chat_id не настроены' };
+  const chatIds = list(cfg('max_chat_id', 'MAX_CHAT_ID'));
+  if (!token || !chatIds.length) return { ok: false, error: 'MAX бот/chat_id не настроены' };
   const auth = { Authorization: token };
 
   // 1. Получаем URL для загрузки файла
@@ -82,7 +88,7 @@ async function sendMax({ pdfBuffer, filename, caption }) {
   const upData = await up.json().catch(() => ({}));
   if (!up.ok || !upData.url) return { ok: false, error: 'MAX uploads: ' + (upData.message || `HTTP ${up.status}`) };
 
-  // 2. Загружаем файл
+  // 2. Загружаем файл (один раз на всех получателей)
   const form = new FormData();
   form.append('data', new Blob([pdfBuffer], { type: 'application/pdf' }), filename);
   const upRes = await fetch(upData.url, { method: 'POST', body: form });
@@ -90,61 +96,73 @@ async function sendMax({ pdfBuffer, filename, caption }) {
   const fileToken = upResData.token || (upResData.result && upResData.result.token);
   if (!upRes.ok || !fileToken) return { ok: false, error: 'MAX upload: ' + (upResData.message || `HTTP ${upRes.status}`) };
 
-  // 3. Отправляем сообщение с вложением.
+  // 3. Отправляем сообщение с вложением каждому получателю.
   // MAX обрабатывает файл асинхронно: пока не готов, API отвечает
   // errors.process.attachment.file.not.processed — повторяем с паузой.
-  const body = JSON.stringify({
-    text: caption,
-    attachments: [{ type: 'file', payload: { token: fileToken } }],
-  });
-  let lastErr = '';
-  for (let attempt = 0; attempt < 6; attempt++) {
-    if (attempt) await new Promise((r) => setTimeout(r, 1500));
-    const msg = await fetch(`${MAX_API}/messages?chat_id=${encodeURIComponent(chatId)}`, {
-      method: 'POST',
-      headers: { ...auth, 'Content-Type': 'application/json' },
-      body,
+  const failed = [];
+  for (const chatId of chatIds) {
+    const body = JSON.stringify({
+      text: caption,
+      attachments: [{ type: 'file', payload: { token: fileToken } }],
     });
-    const msgData = await msg.json().catch(() => ({}));
-    if (msg.ok) return { ok: true };
-    lastErr = msgData.message || `HTTP ${msg.status}`;
-    if (!String(lastErr).includes('not.processed')) break;
+    let lastErr = '';
+    for (let attempt = 0; attempt < 6; attempt++) {
+      if (attempt) await new Promise((r) => setTimeout(r, 1500));
+      const msg = await fetch(`${MAX_API}/messages?chat_id=${encodeURIComponent(chatId)}`, {
+        method: 'POST',
+        headers: { ...auth, 'Content-Type': 'application/json' },
+        body,
+      });
+      const msgData = await msg.json().catch(() => ({}));
+      if (msg.ok) { lastErr = ''; break; }
+      lastErr = msgData.message || `HTTP ${msg.status}`;
+      if (!String(lastErr).includes('not.processed')) break;
+    }
+    if (lastErr) failed.push(`${chatId}: ${lastErr}`);
   }
-  return { ok: false, error: 'MAX message: ' + lastErr };
+  return failed.length ? { ok: false, error: 'MAX: ' + failed.join('; ') } : { ok: true };
 }
 
 // Тестовые текстовые сообщения (проверка настроек из админки)
 async function sendTelegramText(text) {
   const token = cfg('telegram_bot_token', 'TELEGRAM_BOT_TOKEN');
-  const chatId = cfg('telegram_chat_id', 'TELEGRAM_CHAT_ID');
-  if (!token || !chatId) return { ok: false, error: 'Telegram бот/chat_id не настроены' };
-  const r = await proxiedFetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: chatId, text }),
-  }, tgProxy());
-  const d = await r.json().catch(() => ({}));
-  return d.ok ? { ok: true } : { ok: false, error: d.description || `HTTP ${r.status}` };
+  const chatIds = list(cfg('telegram_chat_id', 'TELEGRAM_CHAT_ID'));
+  if (!token || !chatIds.length) return { ok: false, error: 'Telegram бот/chat_id не настроены' };
+  const failed = [];
+  for (const chatId of chatIds) {
+    const r = await proxiedFetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text }),
+    }, tgProxy());
+    const d = await r.json().catch(() => ({}));
+    if (!d.ok) failed.push(`${chatId}: ${d.description || 'HTTP ' + r.status}`);
+  }
+  return failed.length ? { ok: false, error: failed.join('; ') } : { ok: true };
 }
 
 async function sendMaxText(text) {
   const token = cfg('max_bot_token', 'MAX_BOT_TOKEN');
-  const chatId = cfg('max_chat_id', 'MAX_CHAT_ID');
-  if (!token || !chatId) return { ok: false, error: 'MAX бот/chat_id не настроены' };
-  const r = await fetch(`${MAX_API}/messages?chat_id=${encodeURIComponent(chatId)}`, {
-    method: 'POST',
-    headers: { Authorization: token, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text }),
-  });
-  const d = await r.json().catch(() => ({}));
-  return r.ok ? { ok: true } : { ok: false, error: d.message || `HTTP ${r.status}` };
+  const chatIds = list(cfg('max_chat_id', 'MAX_CHAT_ID'));
+  if (!token || !chatIds.length) return { ok: false, error: 'MAX бот/chat_id не настроены' };
+  const failed = [];
+  for (const chatId of chatIds) {
+    const r = await fetch(`${MAX_API}/messages?chat_id=${encodeURIComponent(chatId)}`, {
+      method: 'POST',
+      headers: { Authorization: token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) failed.push(`${chatId}: ${d.message || 'HTTP ' + r.status}`);
+  }
+  return failed.length ? { ok: false, error: failed.join('; ') } : { ok: true };
 }
 
 async function sendEmailText(subject, text) {
   const host = cfg('smtp_host', 'SMTP_HOST');
   const user = cfg('smtp_user', 'SMTP_USER');
-  const to = cfg('manager_email', 'MANAGER_EMAIL');
-  if (!host || !to) return { ok: false, error: 'SMTP/Email менеджера не настроены' };
+  const to = list(cfg('manager_email', 'MANAGER_EMAIL'));
+  if (!host || !to.length) return { ok: false, error: 'SMTP/Email менеджера не настроены' };
   const transporter = nodemailer.createTransport({
     host,
     port: Number(cfg('smtp_port', 'SMTP_PORT')) || 465,
