@@ -85,7 +85,7 @@ function tableRow(doc, cells, cols, { bold = false, size = 9, gap = 4 } = {}) {
 async function generateOrderPdf({ order, contact, lang, currency, orderRef }) {
   const t = STR[lang] || STR.ru;
   const doc = newDoc();
-  header(doc, `${t.order} #${orderRef}`, `${t.date}: ${new Date().toLocaleDateString(LOCALES[lang] || 'ru-RU')} · ${currency}`);
+  header(doc, orderRef ? `${t.order} #${orderRef}` : t.order, `${t.date}: ${new Date().toLocaleDateString(LOCALES[lang] || 'ru-RU')} · ${currency}`);
 
   doc.font('reg').fontSize(10).fillColor('#111');
   for (const [k, v] of Object.entries(contact)) {

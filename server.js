@@ -101,6 +101,49 @@ app.get('/api/catalog', (req, res) => {
   });
 });
 
+// Собрать позиции заказа из БД по id (клиенту не доверяем)
+function buildOrderLines(items, lang) {
+  const getItem = db.prepare('SELECT * FROM items WHERE id = ?');
+  const lines = [];
+  for (const it of (Array.isArray(items) ? items : []).slice(0, 500)) {
+    const row = getItem.get(Number(it.id));
+    const qty = Math.floor(Number(it.qty));
+    if (!row || !qty || qty < 1) continue;
+    lines.push({
+      id: row.id,
+      name: (lang === 'ru' ? row.name_ru : row.name_en) || row.name_ru || row.name_en,
+      qty,
+      priceRub: row.price_rub,
+    });
+  }
+  return lines;
+}
+
+function cleanContact(contact) {
+  return {
+    name: str(contact.name), company: str(contact.company), email: str(contact.email),
+    phone: str(contact.phone), country: str(contact.country), comment: str(contact.comment),
+  };
+}
+
+// Скачать PDF заказа (без отправки менеджеру и записи в базу)
+app.post('/api/order-pdf', async (req, res) => {
+  try {
+    const { lang = siteConfig().langs[0], currency = siteConfig().currencies[0], contact = {}, items = [] } = req.body || {};
+    if (!siteConfig().currencies.includes(currency)) return res.status(400).json({ ok: false, error: 'bad currency' });
+    const lines = buildOrderLines(items, lang);
+    if (!lines.length) return res.status(400).json({ ok: false, error: 'empty order' });
+    const pricing = getPricing();
+    const order = computeOrder(lines, currency, pricing);
+    const pdfBuffer = await generateOrderPdf({ order, contact: cleanContact(contact), lang, currency, orderRef: '' });
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename="SARKISIAN-order.pdf"');
+    res.send(pdfBuffer);
+  } catch (e) {
+    res.status(500).json({ ok: false, error: errText(e) });
+  }
+});
+
 app.post('/api/order', async (req, res) => {
   try {
     const { lang = siteConfig().langs[0], currency = siteConfig().currencies[0], contact = {}, items = [] } = req.body || {};
@@ -109,29 +152,13 @@ app.post('/api/order', async (req, res) => {
     const email = str(contact.email);
     const phone = str(contact.phone);
     if (!name || (!email && !phone)) return res.status(400).json({ ok: false, error: 'name and contact required' });
-    if (!Array.isArray(items) || !items.length) return res.status(400).json({ ok: false, error: 'empty order' });
 
-    const getItem = db.prepare('SELECT * FROM items WHERE id = ?');
-    const lines = [];
-    for (const it of items.slice(0, 500)) {
-      const row = getItem.get(Number(it.id));
-      const qty = Math.floor(Number(it.qty));
-      if (!row || !qty || qty < 1) continue;
-      lines.push({
-        id: row.id,
-        name: (lang === 'ru' ? row.name_ru : row.name_en) || row.name_ru || row.name_en,
-        qty,
-        priceRub: row.price_rub,
-      });
-    }
+    const lines = buildOrderLines(items, lang);
     if (!lines.length) return res.status(400).json({ ok: false, error: 'empty order' });
 
     const pricing = getPricing();
     const order = computeOrder(lines, currency, pricing);
-    const contactClean = {
-      name, company: str(contact.company), email, phone,
-      country: str(contact.country), comment: str(contact.comment),
-    };
+    const contactClean = cleanContact(contact);
 
     const orderId = db.prepare(
       'INSERT INTO orders(created_at, lang, currency, payload) VALUES(?,?,?,?)'
