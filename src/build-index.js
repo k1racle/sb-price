@@ -163,6 +163,12 @@ replaceOnce(
 async function sendOrder(btn){`
 );
 
+// 10d. Hero: кадрирование нового вертикального фото (голова и торс, как в макете)
+replaceOnce(
+  '.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}',
+  '.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}'
+);
+
 // 10c. Шапка hero: без переключателей, логотипа-точки и кнопки «Заказ»
 replaceOnce(
   '<img id="heroimg" alt=""><div class="dot">S</div>',

@@ -5,10 +5,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { db, getSetting, setSetting } = require('./db');
 
-const DATA_VERSION = '2';
+const DATA_VERSION = '3';
 const TEMPLATE = path.join(__dirname, '..', 'SARKISIAN — commercial offer (2).html');
 const DATA_FILE = path.join(__dirname, 'catalog-data.json');
 const UPLOADS = path.join(__dirname, '..', 'public', 'uploads');
+const ASSETS = path.join(__dirname, '..', 'assets');
 
 function saveImage(dataUrl, filename) {
   const m = /^data:image\/(jpeg|png|webp);base64,(.+)$/.exec(dataUrl);
@@ -21,13 +22,20 @@ function saveImage(dataUrl, filename) {
 
 function extractTemplateImages() {
   fs.mkdirSync(UPLOADS, { recursive: true });
-  if (!fs.existsSync(TEMPLATE)) return;
-  const src = fs.readFileSync(TEMPLATE, 'utf8');
-  const imgStart = src.indexOf('const IMG=') + 'const IMG='.length;
-  const IMG = eval('(' + src.slice(imgStart, src.indexOf('};', imgStart) + 1) + ')');
-  for (const [key, dataUrl] of Object.entries(IMG)) {
-    const file = key + '.jpg';
-    if (!fs.existsSync(path.join(UPLOADS, file))) saveImage(dataUrl, file);
+  if (fs.existsSync(TEMPLATE)) {
+    const src = fs.readFileSync(TEMPLATE, 'utf8');
+    const imgStart = src.indexOf('const IMG=') + 'const IMG='.length;
+    const IMG = eval('(' + src.slice(imgStart, src.indexOf('};', imgStart) + 1) + ')');
+    for (const [key, dataUrl] of Object.entries(IMG)) {
+      const file = key + '.jpg';
+      if (!fs.existsSync(path.join(UPLOADS, file))) saveImage(dataUrl, file);
+    }
+  }
+  // фирменные ассеты из репозитория перекрывают шаблонные (hero и т.п.)
+  if (fs.existsSync(ASSETS)) {
+    for (const f of fs.readdirSync(ASSETS)) {
+      fs.copyFileSync(path.join(ASSETS, f), path.join(UPLOADS, f));
+    }
   }
 }
 
