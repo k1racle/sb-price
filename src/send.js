@@ -1,6 +1,6 @@
 // Отправка PDF менеджеру: email (SMTP), Telegram Bot API, MAX Bot API.
 const nodemailer = require('nodemailer');
-const { ProxyAgent } = require('undici');
+const { ProxyAgent, fetch: undiciFetch } = require('undici');
 const { getSetting } = require('./db');
 
 // Настройка берётся из админки (БД), fallback — переменная окружения.
@@ -8,10 +8,12 @@ function cfg(key, envName) {
   return getSetting(key) || (envName ? process.env[envName] : '') || '';
 }
 
-// fetch с опциональным прокси (для Telegram с RU-серверов)
+// fetch с опциональным прокси (для Telegram с RU-серверов).
+// Важно: используем fetch из npm-undici — глобальный fetch Node
+// несовместим с npm-овским ProxyAgent для socks5 (UND_ERR_INVALID_ARG).
 function proxiedFetch(url, options = {}, proxyUrl) {
   if (proxyUrl) options.dispatcher = new ProxyAgent(proxyUrl);
-  return fetch(url, options);
+  return undiciFetch(url, options);
 }
 
 function tgProxy() {
