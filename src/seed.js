@@ -1,11 +1,13 @@
-// Сидинг БД из исходного HTML-шаблона коммерческого предложения.
-// Извлекает const CATS и const IMG из файла шаблона, раскладывает картинки
-// по public/uploads и заполняет таблицы categories/items.
+// Сидинг БД из src/catalog-data.json (генерируется import-xlsx.js из xlsx-прайса).
+// Картинки hero/tex/категорий извлекаются из исходного HTML-шаблона (первый запуск).
+// При смене DATA_VERSION каталог автоматически пересиживается при старте сервера.
 const fs = require('node:fs');
 const path = require('node:path');
-const { db, DATA_DIR } = require('./db');
+const { db, getSetting, setSetting } = require('./db');
 
+const DATA_VERSION = '2';
 const TEMPLATE = path.join(__dirname, '..', 'SARKISIAN — commercial offer (2).html');
+const DATA_FILE = path.join(__dirname, 'catalog-data.json');
 const UPLOADS = path.join(__dirname, '..', 'public', 'uploads');
 
 function saveImage(dataUrl, filename) {
@@ -17,23 +19,24 @@ function saveImage(dataUrl, filename) {
   return out;
 }
 
+function extractTemplateImages() {
+  fs.mkdirSync(UPLOADS, { recursive: true });
+  if (!fs.existsSync(TEMPLATE)) return;
+  const src = fs.readFileSync(TEMPLATE, 'utf8');
+  const imgStart = src.indexOf('const IMG=') + 'const IMG='.length;
+  const IMG = eval('(' + src.slice(imgStart, src.indexOf('};', imgStart) + 1) + ')');
+  for (const [key, dataUrl] of Object.entries(IMG)) {
+    const file = key + '.jpg';
+    if (!fs.existsSync(path.join(UPLOADS, file))) saveImage(dataUrl, file);
+  }
+}
+
 function seed(force = false) {
   const count = db.prepare('SELECT COUNT(*) AS c FROM categories').get().c;
   if (count > 0 && !force) return false;
 
-  const src = fs.readFileSync(TEMPLATE, 'utf8');
-  const catsStart = src.indexOf('const CATS=') + 'const CATS='.length;
-  const catsEnd = src.indexOf('\n];', catsStart) + 2;
-  const cats = eval(src.slice(catsStart, catsEnd));
-
-  const imgStart = src.indexOf('const IMG=') + 'const IMG='.length;
-  const imgEnd = src.indexOf('};', imgStart) + 1;
-  const IMG = eval('(' + src.slice(imgStart, imgEnd) + ')');
-
-  fs.mkdirSync(UPLOADS, { recursive: true });
-  for (const [key, dataUrl] of Object.entries(IMG)) {
-    saveImage(dataUrl, key + '.jpg');
-  }
+  extractTemplateImages();
+  const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
 
   db.exec('BEGIN');
   try {
@@ -43,27 +46,36 @@ function seed(force = false) {
       'INSERT INTO categories(slug, sort, title_en, title_ru, desc_en, desc_ru, image) VALUES(?,?,?,?,?,?,?)'
     );
     const insItem = db.prepare(
-      'INSERT INTO items(category_id, sort, name_en, name_ru, price_rub) VALUES(?,?,?,?,?)'
+      'INSERT INTO items(category_id, sort, name_en, name_ru, article, price_rub, is_new) VALUES(?,?,?,?,?,?,?)'
     );
-    cats.forEach((c, ci) => {
-      const image = fs.existsSync(path.join(UPLOADS, c.id + '.jpg')) ? c.id + '.jpg' : '';
-      const catId = insCat.run(c.id, ci, c.t.en, c.t.ru, c.d.en, c.d.ru, image).lastInsertRowid;
-      c.items.forEach((it, ii) => insItem.run(catId, ii, it[0], it[1], it[2]));
+    data.categories.forEach((c, ci) => {
+      const image = fs.existsSync(path.join(UPLOADS, c.slug + '.jpg')) ? c.slug + '.jpg' : '';
+      const catId = insCat.run(c.slug, ci, c.title.en, c.title.ru, c.desc.en, c.desc.ru, image).lastInsertRowid;
+      c.items.forEach((it, ii) =>
+        insItem.run(catId, ii, it.name_en, it.name_ru, it.article || '', it.price, it.is_new ? 1 : 0)
+      );
     });
     db.exec('COMMIT');
   } catch (e) {
     db.exec('ROLLBACK');
     throw e;
   }
+  setSetting('data_version', DATA_VERSION);
   return true;
+}
+
+// вызывается при старте сервера: пересиживает каталог, если версия данных изменилась
+function ensureSeeded() {
+  if (getSetting('data_version') !== DATA_VERSION) return seed(true);
+  return seed(false); // пустая база
 }
 
 if (require.main === module) {
   const force = process.argv.includes('--force');
-  const done = seed(force);
+  const done = force ? seed(true) : ensureSeeded();
   const cats = db.prepare('SELECT COUNT(*) AS c FROM categories').get().c;
   const items = db.prepare('SELECT COUNT(*) AS c FROM items').get().c;
-  console.log(done ? `Seeded: ${cats} categories, ${items} items` : 'DB already seeded, skipped (use --force)');
+  console.log(done ? `Seeded v${DATA_VERSION}: ${cats} categories, ${items} items` : 'DB up to date, skipped (use --force)');
 }
 
-module.exports = { seed };
+module.exports = { seed, ensureSeeded };

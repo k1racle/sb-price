@@ -203,11 +203,12 @@ async function loadCatalog(){
       </div>
     </div>
     <div style="margin-top:14px">
-      <div class="mut" style="display:flex;gap:8px"><span style="flex:2">Товар (RU)</span><span style="flex:2">Товар (EN)</span><span style="max-width:110px">Цена ₽</span><span style="max-width:64px"></span><span style="max-width:64px"></span></div>
+      <div class="mut" style="display:flex;gap:8px"><span style="flex:2">Товар (RU)</span><span style="flex:2">Товар (EN)</span><span style="max-width:130px">Артикул</span><span style="max-width:110px">Цена ₽</span><span style="max-width:64px"></span><span style="max-width:64px"></span></div>
       ${c.items.map(it=>`
       <div class="row" data-item="${it.id}">
         <input style="flex:2" data-f="name_ru" value="${esc(it.name.ru)}">
         <input style="flex:2" data-f="name_en" value="${esc(it.name.en)}">
+        <input style="max-width:130px" data-f="article" value="${esc(it.article||'')}">
         <input class="price" data-f="price_rub" value="${it.priceRub}">
         <button data-act="saveitem">✓</button>
         <button class="danger" data-act="delitem">×</button>
@@ -215,6 +216,7 @@ async function loadCatalog(){
       <div class="row" data-newitem>
         <input style="flex:2" data-f="name_ru" placeholder="Новый товар (RU)">
         <input style="flex:2" data-f="name_en" placeholder="Name (EN)">
+        <input style="max-width:130px" data-f="article" placeholder="Артикул">
         <input class="price" data-f="price_rub" placeholder="Цена ₽">
         <button data-act="additem">+</button><span style="max-width:64px"></span>
       </div>

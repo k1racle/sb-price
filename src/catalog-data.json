@@ -1,0 +1,1838 @@
+{
+ "version": 2,
+ "categories": [
+  {
+   "slug": "tbc",
+   "title": {
+    "en": "TBC burs",
+    "ru": "ТВС фрезы"
+   },
+   "desc": {
+    "en": "The burs that make removal take 8 minutes at most. The safe tip files the underside precisely without hurting the hyponychium. Blue: softest, 8–12 min. Green: universal, 5–9 min. PRO: fastest, 4 min. Premium: fine cut, 6 min.",
+    "ru": "Фрезы, благодаря которым снятие занимает не больше 8 минут. Безопасный носик выпиливает изнанку, не травмируя гипонихий. Синяя — самая мягкая, 8–12 мин. Зелёная — универсальная, 5–9 мин. ПРО — самая скоростная, 4 мин. Премиум — мелкий зуб, 6 мин."
+   },
+   "items": [
+    {
+     "name_ru": "Фреза для маникюра ТВС ПРО",
+     "name_en": "TBC bur PRO",
+     "article": "FRZ-TVS-PRO-001",
+     "price": 790,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Фреза для маникюра ТВС Зеленая",
+     "name_en": "TBC bur Green",
+     "article": "FRZ-TVS-GRN-001",
+     "price": 790,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Фреза для маникюра ТВС Зеленая Левша",
+     "name_en": "TBC bur Green, left-handed",
+     "article": "FRZ-TVS-GRN-L-01",
+     "price": 1100,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Фреза для маникюра ТВС Синяя",
+     "name_en": "TBC bur Blue",
+     "article": "FRZ-TVS-BLU-001",
+     "price": 790,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Фреза для маникюра ТВС Зеленая Премиум",
+     "name_en": "TBC bur Green Premium",
+     "article": "FRZ-TVS-GRN-PRM-001",
+     "price": 998,
+     "is_new": 0
+    }
+   ]
+  },
+  {
+   "slug": "diamond",
+   "title": {
+    "en": "Natural diamond burs",
+    "ru": "Фрезы с натуральным алмазом"
+   },
+   "desc": {
+    "en": "Flame burs clean pterygium and polish the skin with no filing needed after removal. Balls cut the cuticle and polish the cut at once. Sold in packs of 5.",
+    "ru": "Пламя идеально чистит птеригий и полирует кожу, после снятия пилка не нужна. Шары срезают кутикулу и сразу полируют срез. Продаются упаковками по 5 шт."
+   },
+   "items": [
+    {
+     "name_ru": "Фреза для маникюра алмазная Пламя острое, 5 шт",
+     "name_en": "Diamond bur Flame, sharp tip · 5 pcs",
+     "article": "FRZ-ALM-FLM-SHR-05",
+     "price": 820,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Фреза для маникюра алмазная Пламя тупое, 5 шт",
+     "name_en": "Diamond bur Flame, rounded tip · 5 pcs",
+     "article": "FRZ-ALM-FLM-DUL-05",
+     "price": 820,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Фреза для маникюра алмазная Шар 3,5 мм, 5 шт",
+     "name_en": "Diamond bur Ball 3.5 mm · 5 pcs",
+     "article": "FRZ-ALM-SPH-35-05",
+     "price": 920,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Фреза для маникюра алмазная Шар 4,0 мм, 5 шт",
+     "name_en": "Diamond bur Ball 4 mm · 5 pcs",
+     "article": "FRZ-ALM-SPH-40-05",
+     "price": 920,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Фреза для маникюра алмазная Шар 5,0 мм, 5 шт",
+     "name_en": "Diamond bur Ball 5 mm · 5 pcs",
+     "article": "FRZ-ALM-SPH-50-05",
+     "price": 1120,
+     "is_new": 0
+    }
+   ]
+  },
+  {
+   "slug": "scissors",
+   "title": {
+    "en": "Anatomical scissors",
+    "ru": "Анатомические ножницы"
+   },
+   "desc": {
+    "en": "Lengthened blades so the hand stays relaxed; the curved tip enters the sinuses for a sealing cut. Hand-sharpened. A unique shape for left-handed masters too.",
+    "ru": "Удлинённое полотно, чтобы кисть не напрягалась; загнутый кончик заходит в синусы и делает запечатывающий срез. Исключительно ручная заточка. Есть форма для левшей."
+   },
+   "items": [
+    {
+     "name_ru": "Ножницы для маникюра ПРО Правша",
+     "name_en": "PRO scissors, right-handed",
+     "article": "SCN-PRO-RHT",
+     "price": 2100,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Ножницы для маникюра ПРО Левша",
+     "name_en": "PRO scissors, left-handed",
+     "article": "SCN-PRO-LFT",
+     "price": 2100,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Ножницы для маникюра № 002",
+     "name_en": "Scissors No. 002",
+     "article": "SCN-002-RHT",
+     "price": 3200,
+     "is_new": 1
+    }
+   ]
+  },
+  {
+   "slug": "mousse",
+   "title": {
+    "en": "Gel mousse",
+    "ru": "Гель-муссы"
+   },
+   "desc": {
+    "en": "A new line for repairs and designs. The dense texture does not spread or self-level, so it holds its shape without extra effort and keeps parallels, angles and the stress zone intact.",
+    "ru": "Новинка в линейке. Плотная текстура не растекается и не самовыравнивается, держит форму без лишних усилий и сохраняет параллели, углы и торец при отрастании."
+   },
+   "items": [
+    {
+     "name_ru": "Гель-мусс прозрачный, 15 г",
+     "name_en": "Gel mousse, clear, 15 g",
+     "article": "GM-PRO-00-15",
+     "price": 780,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-мусс конструирующий камуфлирующий № 01, 15 г",
+     "name_en": "Building camouflage gel mousse No. 01, 15 g",
+     "article": "GM-KAM-01-15",
+     "price": 780,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-мусс конструирующий камуфлирующий № 02, 15 г",
+     "name_en": "Building camouflage gel mousse No. 02, 15 g",
+     "article": "GM-KAM-02-15",
+     "price": 780,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-мусс конструирующий камуфлирующий № 04, 15 г",
+     "name_en": "Building camouflage gel mousse No. 04, 15 g",
+     "article": "GM-KAM-04-15",
+     "price": 780,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-мусс конструирующий камуфлирующий № 23, 15 г",
+     "name_en": "Building camouflage gel mousse No. 23, 15 g",
+     "article": "GM-KAM-23-15",
+     "price": 780,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-мусс конструирующий цветной № 12, 15 г",
+     "name_en": "Building colored gel mousse No. 12, 15 g",
+     "article": "GM-COL-12-15",
+     "price": 780,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-мусс конструирующий цветной № 13, 15 г",
+     "name_en": "Building colored gel mousse No. 13, 15 g",
+     "article": "GM-COL-13-15",
+     "price": 780,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-мусс конструирующий цветной № 15, 15 г",
+     "name_en": "Building colored gel mousse No. 15, 15 g",
+     "article": "GM-COL-15-15",
+     "price": 780,
+     "is_new": 0
+    }
+   ]
+  },
+  {
+   "slug": "degr",
+   "title": {
+    "en": "Degreaser",
+    "ru": "Обезжириватель"
+   },
+   "desc": {
+    "en": "Only two components: isopropyl alcohol and ethyl acetate. No oils or fragrances, so it suits allergy sufferers and works as a dehydrator.",
+    "ru": "Всего 2 компонента: изопропиловый спирт и этилацетат. Без масел и отдушек — подходит аллергикам и работает как дегидратор."
+   },
+   "items": [
+    {
+     "name_ru": "Обезжириватель для ногтей, 250 мл",
+     "name_en": "Nail degreaser, 250 ml",
+     "article": "OBJ-N-250",
+     "price": 620,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Обезжириватель для ногтей, 1000 мл",
+     "name_en": "Nail degreaser, 1000 ml",
+     "article": "OBJ-N-1000",
+     "price": 2100,
+     "is_new": 0
+    }
+   ]
+  },
+  {
+   "slug": "care",
+   "title": {
+    "en": "Spa rituals for clients",
+    "ru": "СПА-ритуалы для клиентов"
+   },
+   "desc": {
+    "en": "Premium skin care: cold cream-paraffin, cold paraffin mask, dry cuticle oil and cuticle wax.",
+    "ru": "Премиальный уход за кожей: холодный крем-парафин, холодная парафин-маска, сухое масло и воск для кутикулы."
+   },
+   "items": [
+    {
+     "name_ru": "Крем-парафин холодный для рук Лаванда, 20 мл",
+     "name_en": "Cold cream-paraffin for hands, Lavender, 20 ml",
+     "article": "CRP-LAV-20",
+     "price": 440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Крем-парафин холодный для рук Арбуз, 20 мл",
+     "name_en": "Cold cream-paraffin for hands, Watermelon, 20 ml",
+     "article": "CRP-ARB-20",
+     "price": 440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Крем-парафин холодный для рук Виноград, 20 мл",
+     "name_en": "Cold cream-paraffin for hands, Grape, 20 ml",
+     "article": "CRP-VIN-20",
+     "price": 440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Парафин-маска для рук Путешествие по Франции, 20 мл",
+     "name_en": "Paraffin hand mask, Journey through France, 20 ml",
+     "article": "PAR-FR-20",
+     "price": 520,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Парафин-маска для рук Цветы Франции, 20 мл",
+     "name_en": "Paraffin hand mask, Flowers of France, 20 ml",
+     "article": "PAR-FL-20",
+     "price": 520,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Масло сухое для кутикулы Банан, 33 мл",
+     "name_en": "Dry cuticle oil, Banana, 33 ml",
+     "article": "OIL-BAN-33",
+     "price": 670,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Масло сухое для кутикулы Океан, 33 мл",
+     "name_en": "Dry cuticle oil, Ocean, 33 ml",
+     "article": "OIL-OCE-33",
+     "price": 670,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Масло сухое для кутикулы Земляника, 33 мл",
+     "name_en": "Dry cuticle oil, Strawberry, 33 ml",
+     "article": "OIL-STR-33",
+     "price": 670,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Масло сухое для кутикулы Арбуз, 33 мл",
+     "name_en": "Dry cuticle oil, Watermelon, 33 ml",
+     "article": "OIL-ARB-33",
+     "price": 670,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Воск для кутикулы Мёд, 12 гр",
+     "name_en": "Cuticle wax, Honey, 12 g",
+     "article": "WAX-HON-12",
+     "price": 490,
+     "is_new": 0
+    }
+   ]
+  },
+  {
+   "slug": "polish",
+   "title": {
+    "en": "Gel polishes",
+    "ru": "Гель-лаки"
+   },
+   "desc": {
+    "en": "A universal collection: single-layer solid colours, foil, pearl, light-reflective and cat-eye gel polishes.",
+    "ru": "Универсальная коллекция: однослойные однотонные цвета, с фольгой, перламутровым эффектом, светоотражающие и кошачий глаз."
+   },
+   "items": [
+    {
+     "name_ru": "Гель-лак № 001, 8 мл",
+     "name_en": "Gel polish No. 001, 8 ml",
+     "article": "GL-001-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 002, 8 мл",
+     "name_en": "Gel polish No. 002, 8 ml",
+     "article": "GL-002-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 003, 8 мл",
+     "name_en": "Gel polish No. 003, 8 ml",
+     "article": "GL-003-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 004, 8 мл",
+     "name_en": "Gel polish No. 004, 8 ml",
+     "article": "GL-004-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 005, 8 мл",
+     "name_en": "Gel polish No. 005, 8 ml",
+     "article": "GL-005-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 006, 8 мл",
+     "name_en": "Gel polish No. 006, 8 ml",
+     "article": "GL-006-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 007, 8 мл",
+     "name_en": "Gel polish No. 007, 8 ml",
+     "article": "GL-007-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 008, 8 мл",
+     "name_en": "Gel polish No. 008, 8 ml",
+     "article": "GL-008-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 009, 8 мл",
+     "name_en": "Gel polish No. 009, 8 ml",
+     "article": "GL-009-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 010, 8 мл",
+     "name_en": "Gel polish No. 010, 8 ml",
+     "article": "GL-010-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 011, 8 мл",
+     "name_en": "Gel polish No. 011, 8 ml",
+     "article": "GL-011-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 012, 8 мл",
+     "name_en": "Gel polish No. 012, 8 ml",
+     "article": "GL-012-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 013, 8 мл",
+     "name_en": "Gel polish No. 013, 8 ml",
+     "article": "GL-013-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 014, 8 мл",
+     "name_en": "Gel polish No. 014, 8 ml",
+     "article": "GL-014-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 015, 8 мл",
+     "name_en": "Gel polish No. 015, 8 ml",
+     "article": "GL-015-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 016, 8 мл",
+     "name_en": "Gel polish No. 016, 8 ml",
+     "article": "GL-016-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 017, 8 мл",
+     "name_en": "Gel polish No. 017, 8 ml",
+     "article": "GL-017-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 018, 8 мл",
+     "name_en": "Gel polish No. 018, 8 ml",
+     "article": "GL-018-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 019, 8 мл",
+     "name_en": "Gel polish No. 019, 8 ml",
+     "article": "GL-019-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 020, 8 мл",
+     "name_en": "Gel polish No. 020, 8 ml",
+     "article": "GL-020-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 021, 8 мл",
+     "name_en": "Gel polish No. 021, 8 ml",
+     "article": "GL-021-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 022, 8 мл",
+     "name_en": "Gel polish No. 022, 8 ml",
+     "article": "GL-022-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 023, 8 мл",
+     "name_en": "Gel polish No. 023, 8 ml",
+     "article": "GL-023-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 024, 8 мл",
+     "name_en": "Gel polish No. 024, 8 ml",
+     "article": "GL-024-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 025, 8 мл",
+     "name_en": "Gel polish No. 025, 8 ml",
+     "article": "GL-025-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 026, 8 мл",
+     "name_en": "Gel polish No. 026, 8 ml",
+     "article": "GL-026-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 027, 8 мл",
+     "name_en": "Gel polish No. 027, 8 ml",
+     "article": "GL-027-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 028, 8 мл",
+     "name_en": "Gel polish No. 028, 8 ml",
+     "article": "GL-028-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 029, 8 мл",
+     "name_en": "Gel polish No. 029, 8 ml",
+     "article": "GL-029-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 030, 8 мл",
+     "name_en": "Gel polish No. 030, 8 ml",
+     "article": "GL-030-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 031, 8 мл",
+     "name_en": "Gel polish No. 031, 8 ml",
+     "article": "GL-031-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 032, 8 мл",
+     "name_en": "Gel polish No. 032, 8 ml",
+     "article": "GL-032-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 033 с дуохромными частицами, 8 мл",
+     "name_en": "Gel polish No. 033 with duochrome particles, 8 ml",
+     "article": "GL-DCH-033-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 034, 8 мл",
+     "name_en": "Gel polish No. 034, 8 ml",
+     "article": "GL-034-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 035, 8 мл",
+     "name_en": "Gel polish No. 035, 8 ml",
+     "article": "GL-035-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 036, 8 мл",
+     "name_en": "Gel polish No. 036, 8 ml",
+     "article": "GL-036-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 037, 8 мл",
+     "name_en": "Gel polish No. 037, 8 ml",
+     "article": "GL-037-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 038, 8 мл",
+     "name_en": "Gel polish No. 038, 8 ml",
+     "article": "GL-038-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 039, 8 мл",
+     "name_en": "Gel polish No. 039, 8 ml",
+     "article": "GL-039-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 040, 8 мл",
+     "name_en": "Gel polish No. 040, 8 ml",
+     "article": "GL-040-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 041, 8 мл",
+     "name_en": "Gel polish No. 041, 8 ml",
+     "article": "GL-041-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 042, 8 мл",
+     "name_en": "Gel polish No. 042, 8 ml",
+     "article": "GL-042-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 043, 8 мл",
+     "name_en": "Gel polish No. 043, 8 ml",
+     "article": "GL-043-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 044, 8 мл",
+     "name_en": "Gel polish No. 044, 8 ml",
+     "article": "GL-044-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 045, 8 мл",
+     "name_en": "Gel polish No. 045, 8 ml",
+     "article": "GL-045-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 046, 8 мл",
+     "name_en": "Gel polish No. 046, 8 ml",
+     "article": "GL-046-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 047, 8 мл",
+     "name_en": "Gel polish No. 047, 8 ml",
+     "article": "GL-047-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 048, 8 мл",
+     "name_en": "Gel polish No. 048, 8 ml",
+     "article": "GL-048-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 101, 8 мл",
+     "name_en": "Gel polish No. 101, 8 ml",
+     "article": "GL-101-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 102, 8 мл",
+     "name_en": "Gel polish No. 102, 8 ml",
+     "article": "GL-102-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 103, 8 мл",
+     "name_en": "Gel polish No. 103, 8 ml",
+     "article": "GL-103-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 104, 8 мл",
+     "name_en": "Gel polish No. 104, 8 ml",
+     "article": "GL-104-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 105, 8 мл",
+     "name_en": "Gel polish No. 105, 8 ml",
+     "article": "GL-105-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 106, 8 мл",
+     "name_en": "Gel polish No. 106, 8 ml",
+     "article": "GL-106-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 107, 8 мл",
+     "name_en": "Gel polish No. 107, 8 ml",
+     "article": "GL-107-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 108, 8 мл",
+     "name_en": "Gel polish No. 108, 8 ml",
+     "article": "GL-108-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 109, 8 мл",
+     "name_en": "Gel polish No. 109, 8 ml",
+     "article": "GL-109-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 110, 8 мл",
+     "name_en": "Gel polish No. 110, 8 ml",
+     "article": "GL-110-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 111, 8 мл",
+     "name_en": "Gel polish No. 111, 8 ml",
+     "article": "GL-111-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 201 с перламутровым эффектом, 8 мл",
+     "name_en": "Gel polish No. 201, pearl effect, 8 ml",
+     "article": "GL-PER-201-8",
+     "price": 590,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 202 с перламутровым эффектом, 8 мл",
+     "name_en": "Gel polish No. 202, pearl effect, 8 ml",
+     "article": "GL-PER-202-8",
+     "price": 590,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 203 с перламутровым эффектом, 8 мл",
+     "name_en": "Gel polish No. 203, pearl effect, 8 ml",
+     "article": "GL-PER-203-8",
+     "price": 590,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 204 с перламутровым эффектом, 8 мл",
+     "name_en": "Gel polish No. 204, pearl effect, 8 ml",
+     "article": "GL-PER-204-8",
+     "price": 590,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 205 с перламутровым эффектом, 8 мл",
+     "name_en": "Gel polish No. 205, pearl effect, 8 ml",
+     "article": "GL-PER-205-8",
+     "price": 590,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 301 светоотражающий, 8 мл",
+     "name_en": "Gel polish No. 301, light-reflective, 8 ml",
+     "article": "GL-REF-301-8",
+     "price": 670,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 302 светоотражающий, 8 мл",
+     "name_en": "Gel polish No. 302, light-reflective, 8 ml",
+     "article": "GL-REF-302-8",
+     "price": 670,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 303 светоотражающий, 8 мл",
+     "name_en": "Gel polish No. 303, light-reflective, 8 ml",
+     "article": "GL-REF-303-8",
+     "price": 670,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 304 светоотражающий, 8 мл",
+     "name_en": "Gel polish No. 304, light-reflective, 8 ml",
+     "article": "GL-REF-304-8",
+     "price": 670,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 305 светоотражающий, 8 мл",
+     "name_en": "Gel polish No. 305, light-reflective, 8 ml",
+     "article": "GL-REF-305-8",
+     "price": 670,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 306 светоотражающий, 8 мл",
+     "name_en": "Gel polish No. 306, light-reflective, 8 ml",
+     "article": "GL-REF-306-8",
+     "price": 670,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 401 с фольгой, 8 мл",
+     "name_en": "Gel polish No. 401 with foil, 8 ml",
+     "article": "GL-FOI-401-8",
+     "price": 590,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 402 с фольгой, 8 мл",
+     "name_en": "Gel polish No. 402 with foil, 8 ml",
+     "article": "GL-FOI-402-8",
+     "price": 590,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 403 с фольгой, 8 мл",
+     "name_en": "Gel polish No. 403 with foil, 8 ml",
+     "article": "GL-FOI-403-8",
+     "price": 590,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 404 с фольгой, 8 мл",
+     "name_en": "Gel polish No. 404 with foil, 8 ml",
+     "article": "GL-FOI-404-8",
+     "price": 590,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 501 кошачий глаз 13D, 8 мл",
+     "name_en": "Gel polish No. 501, cat eye 13D, 8 ml",
+     "article": "GL-CEY-13D-501-8",
+     "price": 720,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 502 кошачий глаз, 8 мл",
+     "name_en": "Gel polish No. 502, cat eye, 8 ml",
+     "article": "GL-CEY-502-8",
+     "price": 590,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 503 кошачий глаз 9D, 8 мл",
+     "name_en": "Gel polish No. 503, cat eye 9D, 8 ml",
+     "article": "GL-CEY-9D-503-8",
+     "price": 670,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 504 кошачий глаз 9D, 8 мл",
+     "name_en": "Gel polish No. 504, cat eye 9D, 8 ml",
+     "article": "GL-CEY-9D-504-8",
+     "price": 670,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 505 кошачий глаз 9D, 8 мл",
+     "name_en": "Gel polish No. 505, cat eye 9D, 8 ml",
+     "article": "GL-CEY-9D-505-8",
+     "price": 670,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 506 кошачий глаз, 8 мл",
+     "name_en": "Gel polish No. 506, cat eye, 8 ml",
+     "article": "GL-CEY-506-8",
+     "price": 590,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 507 кошачий глаз 9D, 8 мл",
+     "name_en": "Gel polish No. 507, cat eye 9D, 8 ml",
+     "article": "GL-CEY-9D-507-8",
+     "price": 670,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 508 кошачий глаз 13D, 8 мл",
+     "name_en": "Gel polish No. 508, cat eye 13D, 8 ml",
+     "article": "GL-CEY-13D-508-8",
+     "price": 720,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 509 кошачий глаз, 8 мл",
+     "name_en": "Gel polish No. 509, cat eye, 8 ml",
+     "article": "GL-CEY-509-8",
+     "price": 590,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 601 камуфлирующий, 8 мл",
+     "name_en": "Gel polish No. 601, camouflage, 8 ml",
+     "article": "GL-CAM-601-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 602 камуфлирующий, 8 мл",
+     "name_en": "Gel polish No. 602, camouflage, 8 ml",
+     "article": "GL-CAM-602-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 603 камуфлирующий, 8 мл",
+     "name_en": "Gel polish No. 603, camouflage, 8 ml",
+     "article": "GL-CAM-603-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 604 камуфлирующий, 8 мл",
+     "name_en": "Gel polish No. 604, camouflage, 8 ml",
+     "article": "GL-CAM-604-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 605 камуфлирующий, 8 мл",
+     "name_en": "Gel polish No. 605, camouflage, 8 ml",
+     "article": "GL-CAM-605-8",
+     "price": 560,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель-лак № 606 камуфлирующий, 8 мл",
+     "name_en": "Gel polish No. 606, camouflage, 8 ml",
+     "article": "GL-CAM-606-8",
+     "price": 560,
+     "is_new": 0
+    }
+   ]
+  },
+  {
+   "slug": "tops",
+   "title": {
+    "en": "Top coats",
+    "ru": "Топы"
+   },
+   "desc": {
+    "en": "Anti-vandal tops for light and dark shades, camouflage tops (01, 02, 23), a light-reflective top, a cat-eye top and a velvet matte top that lasts up to 6 weeks.",
+    "ru": "Антивандальные топы для светлых и тёмных оттенков, камуфлирующие (01, 02, 23), светоотражающий, кошачий глаз и вельветовый матовый, который держится до 6 недель."
+   },
+   "items": [
+    {
+     "name_ru": "Топ для светлых оттенков, 15 мл",
+     "name_en": "Top for light shades, 15 ml",
+     "article": "TP-LGT-15",
+     "price": 860,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Топ для тёмных и неоновых оттенков, 15 мл",
+     "name_en": "Top for dark and neon shades, 15 ml",
+     "article": "TP-DARK-15",
+     "price": 860,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Топ светоотражающий, 15 мл",
+     "name_en": "Light-reflective top, 15 ml",
+     "article": "TP-REF-15",
+     "price": 890,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Топ камуфлирующий № 01, 15 мл",
+     "name_en": "Camouflage top No. 01, 15 ml",
+     "article": "TP-CAM-01-15",
+     "price": 890,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Топ камуфлирующий № 02, 15 мл",
+     "name_en": "Camouflage top No. 02, 15 ml",
+     "article": "TP-CAM-02-15",
+     "price": 890,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Топ камуфлирующий № 23, 15 мл",
+     "name_en": "Camouflage top No. 23, 15 ml",
+     "article": "TP-CAM-23-15",
+     "price": 890,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Топ Кошачий глаз, 15 мл",
+     "name_en": "Cat eye top, 15 ml",
+     "article": "TP-CEY-15",
+     "price": 890,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Топ вельветовый, 15 мл",
+     "name_en": "Velvet top, 15 ml",
+     "article": "TP-VEL-15",
+     "price": 860,
+     "is_new": 0
+    }
+   ]
+  },
+  {
+   "slug": "bases",
+   "title": {
+    "en": "Bases, 15 ml",
+    "ru": "Базы, 15 мл"
+   },
+   "desc": {
+    "en": "Perfect adhesion starts here. The thick universal base (pH 4) bonds natural nails to rigid material. The liquid matte base makes a controlled surface so gel does not slide toward the cuticle.",
+    "ru": "Идеальная сцепка зависит от них. Густая универсальная база (pH 4) даёт сцепку натурального ногтя с жёстким материалом. Матовая жидкая база создаёт контролируемую подложку: гель не плывёт к кутикуле."
+   },
+   "items": [
+    {
+     "name_ru": "База универсальная густая, 15 мл",
+     "name_en": "Thick universal base, 15 ml",
+     "article": "BA-UG-15",
+     "price": 720,
+     "is_new": 0
+    },
+    {
+     "name_ru": "База матовая жидкая, 15 мл",
+     "name_en": "Liquid matte base, 15 ml",
+     "article": "BA-ML-15",
+     "price": 720,
+     "is_new": 0
+    }
+   ]
+  },
+  {
+   "slug": "gels",
+   "title": {
+    "en": "Speed gels, 30 ml",
+    "ru": "Скоростные гели, 30 мл"
+   },
+   "desc": {
+    "en": "Three viscosities, from the most fluid to the thickest. Elastic in a thin layer, so no lifting; rigid in a medium-thick layer, so they hold the arch and self-level well.",
+    "ru": "Три вязкости — от самой жидкой до самой густой. В тонком слое эластичные, поэтому не дают отслоек, в средне-толстом жёсткие: держат арку и отлично просыхают."
+   },
+   "items": [
+    {
+     "name_ru": "Гель скоростной № 001, 30 мл",
+     "name_en": "Speed gel No. 001, 30 ml",
+     "article": "GS-001-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 002, 30 мл",
+     "name_en": "Speed gel No. 002, 30 ml",
+     "article": "GS-002-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 003, 30 мл",
+     "name_en": "Speed gel No. 003, 30 ml",
+     "article": "GS-003-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 004, 30 мл",
+     "name_en": "Speed gel No. 004, 30 ml",
+     "article": "GS-004-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 005, 30 мл",
+     "name_en": "Speed gel No. 005, 30 ml",
+     "article": "GS-005-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 006, 30 мл",
+     "name_en": "Speed gel No. 006, 30 ml",
+     "article": "GS-006-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 007, 30 мл",
+     "name_en": "Speed gel No. 007, 30 ml",
+     "article": "GS-007-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 008, 30 мл",
+     "name_en": "Speed gel No. 008, 30 ml",
+     "article": "GS-008-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 009, 30 мл",
+     "name_en": "Speed gel No. 009, 30 ml",
+     "article": "GS-009-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 010, 30 мл",
+     "name_en": "Speed gel No. 010, 30 ml",
+     "article": "GS-010-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 011, 30 мл",
+     "name_en": "Speed gel No. 011, 30 ml",
+     "article": "GS-011-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 012, 30 мл",
+     "name_en": "Speed gel No. 012, 30 ml",
+     "article": "GS-012-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 013, 30 мл",
+     "name_en": "Speed gel No. 013, 30 ml",
+     "article": "GS-013-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 014 с шиммером, 30 мл",
+     "name_en": "Speed gel No. 014 with shimmer, 30 ml",
+     "article": "GS-SHM-014-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 015 с шиммером, 30 мл",
+     "name_en": "Speed gel No. 015 with shimmer, 30 ml",
+     "article": "GS-SHM-015-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 016 с шиммером, 30 мл",
+     "name_en": "Speed gel No. 016 with shimmer, 30 ml",
+     "article": "GS-SHM-016-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 017 с шиммером, 30 мл",
+     "name_en": "Speed gel No. 017 with shimmer, 30 ml",
+     "article": "GS-SHM-017-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 018 с шиммером, 30 мл",
+     "name_en": "Speed gel No. 018 with shimmer, 30 ml",
+     "article": "GS-SHM-018-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 019 с шиммером, 30 мл",
+     "name_en": "Speed gel No. 019 with shimmer, 30 ml",
+     "article": "GS-SHM-019-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 020 с шиммером, 30 мл",
+     "name_en": "Speed gel No. 020 with shimmer, 30 ml",
+     "article": "GS-SHM-020-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 021 с шиммером, 30 мл",
+     "name_en": "Speed gel No. 021 with shimmer, 30 ml",
+     "article": "GS-SHM-021-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 022 с шиммером, 30 мл",
+     "name_en": "Speed gel No. 022 with shimmer, 30 ml",
+     "article": "GS-SHM-022-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 023, 30 мл",
+     "name_en": "Speed gel No. 023, 30 ml",
+     "article": "GS-023-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 024, 30 мл",
+     "name_en": "Speed gel No. 024, 30 ml",
+     "article": "GS-024-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 101, 30 мл",
+     "name_en": "Thick speed gel No. 101, 30 ml",
+     "article": "GSG-101-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 102 с шиммером, 30 мл",
+     "name_en": "Thick speed gel No. 102 with shimmer, 30 ml",
+     "article": "GSG-SHM-102-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 103 с шиммером, 30 мл",
+     "name_en": "Thick speed gel No. 103 with shimmer, 30 ml",
+     "article": "GSG-SHM-103-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 104 с шиммером, 30 мл",
+     "name_en": "Thick speed gel No. 104 with shimmer, 30 ml",
+     "article": "GSG-SHM-104-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 105 с шиммером, 30 мл",
+     "name_en": "Thick speed gel No. 105 with shimmer, 30 ml",
+     "article": "GSG-SHM-105-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 106, 30 мл",
+     "name_en": "Thick speed gel No. 106, 30 ml",
+     "article": "GSG-106-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 107, 30 мл",
+     "name_en": "Thick speed gel No. 107, 30 ml",
+     "article": "GSG-107-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 108, 30 мл",
+     "name_en": "Thick speed gel No. 108, 30 ml",
+     "article": "GSG-108-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 109, 30 мл",
+     "name_en": "Thick speed gel No. 109, 30 ml",
+     "article": "GSG-109-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 110, 30 мл",
+     "name_en": "Thick speed gel No. 110, 30 ml",
+     "article": "GSG-110-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 111, 30 мл",
+     "name_en": "Thick speed gel No. 111, 30 ml",
+     "article": "GSG-111-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель моделирующий № 201, 30 мл",
+     "name_en": "Modeling gel No. 201, 30 ml",
+     "article": "GM-201-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель моделирующий № 202, 30 мл",
+     "name_en": "Modeling gel No. 202, 30 ml",
+     "article": "GM-202-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель моделирующий № 203, 30 мл",
+     "name_en": "Modeling gel No. 203, 30 ml",
+     "article": "GM-203-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель моделирующий № 204 с шиммером, 30 мл",
+     "name_en": "Modeling gel No. 204 with shimmer, 30 ml",
+     "article": "GM-SHM-204-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель моделирующий № 205 с шиммером, 30 мл",
+     "name_en": "Modeling gel No. 205 with shimmer, 30 ml",
+     "article": "GM-SHM-205-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель моделирующий № 206, 30 мл",
+     "name_en": "Modeling gel No. 206, 30 ml",
+     "article": "GM-206-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель моделирующий № 207, 30 мл",
+     "name_en": "Modeling gel No. 207, 30 ml",
+     "article": "GM-207-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель моделирующий № 208, 30 мл",
+     "name_en": "Modeling gel No. 208, 30 ml",
+     "article": "GM-208-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель моделирующий № 209, 30 мл",
+     "name_en": "Modeling gel No. 209, 30 ml",
+     "article": "GM-209-30",
+     "price": 1440,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель моделирующий № 210, 30 мл",
+     "name_en": "Modeling gel No. 210, 30 ml",
+     "article": "GM-210-30",
+     "price": 1440,
+     "is_new": 0
+    }
+   ]
+  },
+  {
+   "slug": "flip",
+   "title": {
+    "en": "Speed gels in a flip jar, 20 g",
+    "ru": "Скоростные гели в банке-флиппере, 20 г"
+   },
+   "desc": {
+    "en": "The lid opens with one hand, and the inner rim lets you wipe excess material off the brush and return it to the jar. Same three viscosities.",
+    "ru": "Крышка открывается одной рукой, а внутренний бортик помогает снять излишки материала с кисти и вернуть обратно в банку. Те же три вязкости."
+   },
+   "items": [
+    {
+     "name_ru": "Гель скоростной № 001, 20 г",
+     "name_en": "Speed gel No. 001, 20 g",
+     "article": "GS-001-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 002, 20 г",
+     "name_en": "Speed gel No. 002, 20 g",
+     "article": "GS-002-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 003, 20 г",
+     "name_en": "Speed gel No. 003, 20 g",
+     "article": "GS-003-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 004, 20 г",
+     "name_en": "Speed gel No. 004, 20 g",
+     "article": "GS-004-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 005, 20 г",
+     "name_en": "Speed gel No. 005, 20 g",
+     "article": "GS-005-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 006, 20 г",
+     "name_en": "Speed gel No. 006, 20 g",
+     "article": "GS-006-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 007, 20 г",
+     "name_en": "Speed gel No. 007, 20 g",
+     "article": "GS-007-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 008, 20 г",
+     "name_en": "Speed gel No. 008, 20 g",
+     "article": "GS-008-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 009, 20 г",
+     "name_en": "Speed gel No. 009, 20 g",
+     "article": "GS-009-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 010, 20 г",
+     "name_en": "Speed gel No. 010, 20 g",
+     "article": "GS-010-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 011, 20 г",
+     "name_en": "Speed gel No. 011, 20 g",
+     "article": "GS-011-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 012, 20 г",
+     "name_en": "Speed gel No. 012, 20 g",
+     "article": "GS-012-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 013, 20 г",
+     "name_en": "Speed gel No. 013, 20 g",
+     "article": "GS-013-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 014 с шиммером, 20 г",
+     "name_en": "Speed gel No. 014 with shimmer, 20 g",
+     "article": "GS-SHM-014-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 015 с шиммером, 20 г",
+     "name_en": "Speed gel No. 015 with shimmer, 20 g",
+     "article": "GS-SHM-015-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 016 с шиммером, 20 г",
+     "name_en": "Speed gel No. 016 with shimmer, 20 g",
+     "article": "GS-SHM-016-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 017 с шиммером, 20 г",
+     "name_en": "Speed gel No. 017 with shimmer, 20 g",
+     "article": "GS-SHM-017-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 018 с шиммером, 20 г",
+     "name_en": "Speed gel No. 018 with shimmer, 20 g",
+     "article": "GS-SHM-018-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 019 с шиммером, 20 г",
+     "name_en": "Speed gel No. 019 with shimmer, 20 g",
+     "article": "GS-SHM-019-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 020 с шиммером, 20 г",
+     "name_en": "Speed gel No. 020 with shimmer, 20 g",
+     "article": "GS-SHM-020-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 021 с шиммером, 20 г",
+     "name_en": "Speed gel No. 021 with shimmer, 20 g",
+     "article": "GS-SHM-021-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 022 с шиммером, 20 г",
+     "name_en": "Speed gel No. 022 with shimmer, 20 g",
+     "article": "GS-SHM-022-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 023, 20 г",
+     "name_en": "Speed gel No. 023, 20 g",
+     "article": "GS-023-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 024, 20 г",
+     "name_en": "Speed gel No. 024, 20 g",
+     "article": "GS-024-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 025 с шиммером, 20 г",
+     "name_en": "Speed gel No. 025 with shimmer, 20 g",
+     "article": "GS-SHM-025-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 026 с шиммером, 20 г",
+     "name_en": "Speed gel No. 026 with shimmer, 20 g",
+     "article": "GS-SHM-026-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 027 с шиммером, 20 г",
+     "name_en": "Speed gel No. 027 with shimmer, 20 g",
+     "article": "GS-SHM-027-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 028 с шиммером, 20 г",
+     "name_en": "Speed gel No. 028 with shimmer, 20 g",
+     "article": "GS-SHM-028-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 029 с шиммером, 20 г",
+     "name_en": "Speed gel No. 029 with shimmer, 20 g",
+     "article": "GS-SHM-029-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 030, 20 г",
+     "name_en": "Speed gel No. 030, 20 g",
+     "article": "GS-030-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 102 с шиммером, 20 г",
+     "name_en": "Thick speed gel No. 102 with shimmer, 20 g",
+     "article": "GSG-SHM-102-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 106, 20 г",
+     "name_en": "Thick speed gel No. 106, 20 g",
+     "article": "GSG-106-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 112, 20 г",
+     "name_en": "Thick speed gel No. 112, 20 g",
+     "article": "GSG-112-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 113, 20 г",
+     "name_en": "Thick speed gel No. 113, 20 g",
+     "article": "GSG-113-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 114, 20 г",
+     "name_en": "Thick speed gel No. 114, 20 g",
+     "article": "GSG-114-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 115, 20 г",
+     "name_en": "Thick speed gel No. 115, 20 g",
+     "article": "GSG-115-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной густой № 116, 20 г",
+     "name_en": "Thick speed gel No. 116, 20 g",
+     "article": "GSG-116-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель моделирующий № 201, 20 г",
+     "name_en": "Modeling gel No. 201, 20 g",
+     "article": "GM-201-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель моделирующий № 207, 20 г",
+     "name_en": "Modeling gel No. 207, 20 g",
+     "article": "GM-207-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 301 с перламутром, 20 г",
+     "name_en": "Speed gel No. 301 with pearl, 20 g",
+     "article": "GS-PER-301-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 302 с перламутром, 20 г",
+     "name_en": "Speed gel No. 302 with pearl, 20 g",
+     "article": "GS-PER-302-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 303 с перламутром, 20 г",
+     "name_en": "Speed gel No. 303 with pearl, 20 g",
+     "article": "GS-PER-303-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 310 с сухоцветом, 20 г",
+     "name_en": "Speed gel No. 310 with dried flowers, 20 g",
+     "article": "GS-DRY-310-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 311 с сухоцветом, 20 г",
+     "name_en": "Speed gel No. 311 with dried flowers, 20 g",
+     "article": "GS-DRY-311-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 312 с сухоцветом, 20 г",
+     "name_en": "Speed gel No. 312 with dried flowers, 20 g",
+     "article": "GS-DRY-312-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 313 с сухоцветом, 20 г",
+     "name_en": "Speed gel No. 313 with dried flowers, 20 g",
+     "article": "GS-DRY-313-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 314 с шиммером и сухоцветом, 20 г",
+     "name_en": "Speed gel No. 314 with shimmer and dried flowers, 20 g",
+     "article": "GS-SHM-DRY-314-20",
+     "price": 980,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Гель скоростной № 315 с шиммером и сухоцветом, 20 г",
+     "name_en": "Speed gel No. 315 with shimmer and dried flowers, 20 g",
+     "article": "GS-SHM-DRY-315-20",
+     "price": 980,
+     "is_new": 0
+    }
+   ]
+  },
+  {
+   "slug": "tripods",
+   "title": {
+    "en": "Tripods",
+    "ru": "Штативы"
+   },
+   "desc": {
+    "en": "For your Reels. The table tripod is stable with a MagSafe mount. The floor tripod adjusts up to 170 cm, rolls on four wheels and has a 3-in-1 mount.",
+    "ru": "Штатив для ваших Reels. Настольный — стабильный, с креплением MagSafe. Напольный — высота до 170 см, четыре колёсика, крепление 3 в 1."
+   },
+   "items": [
+    {
+     "name_ru": "Штатив настольный магнитный",
+     "name_en": "Table tripod, magnetic",
+     "article": "SH-TAB-MAG",
+     "price": 3400,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Штатив напольный магнитный",
+     "name_en": "Floor tripod, magnetic",
+     "article": "SH-FLO-MAG",
+     "price": 4980,
+     "is_new": 0
+    }
+   ]
+  },
+  {
+   "slug": "primer",
+   "title": {
+    "en": "Primer",
+    "ru": "Праймер"
+   },
+   "desc": {
+    "en": "Contains Bis-GMA for maximum adhesion, fewer lifts and longer wear. Ideal for difficult nails and a moist nail plate.",
+    "ru": "В составе Bis-GMA: максимальная адгезия, меньше отслоек, дольше носка. Подходит для сложных ногтей и влажной пластины."
+   },
+   "items": [
+    {
+     "name_ru": "Праймер бескислотный, 15 мл",
+     "name_en": "Acid-free primer, 15 ml",
+     "article": "PRM-BK-15",
+     "price": 520,
+     "is_new": 0
+    }
+   ]
+  },
+  {
+   "slug": "magnets",
+   "title": {
+    "en": "Magnets",
+    "ru": "Магниты"
+   },
+   "desc": {
+    "en": "Set of three engraved magnets (6, 9.5 and 15 cm) for cat-eye effects, including a stylus for Korean and silk designs.",
+    "ru": "Набор из трёх магнитов длиной 6, 9,5 и 15 см для кошачьего глаза, включая стилус для корейских и шёлковых дизайнов."
+   },
+   "items": [
+    {
+     "name_ru": "Набор магнитов для маникюра, 3 шт",
+     "name_en": "Magnet set, 3 pcs",
+     "article": "MAG-SET-003",
+     "price": 1690,
+     "is_new": 0
+    }
+   ]
+  },
+  {
+   "slug": "brushes",
+   "title": {
+    "en": "Brushes SARKISIAN × Roubloff",
+    "ru": "Кисти SARKISIAN × Roubloff"
+   },
+   "desc": {
+    "en": "Oval brushes №4, №5 and №6 for building and modeling; thin brushes №5/0 and №10/0 for lines, French and fine details.",
+    "ru": "Овальные №4, №5 и №6 для укрепления и моделирования; тонкие №5/0 и №10/0 для линий, френча и мелких деталей."
+   },
+   "items": [
+    {
+     "name_ru": "Кисть 4 коричневая синтетика/ овальная/ ручка фигурная чёрная глянцевая",
+     "name_en": "Brush 4, brown synthetic, oval, glossy black figured handle",
+     "article": "BR-S4-OV-BK",
+     "price": 480,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Кисть 5 коричневая синтетика/ овальная/ ручка фигурная чёрная глянцевая",
+     "name_en": "Brush 5, brown synthetic, oval, glossy black figured handle",
+     "article": "BR-S5-OV-BK",
+     "price": 480,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Кисть 5/0 синтетика имитация колонка/ страйпер/ ручка фигурная чёрная глянцевая",
+     "name_en": "Brush 5/0, synthetic kolinsky imitation, striper, glossy black figured handle",
+     "article": "BR-S50-STR-BK",
+     "price": 620,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Кисть 10/0 синтетика имитация колонка/ страйпер/  ручка фигурная чёрная глянцевая",
+     "name_en": "Brush 10/0, synthetic kolinsky imitation, striper, glossy black figured handle",
+     "article": "BR-S100-STR-BK",
+     "price": 620,
+     "is_new": 0
+    },
+    {
+     "name_ru": "Кисть 6 синтетика имитация колонка/ овальная/ ручка складная серебристая",
+     "name_en": "Brush 6, synthetic kolinsky imitation, oval, foldable silver handle",
+     "article": "BR-S6-OV-SL",
+     "price": 980,
+     "is_new": 0
+    }
+   ]
+  }
+ ]
+}

@@ -67,7 +67,7 @@ h1,h2,h3,p{margin:0}button{font:inherit;cursor:pointer}:focus-visible{outline:2p
 .price{text-align:right;font-weight:700}.price s{display:block;font-weight:400;color:var(--mut);font-size:13px}
 .step{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;justify-content:space-between}
 .step button{width:34px;height:36px;border:0;background:none;color:#111;font-size:20px}.step button:hover{background:var(--soft)}
-.step span{min-width:24px;text-align:center;font-weight:700}.qin{width:44px;border:0;background:none;text-align:center;font:inherit;font-weight:700;color:#111;padding:0;-moz-appearance:textfield}.qin:focus{outline:none;background:#e8f0fb;border-radius:4px}
+.step span{min-width:24px;text-align:center;font-weight:700}.qin{width:44px;border:0;background:none;text-align:center;font:inherit;font-weight:700;color:#111;padding:0;-moz-appearance:textfield}.qin:focus{outline:none;background:#e8f0fb;border-radius:4px}.art{display:block;font-size:11px;color:var(--mut);font-weight:400;letter-spacing:.03em;margin-top:2px}
 .row.on{background:var(--soft);box-shadow:-12px 0 0 var(--soft),12px 0 0 var(--soft)}
 .bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:720px;margin:0 auto;background:var(--blue);color:#111;z-index:20;border-radius:8px;padding:10px 10px 10px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .bar[hidden]{display:none}
@@ -253,7 +253,7 @@ T.en.sending='Sending…';T.ru.sending='Отправляем…';
 function loadCatalog(){
  if(!catalogPromise)catalogPromise=fetch('/api/catalog').then(r=>r.json()).then(d=>{
   buildPricing(d);
-  CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id])}));
+  CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id,it.isNew?1:0,it.article||''])}));
   for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;
   SOCIAL=d.social||{};
   const langs=d.langs||['en','ru'],curs=d.currencies||['USD','EUR','RUB'];
@@ -302,7 +302,7 @@ const $=s=>document.querySelector(s),tr=k=>T[lang][k];
 const money=v=>new Intl.NumberFormat(LOCALE[lang],{style:'currency',currency:cur,minimumFractionDigits:0,maximumFractionDigits:2}).format(v);
 const ci=()=>({USD:0,EUR:1,RUB:2})[cur],pk=(rub,k)=>P[rub][ci()][k+1],unit=rub=>pk(rub,-1);
 const nm=i=>i[lang==='ru'?1:0];
-const flat=()=>CATS.flatMap(c=>c.items.map((it,i)=>({key:c.id+i,iid:it[3],name:nm(it),rub:it[2],p:unit(it[2])})));
+const flat=()=>CATS.flatMap(c=>c.items.map((it,i)=>({key:c.id+i,iid:it[3],name:nm(it),art:it[5]||'',rub:it[2],p:unit(it[2])})));
 function tier(sub){let k=-1;TIER_FROM[cur].forEach((v,i)=>{if(sub>=v)k=i});return k}
 function calc(){const lines=flat().filter(l=>cart[l.key]).map(l=>({...l,q:cart[l.key]}));
  const sub=lines.reduce((s,l)=>s+l.p*l.q,0),k=tier(sub),pct=k<0?0:TIER_PCT[k],tot=lines.reduce((s,l)=>s+pk(l.rub,k)*l.q,0),dsc=Math.round((sub-tot)*100)/100;
@@ -316,14 +316,17 @@ function build(){
  $('#wt').textContent=tr('wt');$('#wn').textContent=tr('wn');$('#wf').textContent=tr('wf');$('#foot').textContent=tr('foot');
  $('#tiers').innerHTML=TIER_FROM[cur].map((v,i)=>`<div><b>−${TIER_PCT[i]}%</b><span>${tr('from')} ${money(v)}</span></div>`).join('');
  $('#tiles').innerHTML=CATS.map(c=>`<a class="tile" href="#c-${c.id}"><img src="${IMG[c.id]}" alt=""><span class="cap"><b>${c.t[lang]}</b></span></a>`).join('');
- const m=CATS.find(c=>c.id==='mousse');
+ let featC=null,featI=0;
+ CATS.forEach(c=>c.items.forEach((it,i)=>{if(it[4]&&!featC){featC=c;featI=i}}));
+ if(!featC){featC=CATS[0];featI=0}
+ const m=featC,fit=m.items[featI];
  $('#feat').style.backgroundImage=`url(${IMG.tex})`;
- $('#feat').innerHTML=`<h2 class="h2">${tr('newH')}</h2><div class="cover"><img src="${IMG[m.id]}" alt=""></div><p class="fc">${m.t[lang]} · ${money(unit(m.items[0][2]))}</p><button class="addp" data-d="1" data-k="${m.id}0">+ ${tr('add')}</button>`;
+ $('#feat').innerHTML=`<h2 class="h2">${tr('newH')}</h2><div class="cover"><img src="${IMG[m.id]}" alt=""></div><p class="fc">${fit[lang==='ru'?1:0]} · ${money(unit(fit[2]))}</p><button class="addp" data-d="1" data-k="${m.id}${featI}">+ ${tr('add')}</button>`;
  $('#tk2').innerHTML=`<h2 class="ser">${tr('tH')}</h2><p class="note">${tr('tN')}</p><div class="acts"><button class="btn" data-act="open">${tr('review')}</button></div>`;
  $('#open').textContent=tr('review');
  subTexts();
  $('#catalog').innerHTML=CATS.map(c=>`<section class="cat card" id="c-${c.id}"><div class="ch"><h2 class="h2">${c.t[lang]}</h2><div class="cimg"><img src="${IMG[c.id]}" alt=""></div></div><p class="story">${c.d[lang]}</p><div class="th"><span>${tr('item')}</span><span>${tr('price')}</span><span>${tr('qty')}</span></div>`+
-  c.items.map((it,i)=>`<div class="row" data-row="${c.id+i}"><div>${nm(it)}</div><div class="price" data-p="${it[2]}"></div><div class="step"><button data-d="-1" data-k="${c.id+i}" aria-label="−" title="${tr('minus')}">−</button><input class="qin" data-q="${c.id+i}" value="0" inputmode="numeric" autocomplete="off" aria-label="${tr('qty')}"><button data-d="1" data-k="${c.id+i}" aria-label="+" title="${tr('plus')}">+</button></div></div>`).join('')+`</section>`).join('');
+  c.items.map((it,i)=>`<div class="row" data-row="${c.id+i}"><div>${nm(it)}${it[5]?'<span class="art">'+it[5]+'</span>':''}</div><div class="price" data-p="${it[2]}"></div><div class="step"><button data-d="-1" data-k="${c.id+i}" aria-label="−" title="${tr('minus')}">−</button><input class="qin" data-q="${c.id+i}" value="0" inputmode="numeric" autocomplete="off" aria-label="${tr('qty')}"><button data-d="1" data-k="${c.id+i}" aria-label="+" title="${tr('plus')}">+</button></div></div>`).join('')+`</section>`).join('');
  update();
 }
 function renderBar(c){
@@ -366,7 +369,7 @@ function renderDoc(){
  lastOrder={contact:{name:v('name'),company:v('company'),email:v('email'),phone:v('phone'),country:v('country'),comment:v('comment')}};
  const info=['name','company','email','phone','country'].filter(f=>v(f)).map(f=>`<div>${tr(f)}: <b>${esc(v(f))}</b></div>`).join('');
  const html=`<h2>SARKISIAN — ${tr('doc')}</h2><div class="note">${tr('date')}: ${new Date().toLocaleDateString(LOCALE[lang])}</div><div style="margin:12px 0">${info}</div>
- <table><tr><th>${tr('item')}</th><th>${tr('qty')}</th><th>${tr('price')}</th><th>${tr('sum')}</th></tr>${c.lines.map(l=>`<tr><td>${l.name}</td><td>${l.q}</td><td>${money(l.p)}</td><td>${money(Math.round(l.p*l.q*100)/100)}</td></tr>`).join('')}</table>
+ <table><tr><th>${tr('item')}</th><th>${tr('qty')}</th><th>${tr('price')}</th><th>${tr('sum')}</th></tr>${c.lines.map(l=>`<tr><td>${l.name}${l.art?'<span class="art">'+l.art+'</span>':''}</td><td>${l.q}</td><td>${money(l.p)}</td><td>${money(Math.round(l.p*l.q*100)/100)}</td></tr>`).join('')}</table>
  <table class="tot"><tr><td>${tr('sub2')}</td><td>${money(c.sub)}</td></tr><tr><td>${tr('disc')} ${c.pct}%</td><td>−${money(c.dsc)}</td></tr><tr><td class="g">${tr('total')}</td><td class="g">${money(Math.round(c.tot*100)/100)}</td></tr></table>
  ${v('comment')?`<p>${tr('comment')}: ${esc(v('comment'))}</p>`:''}<p class="note">${tr('docnote')}</p>`;
  $('#doc-print').innerHTML=html;

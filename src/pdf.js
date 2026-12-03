@@ -103,7 +103,8 @@ async function generateOrderPdf({ order, contact, lang, currency, orderRef }) {
   doc.moveTo(50, doc.y).lineTo(545, doc.y).lineWidth(0.5).strokeColor('#999').stroke();
   doc.moveDown(0.3);
   for (const l of order.lines) {
-    tableRow(doc, [l.name, String(l.qty), money(l.unit, currency, lang), money(l.sum, currency, lang)], cols);
+    const nm = l.article ? `${l.name} · ${l.article}` : l.name;
+    tableRow(doc, [nm, String(l.qty), money(l.unit, currency, lang), money(l.sum, currency, lang)], cols);
   }
   doc.moveDown(0.3);
   doc.moveTo(50, doc.y).lineTo(545, doc.y).lineWidth(0.5).strokeColor('#999').stroke();
@@ -143,10 +144,11 @@ async function generatePricePdf({ catalog, pricing, lang, currency }) {
       const p = priceFor(item.priceRub, currency, -1, pricing);
       ensureSpace(doc, 14);
       const y = doc.y;
+      const nm = (item.name[lang] || item.name.ru) + (item.article ? ` · ${item.article}` : '');
       doc.font('reg').fontSize(9).fillColor('#111');
-      doc.text(item.name[lang] || item.name.ru, cols[0].x, y, { width: cols[0].w });
+      doc.text(nm, cols[0].x, y, { width: cols[0].w });
       doc.text(money(p, currency, lang), cols[1].x, y, { width: cols[1].w, align: 'right' });
-      doc.y = y + Math.max(doc.heightOfString(item.name[lang] || item.name.ru, { width: cols[0].w }), 12) + 3;
+      doc.y = y + Math.max(doc.heightOfString(nm, { width: cols[0].w }), 12) + 3;
     }
   }
 

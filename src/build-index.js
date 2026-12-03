@@ -56,7 +56,7 @@ T.en.sending='Sending…';T.ru.sending='Отправляем…';
 function loadCatalog(){
  if(!catalogPromise)catalogPromise=fetch('/api/catalog').then(r=>r.json()).then(d=>{
   buildPricing(d);
-  CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id])}));
+  CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id,it.isNew?1:0,it.article||''])}));
   for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;
  });
  return catalogPromise;
@@ -81,7 +81,7 @@ async function sendOrder(btn){
 loadCatalog();`
 );
 
-// 5. Блок «Новинка»: контент вправо + без хардкода цены/ключа mousse
+// 5. Блок «Новинка»: контент вправо; позиция — товар с флагом NEW из каталога
 replaceOnce(
   'padding:clamp(20px,4vw,48px) 14px 34px;text-align:center}',
   'padding:clamp(20px,4vw,48px) clamp(16px,5vw,64px) 34px 14px;text-align:right}'
@@ -90,14 +90,22 @@ replaceOnce(
   '.cover{width:min(340px,72%);margin:-10px auto 0;',
   '.cover{width:min(280px,60%);margin:10px 0 0 auto;'
 );
-replaceOnce('${money(unit(780))}', '${money(unit(m.items[0][2]))}');
-replaceOnce('data-k="mousse0"', 'data-k="${m.id}0"');
-replaceOnce('src="${IMG.mousse}"', 'src="${IMG[m.id]}"');
+replaceOnce(
+  ` const m=CATS.find(c=>c.id==='mousse');
+ $('#feat').style.backgroundImage=\`url(\${IMG.tex})\`;
+ $('#feat').innerHTML=\`<h2 class="h2">\${tr('newH')}</h2><div class="cover"><img src="\${IMG.mousse}" alt=""></div><p class="fc">\${m.t[lang]} · \${money(unit(780))}</p><button class="addp" data-d="1" data-k="mousse0">+ \${tr('add')}</button>\`;`,
+  ` let featC=null,featI=0;
+ CATS.forEach(c=>c.items.forEach((it,i)=>{if(it[4]&&!featC){featC=c;featI=i}}));
+ if(!featC){featC=CATS[0];featI=0}
+ const m=featC,fit=m.items[featI];
+ $('#feat').style.backgroundImage=\`url(\${IMG.tex})\`;
+ $('#feat').innerHTML=\`<h2 class="h2">\${tr('newH')}</h2><div class="cover"><img src="\${IMG[m.id]}" alt=""></div><p class="fc">\${fit[lang==='ru'?1:0]} · \${money(unit(fit[2]))}</p><button class="addp" data-d="1" data-k="\${m.id}\${featI}">+ \${tr('add')}</button>\`;`
+);
 
-// 6. flat(): добавить id товара из БД
+// 6. flat(): id товара из БД + артикул
 replaceOnce(
   '({key:c.id+i,name:nm(it),rub:it[2],p:unit(it[2])})',
-  '({key:c.id+i,iid:it[3],name:nm(it),rub:it[2],p:unit(it[2])})'
+  "({key:c.id+i,iid:it[3],name:nm(it),art:it[5]||'',rub:it[2],p:unit(it[2])})"
 );
 
 // 7. build() после выбора валюты — только когда каталог загружен
@@ -356,6 +364,14 @@ $('#subgo').onclick=async()=>{
 
 // 17. Количество — поле ввода, а не только +/−
 replaceOnce(
+  '<div class="row" data-row="${c.id+i}"><div>${nm(it)}</div>',
+  `<div class="row" data-row="\${c.id+i}"><div>\${nm(it)}\${it[5]?'<span class="art">'+it[5]+'</span>':''}</div>`
+);
+replaceOnce(
+  '<tr><td>${l.name}</td><td>${l.q}</td><td>${money(l.p)}</td>',
+  `<tr><td>\${l.name}\${l.art?'<span class="art">'+l.art+'</span>':''}</td><td>\${l.q}</td><td>\${money(l.p)}</td>`
+);
+replaceOnce(
   '<span data-q="${c.id+i}">0</span>',
   '<input class="qin" data-q="${c.id+i}" value="0" inputmode="numeric" autocomplete="off" aria-label="${tr(\'qty\')}">'
 );
@@ -365,7 +381,7 @@ replaceOnce(
 );
 replaceOnce(
   '.step span{min-width:24px;text-align:center;font-weight:700}',
-  '.step span{min-width:24px;text-align:center;font-weight:700}.qin{width:44px;border:0;background:none;text-align:center;font:inherit;font-weight:700;color:#111;padding:0;-moz-appearance:textfield}.qin:focus{outline:none;background:#e8f0fb;border-radius:4px}'
+  '.step span{min-width:24px;text-align:center;font-weight:700}.qin{width:44px;border:0;background:none;text-align:center;font:inherit;font-weight:700;color:#111;padding:0;-moz-appearance:textfield}.qin:focus{outline:none;background:#e8f0fb;border-radius:4px}.art{display:block;font-size:11px;color:var(--mut);font-weight:400;letter-spacing:.03em;margin-top:2px}'
 );
 replaceOnce(
   "$('#subgo').onclick=async()=>{",
