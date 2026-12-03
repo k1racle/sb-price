@@ -1,6 +1,6 @@
 // Отправка PDF менеджеру: email (SMTP), Telegram Bot API, MAX Bot API.
 const nodemailer = require('nodemailer');
-const { ProxyAgent, fetch: undiciFetch } = require('undici');
+const { ProxyAgent, fetch: undiciFetch, FormData: UndiciFormData } = require('undici');
 const { getSetting } = require('./db');
 
 // Настройка берётся из админки (БД), fallback — переменная окружения.
@@ -54,7 +54,9 @@ async function sendTelegram({ pdfBuffer, filename, caption }) {
   const token = cfg('telegram_bot_token', 'TELEGRAM_BOT_TOKEN');
   const chatId = cfg('telegram_chat_id', 'TELEGRAM_CHAT_ID');
   if (!token || !chatId) return { ok: false, error: 'Telegram бот/chat_id не настроены' };
-  const form = new FormData();
+  // FormData из npm-undici: глобальный FormData Node несовместим
+  // с npm-овским fetch — файл теряется ("no document in the request")
+  const form = new UndiciFormData();
   form.append('chat_id', chatId);
   form.append('caption', caption.slice(0, 1024));
   form.append('document', new Blob([pdfBuffer], { type: 'application/pdf' }), filename);
