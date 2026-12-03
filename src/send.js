@@ -45,15 +45,16 @@ async function sendTelegram({ pdfBuffer, filename, caption }) {
   return { ok: true };
 }
 
-const MAX_API = 'https://botapi.max.ru';
+const MAX_API = 'https://platform-api2.max.ru';
 
 async function sendMax({ pdfBuffer, filename, caption }) {
   const token = cfg('max_bot_token', 'MAX_BOT_TOKEN');
   const chatId = cfg('max_chat_id', 'MAX_CHAT_ID');
   if (!token || !chatId) return { ok: false, error: 'MAX бот/chat_id не настроены' };
+  const auth = { Authorization: token };
 
   // 1. Получаем URL для загрузки файла
-  const up = await fetch(`${MAX_API}/uploads?type=file&access_token=${token}`, { method: 'POST' });
+  const up = await fetch(`${MAX_API}/uploads?type=file`, { method: 'POST', headers: auth });
   const upData = await up.json().catch(() => ({}));
   if (!up.ok || !upData.url) return { ok: false, error: 'MAX uploads: ' + (upData.message || `HTTP ${up.status}`) };
 
@@ -66,9 +67,9 @@ async function sendMax({ pdfBuffer, filename, caption }) {
   if (!upRes.ok || !fileToken) return { ok: false, error: 'MAX upload: ' + (upResData.message || `HTTP ${upRes.status}`) };
 
   // 3. Отправляем сообщение с вложением
-  const msg = await fetch(`${MAX_API}/messages?chat_id=${encodeURIComponent(chatId)}&access_token=${token}`, {
+  const msg = await fetch(`${MAX_API}/messages?chat_id=${encodeURIComponent(chatId)}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { ...auth, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       text: caption,
       attachments: [{ type: 'file', payload: { token: fileToken } }],

@@ -261,6 +261,42 @@ app.get('/api/admin/orders', requireAuth, (req, res) => {
   res.json({ orders: rows.map((r) => ({ ...r, results: JSON.parse(r.results || '{}') })) });
 });
 
+// Помощник: найти chat_id менеджера по последним событиям бота
+app.get('/api/admin/chat-id/:channel', requireAuth, async (req, res) => {
+  try {
+    const out = [];
+    if (req.params.channel === 'telegram') {
+      const token = getSetting('telegram_bot_token') || process.env.TELEGRAM_BOT_TOKEN;
+      if (!token) return res.status(400).json({ ok: false, error: 'Сначала сохраните токен Telegram-бота' });
+      const r = await fetch(`https://api.telegram.org/bot${token}/getUpdates`);
+      const d = await r.json();
+      if (!d.ok) return res.status(400).json({ ok: false, error: d.description || 'Telegram error' });
+      for (const u of d.result || []) {
+        const c = (u.message && u.message.chat) || (u.my_chat_member && u.my_chat_member.chat);
+        if (c) out.push({ chat_id: c.id, name: [c.first_name, c.last_name].filter(Boolean).join(' ') || c.title || '', username: c.username || '' });
+      }
+    } else if (req.params.channel === 'max') {
+      const token = getSetting('max_bot_token') || process.env.MAX_BOT_TOKEN;
+      if (!token) return res.status(400).json({ ok: false, error: 'Сначала сохраните токен MAX-бота' });
+      const r = await fetch('https://platform-api2.max.ru/updates', { headers: { Authorization: token } });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) return res.status(400).json({ ok: false, error: d.message || `HTTP ${r.status}` });
+      for (const u of d.updates || []) {
+        const cid = (u.message && u.message.recipient && u.message.recipient.chat_id) ?? u.chat_id;
+        const user = (u.message && u.message.sender) || u.user || {};
+        if (cid != null) out.push({ chat_id: cid, name: user.name || user.first_name || '', username: user.username || '' });
+      }
+    } else {
+      return res.status(400).json({ ok: false, error: 'unknown channel' });
+    }
+    // уникальные по chat_id, свежие в конце — берём последний
+    const uniq = [...new Map(out.map((x) => [String(x.chat_id), x])).values()];
+    res.json({ ok: true, chats: uniq });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: String(e.message || e) });
+  }
+});
+
 app.get('/api/admin/subscribers', requireAuth, (req, res) => {
   const rows = db.prepare('SELECT id, email, lang, created_at FROM subscribers ORDER BY id DESC LIMIT 1000').all();
   res.json({ subscribers: rows });

@@ -80,9 +80,12 @@ td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-s
       <h2>Куда отправлять заказы и прайс</h2>
       <label>Email менеджера</label><input id="s_manager_email">
       <div class="grid2">
-        <div><label>Telegram chat_id менеджера</label><input id="s_telegram_chat_id"></div>
-        <div><label>MAX chat_id менеджера</label><input id="s_max_chat_id"></div>
+        <div><label>Telegram chat_id менеджера</label><input id="s_telegram_chat_id">
+          <button type="button" data-find="telegram" style="margin-top:6px">Найти chat_id</button></div>
+        <div><label>MAX chat_id менеджера</label><input id="s_max_chat_id">
+          <button type="button" data-find="max" style="margin-top:6px">Найти chat_id</button></div>
       </div>
+      <p class="mut">Как найти chat_id: сохраните токен бота ниже → менеджер пишет боту любое сообщение (в Telegram — /start) → нажмите «Найти chat_id» → подставится автоматически.</p>
     </div>
     <div class="card">
       <h2>SMTP (отправка email)</h2>
@@ -256,6 +259,23 @@ async function loadOrders(){
     <td>${Object.entries(o.results).map(([ch,r])=>`<span class="${r.ok?'ok':'err'}">${ch}: ${r.ok?'OK':esc(r.error)}</span>`).join(' · ')}</td></tr>`).join('')}</table>`
   :'<p class="mut">Заказов пока нет.</p>';
 }
+
+// ===== поиск chat_id =====
+document.querySelectorAll('[data-find]').forEach(b=>b.onclick=async()=>{
+  const ch=b.dataset.find;
+  b.disabled=true;b.textContent='Ищем…';
+  try{
+    const r=await api('/api/admin/chat-id/'+ch);
+    if(!r.ok)throw new Error(r.error);
+    if(!r.chats.length){alert('Бот пока никому не писали. Пусть менеджер отправит боту любое сообщение и нажмите снова.');}
+    else{
+      const last=r.chats[r.chats.length-1];
+      $('#s_'+ch+'_chat_id').value=last.chat_id;
+      alert('Найден chat_id: '+last.chat_id+(last.name?' ('+last.name+')':'')+'\nПодставлен в поле. Не забудьте нажать «Сохранить настройки».');
+    }
+  }catch(e){if(e.message!=='unauthorized')alert('Ошибка: '+e.message)}
+  b.disabled=false;b.textContent='Найти chat_id';
+});
 
 // ===== подписчики =====
 async function loadSubs(){
