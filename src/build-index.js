@@ -155,18 +155,22 @@ replaceOnce(
 async function sendOrder(btn){`
 );
 
-// 10c. Шапка hero: без переключателей языка/валюты и логотипа-точки
+// 10c. Шапка hero: без переключателей, логотипа-точки и кнопки «Заказ»
 replaceOnce(
   '<img id="heroimg" alt=""><div class="dot">S</div>',
   '<img id="heroimg" alt="">'
 );
 replaceOnce(
   '<div class="chips"><button class="chip" id="c1" data-act="reset"></button><button class="chip br" id="c2" data-act="reset"></button><button class="chip bl" id="c3" data-act="open"></button></div>',
-  '<div class="chips"><button class="chip bl" id="c3" data-act="open"></button></div>'
+  ''
 );
 replaceOnce(
   "$('#c1').textContent=lang==='ru'?'Русский':'English';$('#c2').textContent=cur;",
   ''
+);
+replaceOnce(
+  "$('#bar').hidden=false;$('#c3').textContent=tr('order')+(c.n?' · '+c.n:'');renderBar(c);",
+  "$('#bar').hidden=false;renderBar(c);"
 );
 
 // 10b. Плитки категорий: без серой плашки, чёрное название поверх низа изображения

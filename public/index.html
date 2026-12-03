@@ -150,7 +150,7 @@ body{padding-bottom:120px!important}
   <div class="wrap">
     <p class="guide" id="guide"></p>
     <header class="hero"><img id="heroimg" alt="">
-      <div class="chips"><button class="chip bl" id="c3" data-act="open"></button></div>
+      
       <h1 class="wm">SARKISIAN</h1></header>
     <section class="about card" id="about"></section>
     <section class="tk" id="wholesale"><h2 class="ser" id="wt"></h2><p class="note" id="wn"></p><div class="tiers" id="tiers"></div><p class="note" id="wf"></p></section>
@@ -336,7 +336,7 @@ function update(){
  document.querySelectorAll('[data-q]').forEach(e=>{const q=cart[e.dataset.q]||0;if(e.tagName==='INPUT'){if(document.activeElement!==e)e.value=q}else e.textContent=q;e.closest('.row').classList.toggle('on',q>0)});
  document.querySelectorAll('[data-p]').forEach(e=>{const r=unit(+e.dataset.p),d=pk(+e.dataset.p,c.k);
   e.innerHTML=c.pct?`${money(Math.round(d*100)/100)}<s>${money(r)}</s>`:money(r)});
- $('#bar').hidden=false;$('#c3').textContent=tr('order')+(c.n?' · '+c.n:'');renderBar(c);
+ $('#bar').hidden=false;renderBar(c);
  if(!$('#m').hidden&&$('#sheet').dataset.v==='cart')renderCart();
 }
 function renderCart(){
