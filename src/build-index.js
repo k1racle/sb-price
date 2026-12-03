@@ -163,10 +163,14 @@ replaceOnce(
 async function sendOrder(btn){`
 );
 
-// 10d. Hero: кадрирование нового вертикального фото (голова и торс, как в макете)
+// 10d. Hero: кадрирование нового вертикального фото (выше), надпись во всю ширину
 replaceOnce(
   '.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}',
-  '.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}'
+  '.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 4%}'
+);
+replaceOnce(
+  '.hero .wm{position:relative;z-index:1;font-size:min(10.6vw,138px);padding:0 clamp(8px,1.6vw,22px) clamp(10px,2vw,26px);width:100%;text-align:center}',
+  '.hero .wm{position:relative;z-index:1;font-size:min(16vw,210px);letter-spacing:-.01em;padding:0 2px 8px;width:100%;text-align:center}'
 );
 
 // 10c. Шапка hero: без переключателей, логотипа-точки и кнопки «Заказ»
