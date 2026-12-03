@@ -258,8 +258,8 @@ replaceOnce(
 );
 
 replaceOnce(
-  'loadCatalog();',
-  `loadCatalog();
+  "document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});",
+  `document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 $('#subbtn').onclick=()=>{const p=$('#subpop');p.hidden=!p.hidden;if(!p.hidden){subTexts();renderSubSoc()}};
 $('#subcl').onclick=()=>{$('#subpop').hidden=true};
 document.addEventListener('click',e=>{const p=$('#subpop');if(!p.hidden&&!e.target.closest('#subw'))p.hidden=true});

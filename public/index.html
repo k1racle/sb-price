@@ -277,21 +277,6 @@ async function sendOrder(btn){
  btn.disabled=false;btn.textContent=tr('send');
 }
 loadCatalog();
-$('#subbtn').onclick=()=>{const p=$('#subpop');p.hidden=!p.hidden;if(!p.hidden){subTexts();renderSubSoc()}};
-$('#subcl').onclick=()=>{$('#subpop').hidden=true};
-document.addEventListener('click',e=>{const p=$('#subpop');if(!p.hidden&&!e.target.closest('#subw'))p.hidden=true});
-$('#subgo').onclick=async()=>{
- const em=$('#subem').value.trim(),msg=$('#submsg');
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent=tr('subErr');msg.className='submsg err';return}
- $('#subgo').disabled=true;
- try{
-  const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,lang})});
-  const d=await r.json();
-  if(!d.ok)throw new Error(d.error||'error');
-  msg.textContent=tr('subOk');msg.className='submsg ok';$('#subem').value='';
- }catch(err){msg.textContent='✗ '+err.message;msg.className='submsg err'}
- $('#subgo').disabled=false;
-};
 const $=s=>document.querySelector(s),tr=k=>T[lang][k];
 const money=v=>new Intl.NumberFormat(LOCALE[lang],{style:'currency',currency:cur,minimumFractionDigits:0,maximumFractionDigits:2}).format(v);
 const ci=()=>({USD:0,EUR:1,RUB:2})[cur],pk=(rub,k)=>P[rub][ci()][k+1],unit=rub=>pk(rub,-1);
@@ -387,6 +372,21 @@ document.addEventListener('click',e=>{
  else if(t.id==='pr')window.print();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+$('#subbtn').onclick=()=>{const p=$('#subpop');p.hidden=!p.hidden;if(!p.hidden){subTexts();renderSubSoc()}};
+$('#subcl').onclick=()=>{$('#subpop').hidden=true};
+document.addEventListener('click',e=>{const p=$('#subpop');if(!p.hidden&&!e.target.closest('#subw'))p.hidden=true});
+$('#subgo').onclick=async()=>{
+ const em=$('#subem').value.trim(),msg=$('#submsg');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent=tr('subErr');msg.className='submsg err';return}
+ $('#subgo').disabled=true;
+ try{
+  const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,lang})});
+  const d=await r.json();
+  if(!d.ok)throw new Error(d.error||'error');
+  msg.textContent=tr('subOk');msg.className='submsg ok';$('#subem').value='';
+ }catch(err){msg.textContent='✗ '+err.message;msg.className='submsg err'}
+ $('#subgo').disabled=false;
+};
 </script>
 </body>
 </html>
