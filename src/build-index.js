@@ -138,8 +138,8 @@ replaceOnce(
 // 12. Шрифты: Mont (текст) + заголовки Intro/Mont
 replaceOnce(
   ':root{color-scheme:dark',
-  `@font-face{font-family:Mont;src:url(/fonts/Mont-ExtraLightDEMO.otf) format('opentype');font-weight:100 500}
-@font-face{font-family:Mont;src:url(/fonts/Mont-HeavyDEMO.otf) format('opentype');font-weight:600 900}
+  `@font-face{font-family:Mont;src:url(/fonts/Mont-ExtraLightDEMO.otf) format('opentype');font-weight:100 500;unicode-range:U+0000-0024,U+0026-10FFFF}
+@font-face{font-family:Mont;src:url(/fonts/Mont-HeavyDEMO.otf) format('opentype');font-weight:600 900;unicode-range:U+0000-0024,U+0026-10FFFF}
 /* Купленный Intro: положите файлы в public/fonts и раскомментируйте
 @font-face{font-family:Intro;src:url(/fonts/Intro-Bold.woff2);font-weight:700}
 @font-face{font-family:Intro;src:url(/fonts/Intro-Black.woff2);font-weight:800 900}
