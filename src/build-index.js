@@ -155,6 +155,20 @@ replaceOnce(
 async function sendOrder(btn){`
 );
 
+// 10c. Шапка hero: без переключателей языка/валюты и логотипа-точки
+replaceOnce(
+  '<img id="heroimg" alt=""><div class="dot">S</div>',
+  '<img id="heroimg" alt="">'
+);
+replaceOnce(
+  '<div class="chips"><button class="chip" id="c1" data-act="reset"></button><button class="chip br" id="c2" data-act="reset"></button><button class="chip bl" id="c3" data-act="open"></button></div>',
+  '<div class="chips"><button class="chip bl" id="c3" data-act="open"></button></div>'
+);
+replaceOnce(
+  "$('#c1').textContent=lang==='ru'?'Русский':'English';$('#c2').textContent=cur;",
+  ''
+);
+
 // 10b. Плитки категорий: без серой плашки, чёрное название поверх низа изображения
 replaceOnce(
   '<span class="cap"><b>${c.t[lang]}</b><i>${c.items.length} ${tr(\'pos\')} · ${tr(\'from\')} ${money(Math.min(...c.items.map(it=>unit(it[2]))))}</i></span>',

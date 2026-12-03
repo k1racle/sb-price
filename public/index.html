@@ -149,8 +149,8 @@ body{padding-bottom:120px!important}
 <main id="app" hidden>
   <div class="wrap">
     <p class="guide" id="guide"></p>
-    <header class="hero"><img id="heroimg" alt=""><div class="dot">S</div>
-      <div class="chips"><button class="chip" id="c1" data-act="reset"></button><button class="chip br" id="c2" data-act="reset"></button><button class="chip bl" id="c3" data-act="open"></button></div>
+    <header class="hero"><img id="heroimg" alt="">
+      <div class="chips"><button class="chip bl" id="c3" data-act="open"></button></div>
       <h1 class="wm">SARKISIAN</h1></header>
     <section class="about card" id="about"></section>
     <section class="tk" id="wholesale"><h2 class="ser" id="wt"></h2><p class="note" id="wn"></p><div class="tiers" id="tiers"></div><p class="note" id="wf"></p></section>
@@ -310,7 +310,7 @@ function calc(){const lines=flat().filter(l=>cart[l.key]).map(l=>({...l,q:cart[l
 
 function build(){
  document.documentElement.lang=lang;
- $('#c1').textContent=lang==='ru'?'Русский':'English';$('#c2').textContent=cur;
+ 
  $('#heroimg').src=IMG.hero;$('#guide').textContent=tr('guide');
  $('#about').innerHTML=`<h2 class="h2">${tr('aboutH')}</h2><div class="cols">${tr('about').map(p=>`<p>${p}</p>`).join('')}</div><p class="tag ser">${tr('tag')}</p>`;
  $('#wt').textContent=tr('wt');$('#wn').textContent=tr('wn');$('#wf').textContent=tr('wf');$('#foot').textContent=tr('foot');
