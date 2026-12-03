@@ -56,6 +56,17 @@ function errText(e) {
   return String((e && e.message) || e) + cause;
 }
 
+// прокси для отладки: схема + хост, пароль маскируем
+function maskProxy(p) {
+  if (!p) return '';
+  try {
+    const u = new URL(p);
+    return u.protocol + '//***@' + u.host;
+  } catch {
+    return '(невалидный формат: ' + p.slice(0, 12) + '…)';
+  }
+}
+
 // --- публичное API ---
 app.get('/api/catalog', (req, res) => {
   const pricing = getPricing();
@@ -314,7 +325,8 @@ app.get('/api/admin/chat-id/:channel', requireAuth, async (req, res) => {
     const uniq = [...new Map(out.map((x) => [String(x.chat_id), x])).values()];
     res.json({ ok: true, chats: uniq });
   } catch (e) {
-    res.status(500).json({ ok: false, error: errText(e) });
+    const via = req.params.channel === 'telegram' && tgProxy() ? ' (прокси: ' + maskProxy(tgProxy()) + ')' : '';
+    res.status(500).json({ ok: false, error: errText(e) + via });
   }
 });
 
