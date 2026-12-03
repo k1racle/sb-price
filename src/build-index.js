@@ -155,5 +155,119 @@ replaceOnce(
   ".h2{font-family:Intro,Mont,Unbounded,Inter,sans-serif;font-weight:800;"
 );
 
+// 13. Виджет подписки: CSS
+replaceOnce(
+  '@media print{body{background:#fff}',
+  `#subw{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30}
+#subbtn{position:relative;width:52px;height:52px;border-radius:50%;border:0;background:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform .15s}
+#subbtn:hover{transform:scale(1.07)}
+#subbtn svg{width:24px;height:24px}
+#subbtn:after{content:"";position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#f4f4f4;animation:subpulse 2s infinite}
+@keyframes subpulse{0%,100%{opacity:1}50%{opacity:.3}}
+#subpop{position:absolute;left:0;bottom:64px;width:300px;max-width:calc(100vw - 32px);background:#1b1b1c;border:1px solid #2e2e30;border-radius:14px;padding:20px;box-shadow:0 16px 48px rgba(0,0,0,.6);color:#f4f4f4}
+#subpop h3{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.02em}
+#subpop p{margin:0 0 14px;font-size:13px;color:#9b9b9d}
+#subpop .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#9b9b9d;font-size:22px;padding:4px;line-height:1}
+.subrow{display:flex;gap:8px}
+#subem{flex:1;min-width:0;background:#121212;border:1px solid #2e2e30;border-radius:8px;padding:10px 12px;color:#f4f4f4;font:inherit;font-size:14px}
+#subem:focus{outline:2px solid #a4c8f4;outline-offset:1px}
+#subgo{background:#f4f4f4;color:#121212;border:0;border-radius:8px;padding:10px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.submsg{font-size:13px;min-height:18px;margin-top:8px}
+.submsg.ok{color:#81c995}.submsg.err{color:#f28b82}
+#subsoc{margin-top:12px;border-top:1px solid #2e2e30;padding-top:14px}
+#subsocl{font-size:12px;color:#9b9b9d;display:block;margin-bottom:10px}
+#subsocicons{display:flex;gap:8px}
+.soc{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.soc:hover{transform:translateY(-2px)}
+.soc svg{width:20px;height:20px}
+@media(max-width:760px){#subw{bottom:110px}}
+@media print{body{background:#fff}`
+);
+
+// 14. Виджет подписки: HTML (после панели корзины)
+replaceOnce(
+  '<div class="bar" id="bar"><div class="bw" id="bw"></div><button class="btn" id="open"></button></div>',
+  `<div class="bar" id="bar"><div class="bw" id="bw"></div><button class="btn" id="open"></button></div>
+
+<div id="subw">
+ <button id="subbtn" aria-label="Subscribe"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="#111" stroke-width="1.8"/><path d="M4.5 7.5 12 13l7.5-5.5" fill="none" stroke="#111" stroke-width="1.8"/></svg></button>
+ <div id="subpop" hidden>
+  <button class="x" id="subcl" aria-label="Close">×</button>
+  <h3 id="subt"></h3>
+  <p id="subn"></p>
+  <div class="subrow"><input id="subem" type="email"><button id="subgo"></button></div>
+  <div class="submsg" id="submsg"></div>
+  <div id="subsoc"><span id="subsocl"></span><div id="subsocicons"></div></div>
+ </div>
+</div>`
+);
+
+// 15. Виджет подписки: переводы + JS
+replaceOnce(
+  "T.en.send='Send to manager';T.ru.send='Отправить менеджеру';",
+  `T.en.send='Send to manager';T.ru.send='Отправить менеджеру';
+T.en.subT='Stay in touch';T.ru.subT='Будьте в курсе';
+T.en.subN='New products and wholesale offers — first in your inbox.';T.ru.subN='Новинки и оптовые предложения — первыми на вашей почте.';
+T.en.subEmail='Your email';T.ru.subEmail='Ваш email';
+T.en.subBtn='Subscribe';T.ru.subBtn='Подписаться';
+T.en.subOk='You are subscribed!';T.ru.subOk='Вы подписаны!';
+T.en.subErr='Enter a valid email';T.ru.subErr='Введите корректный email';
+T.en.subSoc='We are on social media';T.ru.subSoc='Мы в соцсетях';`
+);
+
+replaceOnce(
+  'for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;',
+  `for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;
+  SOCIAL=d.social||{};`
+);
+
+replaceOnce(
+  "let lang='en',cur='USD',cart={},lastOrder=null,catalogPromise=null;",
+  `let lang='en',cur='USD',cart={},lastOrder=null,catalogPromise=null,SOCIAL={};
+const SUB_ICONS={
+ telegram:{c:'#229ED9',svg:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M21.9 4.7 18.9 19c-.2 1-.8 1.3-1.6.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.1 13.3l-4.4-1.4c-1-.3-1-1 .2-1.4l17.5-6.7c.8-.3 1.5.2 1.5.9z"/></svg>'},
+ facebook:{c:'#1877F2',svg:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M13.5 21v-7.2h2.5l.4-3h-2.9V8.9c0-.9.3-1.5 1.6-1.5h1.4V4.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.3V21h3.2z"/></svg>'},
+ whatsapp:{c:'#25D366',svg:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5zm4.6 11.9c-.2.6-1.1 1.1-1.6 1.2-.4 0-1 .1-1.6-.1-2.7-.9-4.6-2.8-5.5-4.7-.5-1-.6-1.9-.3-2.5.2-.4.8-.9 1.1-.9h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.4.7 1.5 1.9 2.6 2.4.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.4 0 .1 0 .3-.1.5z"/></svg>'},
+ vk:{c:'#0077FF',svg:'<svg viewBox="0 0 24 24"><text x="12" y="15.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#fff">VK</text></svg>'},
+ instagram:{c:'#C13584',svg:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.7" cy="7.3" r="1.1" fill="#fff"/></svg>'}
+};
+function subTexts(){
+ $('#subt').textContent=tr('subT');$('#subn').textContent=tr('subN');
+ $('#subem').placeholder=tr('subEmail');$('#subgo').textContent=tr('subBtn');
+ $('#subsocl').textContent=tr('subSoc');
+}
+function renderSubSoc(){
+ const el=$('#subsocicons');
+ el.innerHTML=Object.keys(SUB_ICONS).filter(k=>SOCIAL[k]).map(k=>'<a href="'+SOCIAL[k]+'" target="_blank" rel="noopener" class="soc" style="background:'+SUB_ICONS[k].c+'" title="'+k+'">'+SUB_ICONS[k].svg+'</a>').join('');
+ $('#subsoc').style.display=el.innerHTML?'':'none';
+}`
+);
+
+// 16. Виджет: тексты при смене языка + обработчики
+replaceOnce(
+  "$('#open').textContent=tr('review');",
+  "$('#open').textContent=tr('review');\n subTexts();"
+);
+
+replaceOnce(
+  'loadCatalog();',
+  `loadCatalog();
+$('#subbtn').onclick=()=>{const p=$('#subpop');p.hidden=!p.hidden;if(!p.hidden){subTexts();renderSubSoc()}};
+$('#subcl').onclick=()=>{$('#subpop').hidden=true};
+document.addEventListener('click',e=>{const p=$('#subpop');if(!p.hidden&&!e.target.closest('#subw'))p.hidden=true});
+$('#subgo').onclick=async()=>{
+ const em=$('#subem').value.trim(),msg=$('#submsg');
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(em)){msg.textContent=tr('subErr');msg.className='submsg err';return}
+ $('#subgo').disabled=true;
+ try{
+  const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,lang})});
+  const d=await r.json();
+  if(!d.ok)throw new Error(d.error||'error');
+  msg.textContent=tr('subOk');msg.className='submsg ok';$('#subem').value='';
+ }catch(err){msg.textContent='✗ '+err.message;msg.className='submsg err'}
+ $('#subgo').disabled=false;
+};`
+);
+
 fs.writeFileSync(OUT, html);
 console.log('public/index.html written:', html.length, 'bytes');

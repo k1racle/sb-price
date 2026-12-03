@@ -37,6 +37,12 @@ CREATE TABLE IF NOT EXISTS sessions (
   token TEXT PRIMARY KEY,
   created_at INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS subscribers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT NOT NULL UNIQUE,
+  lang TEXT NOT NULL DEFAULT 'ru',
+  created_at INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS orders (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   created_at INTEGER NOT NULL,
@@ -64,6 +70,11 @@ const DEFAULT_SETTINGS = {
   smtp_from: '',
   telegram_bot_token: '',
   max_bot_token: '',
+  soc_telegram: '',
+  soc_facebook: '',
+  soc_whatsapp: '',
+  soc_vk: '',
+  soc_instagram: '',
 };
 
 const getSettingStmt = db.prepare('SELECT value FROM settings WHERE key = ?');

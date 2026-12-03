@@ -56,6 +56,7 @@ td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-s
     <button data-tab="catalog" class="on">Категории и товары</button>
     <button data-tab="settings">Цены и доставка</button>
     <button data-tab="orders">Заказы</button>
+    <button data-tab="subs">Подписчики</button>
     <button data-tab="send">Рассылка прайса</button>
   </div>
 
@@ -103,6 +104,17 @@ td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-s
       <h2>MAX-бот</h2>
       <label>Токен бота</label><input id="s_max_bot_token" autocomplete="off">
     </div>
+    <div class="card">
+      <h2>Соцсети (иконки в виджете подписки)</h2>
+      <p class="mut">Оставьте поле пустым — иконка не показывается на сайте.</p>
+      <div class="grid2">
+        <div><label>Telegram (ссылка на канал/группу)</label><input id="s_soc_telegram" placeholder="https://t.me/..."></div>
+        <div><label>Facebook</label><input id="s_soc_facebook" placeholder="https://facebook.com/..."></div>
+        <div><label>WhatsApp</label><input id="s_soc_whatsapp" placeholder="https://wa.me/..."></div>
+        <div><label>VK</label><input id="s_soc_vk" placeholder="https://vk.com/..."></div>
+        <div><label>Instagram</label><input id="s_soc_instagram" placeholder="https://instagram.com/..."></div>
+      </div>
+    </div>
     <p class="mut">Значения из этого раздела имеют приоритет над переменными окружения из .env / стека Portainer.</p>
     <button class="primary" id="savesettings">Сохранить настройки</button>
     <div class="msg" id="setmsg"></div>
@@ -110,6 +122,10 @@ td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-s
 
   <section id="tab-orders" class="hidden">
     <div class="card"><h2>Последние заказы</h2><div id="orders"></div></div>
+  </section>
+
+  <section id="tab-subs" class="hidden">
+    <div class="card"><h2>Подписчики на новости</h2><div id="subs"></div></div>
   </section>
 
   <section id="tab-send" class="hidden">
@@ -150,6 +166,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
   $('#tab-'+b.dataset.tab).classList.remove('hidden');
   if(b.dataset.tab==='orders')loadOrders();
+  if(b.dataset.tab==='subs')loadSubs();
 });
 
 // ===== каталог =====
@@ -221,7 +238,7 @@ $('#addcat').onclick=async()=>{
 };
 
 // ===== настройки =====
-const SETTING_KEYS=['rate_usd','rate_eur','tier_pct','tier_from_rub','manager_email','telegram_chat_id','max_chat_id','smtp_host','smtp_port','smtp_secure','smtp_user','smtp_pass','smtp_from','telegram_bot_token','max_bot_token'];
+const SETTING_KEYS=['rate_usd','rate_eur','tier_pct','tier_from_rub','manager_email','telegram_chat_id','max_chat_id','smtp_host','smtp_port','smtp_secure','smtp_user','smtp_pass','smtp_from','telegram_bot_token','max_bot_token','soc_telegram','soc_facebook','soc_whatsapp','soc_vk','soc_instagram'];
 async function loadSettings(){
   const {settings:s}=await api('/api/admin/settings');
   for(const k of SETTING_KEYS)$('#s_'+k).value=s[k]||'';
@@ -238,6 +255,14 @@ async function loadOrders(){
     <tr><td>${o.id}</td><td>${new Date(o.created_at).toLocaleString('ru-RU')}</td><td>${o.currency}</td>
     <td>${Object.entries(o.results).map(([ch,r])=>`<span class="${r.ok?'ok':'err'}">${ch}: ${r.ok?'OK':esc(r.error)}</span>`).join(' · ')}</td></tr>`).join('')}</table>`
   :'<p class="mut">Заказов пока нет.</p>';
+}
+
+// ===== подписчики =====
+async function loadSubs(){
+  const {subscribers}=await api('/api/admin/subscribers');
+  $('#subs').innerHTML=subscribers.length?`<p class="mut">Всего: ${subscribers.length}</p><table><tr><th>Email</th><th>Язык</th><th>Дата</th></tr>${subscribers.map(s=>`
+    <tr><td>${esc(s.email)}</td><td>${s.lang}</td><td>${new Date(s.created_at).toLocaleString('ru-RU')}</td></tr>`).join('')}</table>`
+  :'<p class="mut">Подписчиков пока нет.</p>';
 }
 
 // ===== рассылка =====

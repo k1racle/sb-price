@@ -14,7 +14,7 @@ if (fs.existsSync(envPath)) {
 
 const express = require('express');
 const multer = require('multer');
-const { db, getCatalog, getSettings, setSetting, DEFAULT_SETTINGS } = require('./src/db');
+const { db, getCatalog, getSettings, getSetting, setSetting, DEFAULT_SETTINGS } = require('./src/db');
 const { seed } = require('./src/seed');
 const { getPricing, computeOrder } = require('./src/pricing');
 const { generateOrderPdf, generatePricePdf, PDF_DIR } = require('./src/pdf');
@@ -60,6 +60,13 @@ app.get('/api/catalog', (req, res) => {
     tierPct: pricing.tierPct,
     tierFromRub: pricing.tierFromRub,
     tierFrom: pricing.tierFrom,
+    social: {
+      telegram: getSetting('soc_telegram'),
+      facebook: getSetting('soc_facebook'),
+      whatsapp: getSetting('soc_whatsapp'),
+      vk: getSetting('soc_vk'),
+      instagram: getSetting('soc_instagram'),
+    },
     hero: '/uploads/hero.jpg',
     tex: '/uploads/tex.jpg',
   });
@@ -120,6 +127,17 @@ app.post('/api/order', async (req, res) => {
     console.error(e);
     res.status(500).json({ ok: false, error: String(e.message || e) });
   }
+});
+
+app.post('/api/subscribe', (req, res) => {
+  const email = str((req.body || {}).email).toLowerCase();
+  const lang = str((req.body || {}).lang) === 'en' ? 'en' : 'ru';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ ok: false, error: 'bad email' });
+  }
+  db.prepare('INSERT OR IGNORE INTO subscribers(email, lang, created_at) VALUES(?,?,?)')
+    .run(email, lang, Date.now());
+  res.json({ ok: true });
 });
 
 // --- админка: авторизация ---
@@ -241,6 +259,11 @@ app.put('/api/admin/settings', requireAuth, (req, res) => {
 app.get('/api/admin/orders', requireAuth, (req, res) => {
   const rows = db.prepare('SELECT id, created_at, lang, currency, results FROM orders ORDER BY id DESC LIMIT 100').all();
   res.json({ orders: rows.map((r) => ({ ...r, results: JSON.parse(r.results || '{}') })) });
+});
+
+app.get('/api/admin/subscribers', requireAuth, (req, res) => {
+  const rows = db.prepare('SELECT id, email, lang, created_at FROM subscribers ORDER BY id DESC LIMIT 1000').all();
+  res.json({ subscribers: rows });
 });
 
 app.post('/api/admin/send-price', requireAuth, async (req, res) => {
