@@ -301,7 +301,7 @@ function build(){
  const m=CATS.find(c=>c.id==='mousse');
  $('#feat').style.backgroundImage=`url(${IMG.tex})`;
  $('#feat').innerHTML=`<h2 class="h2">${tr('newH')}</h2><div class="cover"><img src="${IMG[m.id]}" alt=""></div><p class="fc">${m.t[lang]} · ${money(unit(m.items[0][2]))}</p><button class="addp" data-d="1" data-k="${m.id}0">+ ${tr('add')}</button>`;
- $('#tk2').innerHTML=`<h2 class="ser">${tr('tH')}</h2><p class="note">${tr('tN')}</p><div class="acts"><button class="btn" data-act="open">${tr('review')}</button></div>`;
+ $('#tk2').innerHTML=`<h2 class="ser">${tr('tH')}</h2><p class="note">${tr('tN')}</p><div class="acts"><button class="btn" data-act="open">${tr('review')}</button></div><div class="note" id="sendres"></div>`;
  $('#open').textContent=tr('review');
  subTexts();
  $('#catalog').innerHTML=CATS.map(c=>`<section class="cat card" id="c-${c.id}"><div class="ch"><h2 class="h2">${c.t[lang]}</h2><div class="cimg"><img src="${IMG[c.id]}" alt=""></div></div><p class="story">${c.d[lang]}</p><div class="th"><span>${tr('item')}</span><span>${tr('price')}</span><span>${tr('qty')}</span></div>`+
@@ -353,7 +353,7 @@ function renderDoc(){
  ${v('comment')?`<p>${tr('comment')}: ${esc(v('comment'))}</p>`:''}<p class="note">${tr('docnote')}</p>`;
  $('#doc-print').innerHTML=html;
  $('#sheet').dataset.v='doc';$('#sheet').dataset.text=text;
- $('#sheet').innerHTML=`<button class="x" id="cl" aria-label="Close">×</button>${html}<div class="acts"><button class="btn" id="send">${tr('send')}</button><button class="btn" id="cp">${tr('copy')}</button><button class="btn alt" id="pr">${tr('print')}</button><button class="btn alt" id="bk">${tr('back')}</button></div><div class="note" id="sendres"></div>`;
+ $('#sheet').innerHTML=`<button class="x" id="cl" aria-label="Close">×</button>${html}<div class="acts"><button class="btn" id="send"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:7px" fill="currentColor"><path d="M2.7 21.3 23 12 2.7 2.7 2 10l14 2-14 2z"/></svg>${tr('send')}</button><button class="btn alt" id="pr"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:7px" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>${tr('print')}</button><button class="btn alt" id="bk"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:7px" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg>${tr('back')}</button></div>`;
 }
 const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 function openM(){$('#m').hidden=false;renderCart()}

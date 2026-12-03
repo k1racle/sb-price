@@ -109,18 +109,19 @@ replaceOnce(
  lastOrder={contact:{name:v('name'),company:v('company'),email:v('email'),phone:v('phone'),country:v('country'),comment:v('comment')}};`
 );
 
-// 9. Кнопка «Отправить менеджеру» в документе заказа (без «Скачать PDF», печать — отдельно)
+// 9. Кнопки документа заказа: «Отправить менеджеру» с иконками; копирование и скачивание убраны
+const ICO = {
+  send: '<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:7px" fill="currentColor"><path d="M2.7 21.3 23 12 2.7 2.7 2 10l14 2-14 2z"/></svg>',
+  print: '<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:7px" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',
+  back: '<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:7px" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg>',
+};
 replaceOnce(
-  '<div class="acts"><button class="btn" id="cp">${tr(\'copy\')}</button>',
-  '<div class="acts"><button class="btn" id="send">${tr(\'send\')}</button><button class="btn" id="cp">${tr(\'copy\')}</button>'
+  '<div class="acts"><button class="btn" id="cp">${tr(\'copy\')}</button><button class="btn alt" id="dl">${tr(\'dl\')}</button><button class="btn alt" id="pr">${tr(\'print\')}</button><button class="btn alt" id="bk">${tr(\'back\')}</button></div>',
+  `<div class="acts"><button class="btn" id="send">${ICO.send}\${tr('send')}</button><button class="btn alt" id="pr">${ICO.print}\${tr('print')}</button><button class="btn alt" id="bk">${ICO.back}\${tr('back')}</button></div>`
 );
 replaceOnce(
-  '<button class="btn alt" id="dl">${tr(\'dl\')}</button>',
-  ''
-);
-replaceOnce(
-  '<button class="btn alt" id="bk">${tr(\'back\')}</button></div>`;',
-  '<button class="btn alt" id="bk">${tr(\'back\')}</button></div><div class="note" id="sendres"></div>`;'
+  '</button></div>`;',
+  '</button></div><div class="note" id="sendres"></div>`;'
 );
 
 // 10. Обработчик кнопки отправки
