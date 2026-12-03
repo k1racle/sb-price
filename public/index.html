@@ -67,7 +67,7 @@ h1,h2,h3,p{margin:0}button{font:inherit;cursor:pointer}:focus-visible{outline:2p
 .price{text-align:right;font-weight:700}.price s{display:block;font-weight:400;color:var(--mut);font-size:13px}
 .step{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;justify-content:space-between}
 .step button{width:34px;height:36px;border:0;background:none;color:#111;font-size:20px}.step button:hover{background:var(--soft)}
-.step span{min-width:24px;text-align:center;font-weight:700}
+.step span{min-width:24px;text-align:center;font-weight:700}.qin{width:44px;border:0;background:none;text-align:center;font:inherit;font-weight:700;color:#111;padding:0;-moz-appearance:textfield}.qin:focus{outline:none;background:#e8f0fb;border-radius:4px}
 .row.on{background:var(--soft);box-shadow:-12px 0 0 var(--soft),12px 0 0 var(--soft)}
 .bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:720px;margin:0 auto;background:var(--blue);color:#111;z-index:20;border-radius:8px;padding:10px 10px 10px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .bar[hidden]{display:none}
@@ -302,7 +302,7 @@ function build(){
  $('#open').textContent=tr('review');
  subTexts();
  $('#catalog').innerHTML=CATS.map(c=>`<section class="cat card" id="c-${c.id}"><div class="ch"><h2 class="h2">${c.t[lang]}</h2><div class="cimg"><img src="${IMG[c.id]}" alt=""></div></div><p class="story">${c.d[lang]}</p><div class="th"><span>${tr('item')}</span><span>${tr('price')}</span><span>${tr('qty')}</span></div>`+
-  c.items.map((it,i)=>`<div class="row" data-row="${c.id+i}"><div>${nm(it)}</div><div class="price" data-p="${it[2]}"></div><div class="step"><button data-d="-1" data-k="${c.id+i}" aria-label="−" title="${tr('minus')}">−</button><span data-q="${c.id+i}">0</span><button data-d="1" data-k="${c.id+i}" aria-label="+" title="${tr('plus')}">+</button></div></div>`).join('')+`</section>`).join('');
+  c.items.map((it,i)=>`<div class="row" data-row="${c.id+i}"><div>${nm(it)}</div><div class="price" data-p="${it[2]}"></div><div class="step"><button data-d="-1" data-k="${c.id+i}" aria-label="−" title="${tr('minus')}">−</button><input class="qin" data-q="${c.id+i}" value="0" inputmode="numeric" autocomplete="off" aria-label="${tr('qty')}"><button data-d="1" data-k="${c.id+i}" aria-label="+" title="${tr('plus')}">+</button></div></div>`).join('')+`</section>`).join('');
  update();
 }
 function renderBar(c){
@@ -312,7 +312,7 @@ function renderBar(c){
 }
 function update(){
  const c=calc();
- document.querySelectorAll('[data-q]').forEach(e=>{const q=cart[e.dataset.q]||0;e.textContent=q;e.closest('.row').classList.toggle('on',q>0)});
+ document.querySelectorAll('[data-q]').forEach(e=>{const q=cart[e.dataset.q]||0;if(e.tagName==='INPUT'){if(document.activeElement!==e)e.value=q}else e.textContent=q;e.closest('.row').classList.toggle('on',q>0)});
  document.querySelectorAll('[data-p]').forEach(e=>{const r=unit(+e.dataset.p),d=pk(+e.dataset.p,c.k);
   e.innerHTML=c.pct?`${money(Math.round(d*100)/100)}<s>${money(r)}</s>`:money(r)});
  $('#bar').hidden=false;$('#c3').textContent=tr('order')+(c.n?' · '+c.n:'');renderBar(c);
@@ -375,6 +375,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 $('#subbtn').onclick=()=>{const p=$('#subpop');p.hidden=!p.hidden;if(!p.hidden){subTexts();renderSubSoc()}};
 $('#subcl').onclick=()=>{$('#subpop').hidden=true};
 document.addEventListener('click',e=>{const p=$('#subpop');if(!p.hidden&&!e.target.closest('#subw'))p.hidden=true});
+document.addEventListener('input',e=>{
+ const inp=e.target.closest('.qin');if(!inp)return;
+ const v=inp.value.replace(/[^\d]/g,'').slice(0,4);
+ if(v!==inp.value)inp.value=v;
+ const q=parseInt(v||'0',10)||0,k=inp.dataset.q;
+ if(q>0)cart[k]=q;else delete cart[k];
+ update();
+});
+document.addEventListener('focusout',e=>{
+ const inp=e.target.closest('.qin');if(!inp)return;
+ inp.value=cart[inp.dataset.q]||0;
+});
 $('#subgo').onclick=async()=>{
  const em=$('#subem').value.trim(),msg=$('#submsg');
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent=tr('subErr');msg.className='submsg err';return}

@@ -277,5 +277,35 @@ $('#subgo').onclick=async()=>{
 };`
 );
 
+// 17. Количество — поле ввода, а не только +/−
+replaceOnce(
+  '<span data-q="${c.id+i}">0</span>',
+  '<input class="qin" data-q="${c.id+i}" value="0" inputmode="numeric" autocomplete="off" aria-label="${tr(\'qty\')}">'
+);
+replaceOnce(
+  "document.querySelectorAll('[data-q]').forEach(e=>{const q=cart[e.dataset.q]||0;e.textContent=q;e.closest('.row').classList.toggle('on',q>0)});",
+  "document.querySelectorAll('[data-q]').forEach(e=>{const q=cart[e.dataset.q]||0;if(e.tagName==='INPUT'){if(document.activeElement!==e)e.value=q}else e.textContent=q;e.closest('.row').classList.toggle('on',q>0)});"
+);
+replaceOnce(
+  '.step span{min-width:24px;text-align:center;font-weight:700}',
+  '.step span{min-width:24px;text-align:center;font-weight:700}.qin{width:44px;border:0;background:none;text-align:center;font:inherit;font-weight:700;color:#111;padding:0;-moz-appearance:textfield}.qin:focus{outline:none;background:#e8f0fb;border-radius:4px}'
+);
+replaceOnce(
+  "$('#subgo').onclick=async()=>{",
+  `document.addEventListener('input',e=>{
+ const inp=e.target.closest('.qin');if(!inp)return;
+ const v=inp.value.replace(/[^\\d]/g,'').slice(0,4);
+ if(v!==inp.value)inp.value=v;
+ const q=parseInt(v||'0',10)||0,k=inp.dataset.q;
+ if(q>0)cart[k]=q;else delete cart[k];
+ update();
+});
+document.addEventListener('focusout',e=>{
+ const inp=e.target.closest('.qin');if(!inp)return;
+ inp.value=cart[inp.dataset.q]||0;
+});
+$('#subgo').onclick=async()=>{`
+);
+
 fs.writeFileSync(OUT, html);
 console.log('public/index.html written:', html.length, 'bytes');
