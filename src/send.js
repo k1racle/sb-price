@@ -15,7 +15,16 @@ function proxiedFetch(url, options = {}, proxyUrl) {
 }
 
 function tgProxy() {
-  return cfg('telegram_proxy', 'TELEGRAM_PROXY');
+  let p = cfg('telegram_proxy', 'TELEGRAM_PROXY');
+  if (!p) return '';
+  p = p.trim();
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(p)) {
+    // формат магазинов прокси: host:port:login:pass -> login:pass@host:port
+    const m = /^(\d+\.\d+\.\d+\.\d+):(\d+):([^:@\s]+):([^:@\s]+)$/.exec(p);
+    if (m) p = `${m[3]}:${m[4]}@${m[1]}:${m[2]}`;
+    p = 'http://' + p; // покрывает и login:pass@host:port, и host:port
+  }
+  return p;
 }
 
 async function sendEmail({ pdfBuffer, filename, subject, text }) {
