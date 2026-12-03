@@ -51,6 +51,11 @@ function requireAuth(req, res, next) {
 
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 
+function errText(e) {
+  const cause = e && e.cause ? ' [' + (e.cause.code || e.cause.message || e.cause) + ']' : '';
+  return String((e && e.message) || e) + cause;
+}
+
 // --- публичное API ---
 app.get('/api/catalog', (req, res) => {
   const pricing = getPricing();
@@ -125,7 +130,7 @@ app.post('/api/order', async (req, res) => {
     res.json({ ok: true, orderId, results });
   } catch (e) {
     console.error(e);
-    res.status(500).json({ ok: false, error: String(e.message || e) });
+    res.status(500).json({ ok: false, error: errText(e) });
   }
 });
 
@@ -273,7 +278,7 @@ app.post('/api/admin/test-send', requireAuth, async (req, res) => {
     else return res.status(400).json({ ok: false, error: 'unknown channel' });
     res.json(r);
   } catch (e) {
-    res.json({ ok: false, error: String(e.message || e) });
+    res.json({ ok: false, error: errText(e) });
   }
 });
 
@@ -309,7 +314,7 @@ app.get('/api/admin/chat-id/:channel', requireAuth, async (req, res) => {
     const uniq = [...new Map(out.map((x) => [String(x.chat_id), x])).values()];
     res.json({ ok: true, chats: uniq });
   } catch (e) {
-    res.status(500).json({ ok: false, error: String(e.message || e) });
+    res.status(500).json({ ok: false, error: errText(e) });
   }
 });
 
@@ -331,7 +336,7 @@ app.post('/api/admin/send-price', requireAuth, async (req, res) => {
     res.json({ ok: true, results });
   } catch (e) {
     console.error(e);
-    res.status(500).json({ ok: false, error: String(e.message || e) });
+    res.status(500).json({ ok: false, error: errText(e) });
   }
 });
 
