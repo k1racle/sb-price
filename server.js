@@ -18,7 +18,7 @@ const { db, getCatalog, getSettings, getSetting, setSetting, DEFAULT_SETTINGS } 
 const { seed } = require('./src/seed');
 const { getPricing, computeOrder } = require('./src/pricing');
 const { generateOrderPdf, generatePricePdf, PDF_DIR } = require('./src/pdf');
-const { sendToManager, sendTelegramText, sendMaxText, sendEmailText } = require('./src/send');
+const { sendToManager, sendTelegramText, sendMaxText, sendEmailText, proxiedFetch, tgProxy } = require('./src/send');
 
 seed();
 
@@ -289,7 +289,7 @@ app.get('/api/admin/chat-id/:channel', requireAuth, async (req, res) => {
     if (req.params.channel === 'telegram') {
       const token = getSetting('telegram_bot_token') || process.env.TELEGRAM_BOT_TOKEN;
       if (!token) return res.status(400).json({ ok: false, error: 'Сначала сохраните токен Telegram-бота' });
-      const r = await fetch(`https://api.telegram.org/bot${token}/getUpdates`);
+      const r = await proxiedFetch(`https://api.telegram.org/bot${token}/getUpdates`, {}, tgProxy());
       const d = await r.json();
       if (!d.ok) return res.status(400).json({ ok: false, error: d.description || 'Telegram error' });
       for (const u of d.result || []) {

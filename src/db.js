@@ -69,6 +69,7 @@ const DEFAULT_SETTINGS = {
   smtp_pass: '',
   smtp_from: '',
   telegram_bot_token: '',
+  telegram_proxy: '',
   max_bot_token: '',
   soc_telegram: '',
   soc_facebook: '',

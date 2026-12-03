@@ -1,10 +1,21 @@
 // Отправка PDF менеджеру: email (SMTP), Telegram Bot API, MAX Bot API.
 const nodemailer = require('nodemailer');
+const { ProxyAgent } = require('undici');
 const { getSetting } = require('./db');
 
 // Настройка берётся из админки (БД), fallback — переменная окружения.
 function cfg(key, envName) {
   return getSetting(key) || (envName ? process.env[envName] : '') || '';
+}
+
+// fetch с опциональным прокси (для Telegram с RU-серверов)
+function proxiedFetch(url, options = {}, proxyUrl) {
+  if (proxyUrl) options.dispatcher = new ProxyAgent(proxyUrl);
+  return fetch(url, options);
+}
+
+function tgProxy() {
+  return cfg('telegram_proxy', 'TELEGRAM_PROXY');
 }
 
 async function sendEmail({ pdfBuffer, filename, subject, text }) {
@@ -36,10 +47,10 @@ async function sendTelegram({ pdfBuffer, filename, caption }) {
   form.append('chat_id', chatId);
   form.append('caption', caption.slice(0, 1024));
   form.append('document', new Blob([pdfBuffer], { type: 'application/pdf' }), filename);
-  const res = await fetch(`https://api.telegram.org/bot${token}/sendDocument`, {
+  const res = await proxiedFetch(`https://api.telegram.org/bot${token}/sendDocument`, {
     method: 'POST',
     body: form,
-  });
+  }, tgProxy());
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.ok) return { ok: false, error: data.description || `HTTP ${res.status}` };
   return { ok: true };
@@ -94,11 +105,11 @@ async function sendTelegramText(text) {
   const token = cfg('telegram_bot_token', 'TELEGRAM_BOT_TOKEN');
   const chatId = cfg('telegram_chat_id', 'TELEGRAM_CHAT_ID');
   if (!token || !chatId) return { ok: false, error: 'Telegram бот/chat_id не настроены' };
-  const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+  const r = await proxiedFetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: chatId, text }),
-  });
+  }, tgProxy());
   const d = await r.json().catch(() => ({}));
   return d.ok ? { ok: true } : { ok: false, error: d.description || `HTTP ${r.status}` };
 }
@@ -151,4 +162,4 @@ async function sendToManager({ pdfBuffer, filename, caption, subject }) {
   return results;
 }
 
-module.exports = { sendToManager, sendEmail, sendTelegram, sendMax, sendTelegramText, sendMaxText, sendEmailText };
+module.exports = { sendToManager, sendEmail, sendTelegram, sendMax, sendTelegramText, sendMaxText, sendEmailText, proxiedFetch, tgProxy };
