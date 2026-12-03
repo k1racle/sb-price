@@ -137,14 +137,15 @@ app.post('/api/order', async (req, res) => {
       'INSERT INTO orders(created_at, lang, currency, payload) VALUES(?,?,?,?)'
     ).run(Date.now(), lang, currency, JSON.stringify({ contact: contactClean, order })).lastInsertRowid;
 
-    const pdfBuffer = await generateOrderPdf({ order, contact: contactClean, lang, currency, orderId });
-    const pdfPath = path.join(PDF_DIR, `order-${orderId}.pdf`);
+    const orderRef = (lang === 'en' ? 'EN' : 'RU') + '-' + orderId;
+    const pdfBuffer = await generateOrderPdf({ order, contact: contactClean, lang, currency, orderRef });
+    const pdfPath = path.join(PDF_DIR, `order-${orderRef}.pdf`);
     fs.writeFileSync(pdfPath, pdfBuffer);
 
-    const caption = `SARKISIAN — заказ #${orderId} от ${name} (${currency} ${order.total})`;
+    const caption = `SARKISIAN — ${lang === 'en' ? 'order' : 'заказ'} #${orderRef} ${lang === 'en' ? 'from' : 'от'} ${name} (${currency} ${order.total})`;
     const results = await sendToManager({
       pdfBuffer,
-      filename: `SARKISIAN-order-${orderId}.pdf`,
+      filename: `SARKISIAN-order-${orderRef}.pdf`,
       caption,
       subject: caption,
     });
