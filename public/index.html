@@ -47,9 +47,9 @@ h1,h2,h3,p{margin:0}button{font:inherit;cursor:pointer}:focus-visible{outline:2p
 .tiers b{display:block;font-size:clamp(26px,4vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.1}.tiers span{font-size:14px}
 .note{color:var(--mut);font-size:14px;max-width:70ch}.tk .note{color:#222;margin-top:12px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
-.tile{position:relative;display:block;aspect-ratio:4/5;background:#fff;border-radius:6px;overflow:hidden}
-.tile img{width:100%;height:100%;object-fit:contain;padding:14px 14px 84px}
-.cap{position:absolute;left:12px;right:12px;bottom:16px;color:#111;padding:0;font-size:15px;line-height:1.25;text-align:center}
+.tile{position:relative;display:flex;flex-direction:column;aspect-ratio:4/5;border-radius:6px;overflow:hidden}
+.tile img{flex:1;min-height:0;width:100%;object-fit:cover;display:block}
+.cap{position:static;color:#111;padding:10px 8px 4px;font-size:15px;line-height:1.25;text-align:center}
 .cap b{display:block;font-weight:600}.cap i{font-style:normal;opacity:.85;font-size:13px}
 .feat{position:relative;margin:6px 0;border-radius:6px;overflow:hidden;background:#161616 center/cover;padding:clamp(20px,4vw,48px) clamp(16px,5vw,64px) 34px 14px;text-align:right}
 .feat:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
@@ -59,7 +59,7 @@ h1,h2,h3,p{margin:0}button{font:inherit;cursor:pointer}:focus-visible{outline:2p
 .cat{margin-top:6px;border-radius:6px;padding:clamp(18px,3vw,40px)}
 .ch{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start}
 .cat .h2{font-size:clamp(34px,6vw,84px)}
-.cimg{background:#fff;border-radius:4px;padding:10px}.cimg img{display:block;width:100%;max-height:420px;object-fit:contain}
+.cimg{border-radius:6px;overflow:hidden}.cimg img{display:block;width:100%;max-height:420px;object-fit:cover}
 .story{margin:22px 0 26px;font-size:17px;max-width:64ch}
 .th,.row{display:grid;grid-template-columns:1fr 110px 112px;gap:12px;align-items:center;border-bottom:1px dotted var(--line)}
 .th{color:var(--mut);font-size:14px;padding:8px 0}.th span:nth-child(2){text-align:right}.th span:nth-child(3){text-align:center}

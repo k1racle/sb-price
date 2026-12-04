@@ -163,6 +163,24 @@ replaceOnce(
 async function sendOrder(btn){`
 );
 
+// 10e. Плитки и картинки категорий без белого фона: фото во всю плитку, название под фото
+replaceOnce(
+  '.tile{position:relative;display:block;aspect-ratio:4/5;background:#fff;border-radius:6px;overflow:hidden}',
+  '.tile{position:relative;display:flex;flex-direction:column;aspect-ratio:4/5;border-radius:6px;overflow:hidden}'
+);
+replaceOnce(
+  '.tile img{width:100%;height:100%;object-fit:contain;padding:14px 14px 84px}',
+  '.tile img{flex:1;min-height:0;width:100%;object-fit:cover;display:block}'
+);
+replaceOnce(
+  '.cimg{background:#fff;border-radius:4px;padding:10px}',
+  '.cimg{border-radius:6px;overflow:hidden}'
+);
+replaceOnce(
+  '.cimg img{display:block;width:100%;max-height:420px;object-fit:contain}',
+  '.cimg img{display:block;width:100%;max-height:420px;object-fit:cover}'
+);
+
 // 10d. Hero: кадрирование нового вертикального фото (выше), надпись во всю ширину
 replaceOnce(
   '.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}',
@@ -198,7 +216,7 @@ replaceOnce(
 );
 replaceOnce(
   '.cap{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(40,40,40,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;border-radius:4px;padding:10px 12px;font-size:14px;line-height:1.3}',
-  '.cap{position:absolute;left:12px;right:12px;bottom:16px;color:#111;padding:0;font-size:15px;line-height:1.25;text-align:center}'
+  '.cap{position:static;color:#111;padding:10px 8px 4px;font-size:15px;line-height:1.25;text-align:center}'
 );
 
 // 11. Валюта RUB: кнопка в гейте + индекс валюты
