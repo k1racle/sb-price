@@ -194,6 +194,10 @@ async function loadCatalog(){
     <div style="display:flex;gap:12px;align-items:flex-start">
       <img class="thumb" src="${c.image||''}" onerror="this.style.visibility='hidden'">
       <div style="flex:1">
+        ${SITE_LANG?`
+        <div><label>Название</label><input data-f="title_${SITE_LANG}" value="${esc(c.title[SITE_LANG])}"></div>
+        <div><label>Описание</label><textarea data-f="desc_${SITE_LANG}">${esc(c.desc[SITE_LANG])}</textarea></div>
+        `:`
         <div class="grid2">
           <div><label>Название (RU)</label><input data-f="title_ru" value="${esc(c.title.ru)}"></div>
           <div><label>Название (EN)</label><input data-f="title_en" value="${esc(c.title.en)}"></div>
@@ -201,7 +205,7 @@ async function loadCatalog(){
         <div class="grid2">
           <div><label>Описание (RU)</label><textarea data-f="desc_ru">${esc(c.desc.ru)}</textarea></div>
           <div><label>Описание (EN)</label><textarea data-f="desc_en">${esc(c.desc.en)}</textarea></div>
-        </div>
+        </div>`}
         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
           <button data-act="savecat">Сохранить</button>
           <label style="margin:0"><input type="file" accept="image/*" data-act="img" style="display:none"><span class="mut" style="border:1px solid var(--line);border-radius:6px;padding:7px 14px;cursor:pointer">Картинка…</span></label>
@@ -210,11 +214,10 @@ async function loadCatalog(){
       </div>
     </div>
     <div style="margin-top:14px">
-      <div class="irow head"><span>Товар (RU)</span><span>Товар (EN)</span><span>Артикул</span><span>Цвет (код или картинка)</span><span>Цена ₽</span><span></span><span></span></div>
+      <div class="irow head">${SITE_LANG?`<span style="grid-column:span 2">Товар</span>`:`<span>Товар (RU)</span><span>Товар (EN)</span>`}<span>Артикул</span><span>Цвет (код или картинка)</span><span>Цена ₽</span><span></span><span></span></div>
       ${c.items.map(it=>`
       <div class="irow" data-item="${it.id}">
-        <input data-f="name_ru" value="${esc(it.name.ru)}">
-        <input data-f="name_en" value="${esc(it.name.en)}">
+        ${SITE_LANG?`<input style="grid-column:span 2" data-f="name_${SITE_LANG}" value="${esc(it.name[SITE_LANG])}">`:`<input data-f="name_ru" value="${esc(it.name.ru)}"><input data-f="name_en" value="${esc(it.name.en)}">`}
         <input data-f="article" value="${esc(it.article||'')}">
         <div class="colorcell">
           <input data-f="color" value="${esc(it.color||'')}" placeholder="#aabbcc">
@@ -226,8 +229,7 @@ async function loadCatalog(){
         <button class="danger" data-act="delitem">×</button>
       </div>`).join('')}
       <div class="irow" data-newitem>
-        <input data-f="name_ru" placeholder="Новый товар (RU)">
-        <input data-f="name_en" placeholder="Name (EN)">
+        ${SITE_LANG?`<input style="grid-column:span 2" data-f="name_${SITE_LANG}" placeholder="Новый товар">`:`<input data-f="name_ru" placeholder="Новый товар (RU)"><input data-f="name_en" placeholder="Name (EN)">`}
         <input data-f="article" placeholder="Артикул">
         <div class="colorcell">
           <input data-f="color" placeholder="Цвет">
@@ -248,11 +250,11 @@ $('#cats').addEventListener('click',async e=>{
   const act=btn.dataset.act;
   const fields=el=>{const o={};el.querySelectorAll('[data-f]').forEach(i=>o[i.dataset.f]=i.value);return o};
   try{
-    if(act==='savecat'){await api('/api/admin/categories/'+catId,{method:'PUT',body:fields(card)});flash('catmsg','Сохранено')}
+    if(act==='savecat'){await api('/api/admin/categories/'+catId,{method:'PUT',body:uniFields(fields(card))});flash('catmsg','Сохранено')}
     if(act==='delcat'){if(!confirm('Удалить категорию со всеми товарами?'))return;await api('/api/admin/categories/'+catId,{method:'DELETE'});loadCatalog()}
-    if(act==='saveitem'){const row=btn.closest('[data-item]');await api('/api/admin/items/'+row.dataset.item,{method:'PUT',body:fields(row)});flash('catmsg','Сохранено')}
+    if(act==='saveitem'){const row=btn.closest('[data-item]');await api('/api/admin/items/'+row.dataset.item,{method:'PUT',body:uniFields(fields(row))});flash('catmsg','Сохранено')}
     if(act==='delitem'){const row=btn.closest('[data-item]');await api('/api/admin/items/'+row.dataset.item,{method:'DELETE'});loadCatalog()}
-    if(act==='additem'){const row=btn.closest('[data-newitem]');const f=fields(row);f.category_id=catId;await api('/api/admin/items',{method:'POST',body:f});loadCatalog()}
+    if(act==='additem'){const row=btn.closest('[data-newitem]');const f=uniFields(fields(row));f.category_id=catId;await api('/api/admin/items',{method:'POST',body:f});loadCatalog()}
   }catch(err){if(err.message!=='unauthorized')flash('catmsg','Ошибка: '+err.message,true)}
 });
 function paintSw(input){
@@ -286,7 +288,7 @@ $('#cats').addEventListener('change',async e=>{
 });
 $('#addcat').onclick=async()=>{
   const t=prompt('Название категории (RU):');if(!t)return;
-  await api('/api/admin/categories',{method:'POST',body:{title_ru:t}});loadCatalog();
+  const b={};b['title_'+(SITE_LANG||'ru')]=t;await api('/api/admin/categories',{method:'POST',body:uniFields(b)});loadCatalog();
 };
 
 // ===== настройки =====
@@ -362,10 +364,20 @@ function flash(id,text,isErr){$('#'+id).innerHTML=`<span class="${isErr?'err':'o
 fetch('/api/admin/settings').then(r=>{if(r.ok)showApp();else showLogin()}).catch(showLogin);
 
 // языки/валюты сайта — из конфига
+let SITE_LANG=null; // 'ru'|'en' если сайт одноязычный, иначе null (оба поля)
 fetch('/api/catalog').then(r=>r.json()).then(d=>{
   if(d.langs)$('#send_lang').innerHTML=d.langs.map(l=>'<option value="'+l+'">'+(l==='ru'?'Русский':'English')+'</option>').join('');
   if(d.currencies)$('#send_cur').innerHTML=d.currencies.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+  if(d.langs&&d.langs.length===1&&SITE_LANG!==d.langs[0]){SITE_LANG=d.langs[0];loadCatalog()}
 }).catch(()=>{});
+
+// в одноязычном режиме дублируем значение в обе колонки БД
+function uniFields(o){
+  if(!SITE_LANG)return o;
+  if(SITE_LANG==='ru'){if('name_ru'in o)o.name_en=o.name_ru;if('title_ru'in o){o.title_en=o.title_ru;o.desc_en=o.desc_ru}}
+  else{if('name_en'in o)o.name_ru=o.name_en;if('title_en'in o){o.title_ru=o.title_en;o.desc_ru=o.desc_en}}
+  return o;
+}
 </script>
 </body>
 </html>
