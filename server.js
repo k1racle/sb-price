@@ -16,6 +16,7 @@ const express = require('express');
 const multer = require('multer');
 const { db, getCatalog, getSettings, getSetting, setSetting, DEFAULT_SETTINGS } = require('./src/db');
 const { ensureSeeded } = require('./src/seed');
+const { getTextOverrides, getEditableFields, saveTexts } = require('./src/texts');
 const { getPricing, computeOrder } = require('./src/pricing');
 const { generateOrderPdf, generatePricePdf, PDF_DIR } = require('./src/pdf');
 const { sendToManager, sendTelegramText, sendMaxText, sendEmailText, proxiedFetch, tgProxy } = require('./src/send');
@@ -89,6 +90,7 @@ app.get('/api/catalog', (req, res) => {
     tierFrom: pricing.tierFrom,
     langs: cfgSite.langs,
     currencies: cfgSite.currencies,
+    texts: getTextOverrides(),
     social: {
       telegram: getSetting('soc_telegram'),
       facebook: getSetting('soc_facebook'),
@@ -303,6 +305,16 @@ app.put('/api/admin/items/:id', requireAuth, (req, res) => {
 app.delete('/api/admin/items/:id', requireAuth, (req, res) => {
   const r = db.prepare('DELETE FROM items WHERE id = ?').run(req.params.id);
   if (!r.changes) return res.status(404).json({ ok: false, error: 'not found' });
+  res.json({ ok: true });
+});
+
+// --- админка: тексты сайта ---
+app.get('/api/admin/texts', requireAuth, (req, res) => {
+  res.json({ fields: getEditableFields(siteConfig().langs[0]) });
+});
+
+app.put('/api/admin/texts', requireAuth, (req, res) => {
+  saveTexts(req.body || {});
   res.json({ ok: true });
 });
 

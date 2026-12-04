@@ -61,6 +61,7 @@ td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-s
   </div>
   <div class="tabs">
     <button data-tab="catalog" class="on">Категории и товары</button>
+    <button data-tab="texts">Тексты сайта</button>
     <button data-tab="settings">Цены и доставка</button>
     <button data-tab="orders">Заказы</button>
     <button data-tab="subs">Подписчики</button>
@@ -141,6 +142,16 @@ td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-s
     <div class="card"><h2>Последние заказы</h2><div id="orders"></div></div>
   </section>
 
+  <section id="tab-texts" class="hidden">
+    <div class="card">
+      <h2>Тексты сайта</h2>
+      <p class="mut">Пустое поле — используется текст по умолчанию. Изменения видны на сайте после обновления страницы.</p>
+      <div id="texts"></div>
+      <div style="margin-top:14px"><button class="primary" id="savetexts">Сохранить тексты</button></div>
+      <div class="msg" id="txtmsg"></div>
+    </div>
+  </section>
+
   <section id="tab-subs" class="hidden">
     <div class="card"><h2>Подписчики на новости</h2><div id="subs"></div></div>
   </section>
@@ -184,6 +195,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   $('#tab-'+b.dataset.tab).classList.remove('hidden');
   if(b.dataset.tab==='orders')loadOrders();
   if(b.dataset.tab==='subs')loadSubs();
+  if(b.dataset.tab==='texts')loadTexts();
 });
 
 // ===== каталог =====
@@ -340,6 +352,23 @@ document.querySelectorAll('[data-find]').forEach(b=>b.onclick=async()=>{
   }catch(e){if(e.message!=='unauthorized')alert('Ошибка: '+e.message)}
   b.disabled=false;b.textContent='Найти chat_id';
 });
+
+// ===== тексты сайта =====
+async function loadTexts(){
+  const {fields}=await api('/api/admin/texts');
+  $('#texts').innerHTML=fields.map(f=>`
+    <div style="margin-bottom:12px"><label>${esc(f.label)}</label>
+    ${f.type==='textarea'
+      ?`<textarea data-txt="${f.key}" rows="3">${esc(f.value)}</textarea>`
+      :`<input data-txt="${f.key}" value="${esc(f.value)}">`}
+    </div>`).join('');
+}
+$('#savetexts').onclick=async()=>{
+  const body={};
+  document.querySelectorAll('[data-txt]').forEach(i=>body[i.dataset.txt]=i.value);
+  await api('/api/admin/texts',{method:'PUT',body});
+  flash('txtmsg','Сохранено');
+};
 
 // ===== подписчики =====
 async function loadSubs(){

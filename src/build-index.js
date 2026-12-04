@@ -315,6 +315,7 @@ replaceOnce(
   'for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;',
   `for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;
   SOCIAL=d.social||{};
+  if(d.texts)for(const k in d.texts){if(!d.texts[k])continue;const v=k==='about'?d.texts[k].split(RegExp('\\n\\s*\\n')):d.texts[k];T.en[k]=v;T.ru[k]=v}
   const langs=d.langs||['en','ru'],curs=d.currencies||['USD','EUR','RUB'];
   $('#langs').innerHTML=langs.map(l=>'<button class="big" data-lang="'+l+'">'+(l==='ru'?'Русский':'English')+'</button>').join('');
   $('#curs').innerHTML=curs.map(c=>'<button class="big" data-cur="'+c+'">'+({USD:'USD · $',EUR:'EUR · €',RUB:'RUB · ₽'}[c])+'</button>').join('');
