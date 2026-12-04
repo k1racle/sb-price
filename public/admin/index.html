@@ -27,6 +27,13 @@ label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
 .row input{flex:1}
 .row .price{max-width:110px}
 .row .sort{max-width:64px}
+.irow{display:grid;grid-template-columns:2fr 2fr 110px 180px 80px 36px 36px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.irow.head{border-bottom:1px solid var(--line);font-size:12px;color:var(--mut);padding-bottom:4px}
+.irow input{width:100%;min-width:0}
+.colorcell{display:flex;gap:5px;align-items:center}
+.upl{cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:13px;flex:none;line-height:1}
+.upl:hover{border-color:var(--acc)}
+.swp{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);flex:none;background:#121212 center/cover no-repeat}
 .mut{color:var(--mut);font-size:13px}
 .ok{color:var(--ok)}.err{color:var(--err)}
 img.thumb{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
@@ -203,27 +210,36 @@ async function loadCatalog(){
       </div>
     </div>
     <div style="margin-top:14px">
-      <div class="mut" style="display:flex;gap:8px"><span style="flex:2">Товар (RU)</span><span style="flex:2">Товар (EN)</span><span style="max-width:120px">Артикул</span><span style="max-width:110px">Цвет (код/URL)</span><span style="max-width:90px">Цена ₽</span><span style="max-width:64px"></span><span style="max-width:64px"></span></div>
+      <div class="irow head"><span>Товар (RU)</span><span>Товар (EN)</span><span>Артикул</span><span>Цвет (код или картинка)</span><span>Цена ₽</span><span></span><span></span></div>
       ${c.items.map(it=>`
-      <div class="row" data-item="${it.id}">
-        <input style="flex:2" data-f="name_ru" value="${esc(it.name.ru)}">
-        <input style="flex:2" data-f="name_en" value="${esc(it.name.en)}">
-        <input style="max-width:120px" data-f="article" value="${esc(it.article||'')}">
-        <input style="max-width:110px" data-f="color" value="${esc(it.color||'')}" placeholder="#aabbcc">
-        <input class="price" data-f="price_rub" value="${it.priceRub}">
+      <div class="irow" data-item="${it.id}">
+        <input data-f="name_ru" value="${esc(it.name.ru)}">
+        <input data-f="name_en" value="${esc(it.name.en)}">
+        <input data-f="article" value="${esc(it.article||'')}">
+        <div class="colorcell">
+          <input data-f="color" value="${esc(it.color||'')}" placeholder="#aabbcc">
+          <label class="upl" title="Загрузить картинку цвета">📷<input type="file" accept="image/*" data-act="colorimg" style="display:none"></label>
+          <span class="swp"></span>
+        </div>
+        <input data-f="price_rub" value="${it.priceRub}">
         <button data-act="saveitem">✓</button>
         <button class="danger" data-act="delitem">×</button>
       </div>`).join('')}
-      <div class="row" data-newitem>
-        <input style="flex:2" data-f="name_ru" placeholder="Новый товар (RU)">
-        <input style="flex:2" data-f="name_en" placeholder="Name (EN)">
-        <input style="max-width:120px" data-f="article" placeholder="Артикул">
-        <input style="max-width:110px" data-f="color" placeholder="Цвет">
-        <input class="price" data-f="price_rub" placeholder="Цена ₽">
-        <button data-act="additem">+</button><span style="max-width:64px"></span>
+      <div class="irow" data-newitem>
+        <input data-f="name_ru" placeholder="Новый товар (RU)">
+        <input data-f="name_en" placeholder="Name (EN)">
+        <input data-f="article" placeholder="Артикул">
+        <div class="colorcell">
+          <input data-f="color" placeholder="Цвет">
+          <label class="upl" title="Загрузить картинку цвета">📷<input type="file" accept="image/*" data-act="colorimg" style="display:none"></label>
+          <span class="swp"></span>
+        </div>
+        <input data-f="price_rub" placeholder="Цена ₽">
+        <button data-act="additem">+</button><span></span>
       </div>
     </div>
   </div>`).join('');
+  document.querySelectorAll('#cats input[data-f="color"]').forEach(paintSw);
 }
 
 $('#cats').addEventListener('click',async e=>{
@@ -239,12 +255,34 @@ $('#cats').addEventListener('click',async e=>{
     if(act==='additem'){const row=btn.closest('[data-newitem]');const f=fields(row);f.category_id=catId;await api('/api/admin/items',{method:'POST',body:f});loadCatalog()}
   }catch(err){if(err.message!=='unauthorized')flash('catmsg','Ошибка: '+err.message,true)}
 });
+function paintSw(input){
+  const sw=input.closest('.colorcell')&&input.closest('.colorcell').querySelector('.swp');if(!sw)return;
+  const v=input.value.trim();
+  sw.style.background=v?(v.startsWith('http')||v.startsWith('/')?`url("${v}") center/cover no-repeat #121212`:v):'#121212';
+}
+
+$('#cats').addEventListener('input',e=>{
+  const i=e.target.closest('input[data-f="color"]');if(i)paintSw(i);
+});
+
 $('#cats').addEventListener('change',async e=>{
-  const inp=e.target.closest('input[type=file][data-act="img"]');if(!inp||!inp.files[0])return;
-  const catId=inp.closest('[data-cat]').dataset.cat;
-  const fd=new FormData();fd.append('image',inp.files[0]);
-  await api('/api/admin/categories/'+catId+'/image',{method:'POST',body:fd});
-  loadCatalog();
+  const catImg=e.target.closest('input[type=file][data-act="img"]');
+  if(catImg&&catImg.files[0]){
+    const catId=catImg.closest('[data-cat]').dataset.cat;
+    const fd=new FormData();fd.append('image',catImg.files[0]);
+    await api('/api/admin/categories/'+catId+'/image',{method:'POST',body:fd});
+    loadCatalog();return;
+  }
+  const colImg=e.target.closest('input[type=file][data-act="colorimg"]');
+  if(colImg&&colImg.files[0]){
+    const fd=new FormData();fd.append('image',colImg.files[0]);
+    const r=await api('/api/admin/upload',{method:'POST',body:fd});
+    if(r.ok){
+      const inp=colImg.closest('.colorcell').querySelector('input[data-f="color"]');
+      inp.value=r.url;paintSw(inp);
+      flash('catmsg','Картинка загружена — нажмите ✓ чтобы сохранить товар');
+    }
+  }
 });
 $('#addcat').onclick=async()=>{
   const t=prompt('Название категории (RU):');if(!t)return;

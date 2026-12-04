@@ -235,6 +235,12 @@ const upload = multer({
   },
 });
 
+// Общая загрузка картинки (для цвета товара и т.п.) — возвращает URL
+app.post('/api/admin/upload', requireAuth, upload.single('image'), (req, res) => {
+  if (!req.file) return res.status(400).json({ ok: false, error: 'no file' });
+  res.json({ ok: true, url: '/uploads/' + req.file.filename });
+});
+
 function slugify(s) {
   const base = str(s).toLowerCase().replace(/[^a-z0-9а-яё]+/gi, '-').replace(/^-+|-+$/g, '');
   return base || 'cat-' + Date.now();
