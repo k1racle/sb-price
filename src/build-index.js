@@ -216,7 +216,7 @@ replaceOnce(
 );
 replaceOnce(
   '.cap{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(40,40,40,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;border-radius:4px;padding:10px 12px;font-size:14px;line-height:1.3}',
-  '.cap{position:static;color:#111;padding:10px 8px 4px;font-size:15px;line-height:1.25;text-align:center}'
+  '.cap{position:static;color:#f4f4f4;padding:12px 8px 6px;font-size:16px;font-weight:600;line-height:1.25;text-align:center}'
 );
 
 // 11. Валюта RUB: кнопка в гейте + индекс валюты
