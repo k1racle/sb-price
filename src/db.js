@@ -119,6 +119,7 @@ function getCatalog() {
   return cats.map((c) => ({
     id: c.id,
     slug: c.slug,
+    sort: c.sort,
     title: { en: c.title_en, ru: c.title_ru },
     desc: { en: c.desc_en, ru: c.desc_ru },
     image: c.image ? '/uploads/' + c.image : '',

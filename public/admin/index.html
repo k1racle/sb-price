@@ -240,6 +240,7 @@ async function loadCatalog(){
           <button data-act="savecat">Сохранить</button>
           <label style="margin:0"><input type="file" accept="image/*" data-act="img" style="display:none"><span class="mut" style="border:1px solid var(--line);border-radius:6px;padding:7px 14px;cursor:pointer">Картинка…</span></label>
           <button class="danger" data-act="delcat">Удалить категорию</button>
+          <span style="margin-left:auto;display:flex;align-items:center;gap:6px"><span class="mut">Порядок на странице:</span><input data-f="sort" value="${c.sort||0}" style="width:64px"></span>
         </div>
       </div>
     </div>
@@ -293,7 +294,7 @@ $('#cats').addEventListener('click',async e=>{
   const act=btn.dataset.act;
   const fields=el=>{const o={};el.querySelectorAll('[data-f]').forEach(i=>o[i.dataset.f]=i.value);return o};
   try{
-    if(act==='savecat'){await api('/api/admin/categories/'+catId,{method:'PUT',body:uniFields(fields(card))});flash('catmsg','Сохранено')}
+    if(act==='savecat'){await api('/api/admin/categories/'+catId,{method:'PUT',body:uniFields(fields(card))});flash('catmsg','Сохранено');loadCatalog()}
     if(act==='delcat'){if(!confirm('Удалить категорию со всеми товарами?'))return;await api('/api/admin/categories/'+catId,{method:'DELETE'});loadCatalog()}
     if(act==='saveitem'){const row=btn.closest('[data-item]');await api('/api/admin/items/'+row.dataset.item,{method:'PUT',body:uniFields(fields(row))});flash('catmsg','Сохранено')}
     if(act==='delitem'){const row=btn.closest('[data-item]');await api('/api/admin/items/'+row.dataset.item,{method:'DELETE'});loadCatalog()}
