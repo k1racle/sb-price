@@ -323,6 +323,7 @@ T.en.print='Print';T.ru.print='Печать';
 T.en.subT='Stay in touch';T.ru.subT='Будьте в курсе';
 T.en.subN='New products and wholesale offers – first in the box';T.ru.subN='Новинки и оптовые предложения — первыми в вашей почте.';
 T.ru.country='Город';
+T.ru.sub='от мастера — мастерам';T.en.sub='from master to masters';
 T.en.subEmail='Your email';T.ru.subEmail='Ваш email';
 T.en.subBtn='Subscribe';T.ru.subBtn='Подписаться';
 T.en.subOk='You are subscribed!';T.ru.subOk='Вы подписаны!';
@@ -341,7 +342,7 @@ replaceOnce(
   if(langs.length===1){
    lang=langs[0];$('#g1').hidden=true;
    if(curs.length===1){cur=curs[0];$('#g2').hidden=true;$('#app').hidden=false;build();scrollTo(0,0)}
-   else{$('#g2t').textContent=tr('cur');$('#g2').hidden=false}
+   else{$('#g2t').textContent=tr('cur');document.querySelectorAll('.gsub').forEach(e=>e.textContent=tr('sub'));$('#g2').hidden=false}
   }`
 );
 
@@ -444,6 +445,39 @@ $('#subgo').onclick=async()=>{`
 replaceOnce(
   '<div class="bp"><span>${cp}</span><em>→</em><span>−${TIER_PCT[c.k+1]}%</span></div>',
   '<div class="bp"><span>${cp}</span><span>${TIER_PCT[c.k+1]}%</span></div>'
+);
+
+// 18. Шрифты заголовков меньше; описание категории — низом по картинке; «от N» крупнее; подпись под логотипом на гейтах
+replaceOnce('font-size:clamp(40px,8.4vw,112px)', 'font-size:clamp(30px,6vw,72px)');
+replaceOnce('.cat .h2{font-size:clamp(34px,6vw,84px)}', '.cat .h2{font-size:clamp(26px,4.5vw,56px)}');
+replaceOnce(
+  '.cat{margin-top:6px;border-radius:6px;padding:clamp(18px,3vw,40px)}',
+  '.cat{margin-top:6px;border-radius:6px;padding:clamp(18px,3vw,40px);display:grid;grid-template-columns:1.4fr 1fr;gap:0 24px}'
+);
+replaceOnce(
+  '.ch{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start}',
+  '.ch{display:contents}.cat .ch .h2{grid-column:1;grid-row:1;align-self:start}.cat .ch .cimg{grid-column:2;grid-row:1/3}.cat .story{grid-column:1;grid-row:2;align-self:end}.cat .th,.cat .row{grid-column:1/-1}'
+);
+replaceOnce(
+  '.story{margin:22px 0 26px;font-size:17px;max-width:64ch}',
+  '.story{margin:0 0 26px;font-size:17px;max-width:64ch}'
+);
+replaceOnce('.ch{grid-template-columns:1fr}', '.ch{grid-template-columns:1fr}.cat{display:block}');
+replaceOnce(
+  '.tiers span{font-size:14px}',
+  '.tiers span{font-size:clamp(16px,1.8vw,20px);font-weight:700;display:block;margin-top:4px}'
+);
+replaceOnce(
+  '<div class="logo">SARKISIAN<small id="g1s">from master to masters</small></div>',
+  '<div class="logo">SARKISIAN<small class="gsub">from master to masters</small></div>'
+);
+replaceOnce(
+  '<div class="gate" id="g2" hidden>\n  <div class="logo">SARKISIAN</div>',
+  '<div class="gate" id="g2" hidden>\n  <div class="logo">SARKISIAN<small class="gsub"></small></div>'
+);
+replaceOnce(
+  "if(t.dataset.lang){lang=t.dataset.lang;$('#g1').hidden=true;$('#g2').hidden=false;$('#g2t').textContent=tr('cur')}",
+  "if(t.dataset.lang){lang=t.dataset.lang;$('#g1').hidden=true;$('#g2').hidden=false;$('#g2t').textContent=tr('cur');document.querySelectorAll('.gsub').forEach(e=>e.textContent=tr('sub'))}"
 );
 
 fs.writeFileSync(OUT, html);
