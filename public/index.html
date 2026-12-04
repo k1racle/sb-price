@@ -194,10 +194,10 @@ let P={},RATE={USD:80,EUR:90},TIER_PCT=[15,25,35,40],TIER_FROM={USD:[],EUR:[]};
 const LOCALE={en:'en-US',ru:'ru-RU'};
 const round2=v=>Math.round(v*100+1e-6)/100;
 function buildPricing(d){
- RATE=d.rates;TIER_PCT=d.tierPct;TIER_FROM=d.tierFrom;P={};
+ TIER_PCT=d.tierPct;TIER_FROM=d.tierFrom;P={};
  for(const c of d.categories)for(const it of c.items){
-  const rub=it.priceRub;if(P[rub])continue;
-  P[rub]=['USD','EUR','RUB'].map(cu=>[round2(rub/RATE[cu]),...TIER_PCT.map(p=>round2(rub*(1-p/100)/RATE[cu]))]);
+  P[it.id]=['USD','EUR','RUB'].map(cu=>{const b=cu==='USD'?it.priceUsd:cu==='EUR'?it.priceEur:it.priceRub;
+   return [round2(b),...TIER_PCT.map(p=>round2(b*(1-p/100)))]});
  }
 }
 
@@ -265,7 +265,7 @@ T.en.sending='Sending…';T.ru.sending='Отправляем…';
 function loadCatalog(){
  if(!catalogPromise)catalogPromise=fetch('/api/catalog').then(r=>r.json()).then(d=>{
   buildPricing(d);
-  CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id,it.isNew?1:0,it.article||'',it.color||'',it.image||''])}));
+  CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id,it.isNew?1:0,it.article||'',it.color||'',it.image||'',it.priceUsd,it.priceEur])}));
   for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;
   SOCIAL=d.social||{};
   if(d.texts)for(const k in d.texts){if(!d.texts[k])continue;const v=k==='about'?d.texts[k].split(RegExp('\n\s*\n')):d.texts[k];T.en[k]=v;T.ru[k]=v}
@@ -313,12 +313,12 @@ async function sendOrder(btn){
 loadCatalog();
 const $=s=>document.querySelector(s),tr=k=>T[lang][k];
 const money=v=>new Intl.NumberFormat(LOCALE[lang],{style:'currency',currency:cur,minimumFractionDigits:0,maximumFractionDigits:2}).format(v);
-const ci=()=>({USD:0,EUR:1,RUB:2})[cur],pk=(rub,k)=>P[rub][ci()][k+1],unit=rub=>pk(rub,-1);
+const ci=()=>({USD:0,EUR:1,RUB:2})[cur],pk=(id,k)=>P[id][ci()][k+1],unit=id=>pk(id,-1);
 const nm=i=>i[lang==='ru'?1:0];
 const flat=()=>CATS.flatMap(c=>c.items.map((it,i)=>({key:c.id+i,iid:it[3],name:nm(it),art:it[5]||'',rub:it[2],p:unit(it[2])})));
 function tier(sub){let k=-1;TIER_FROM[cur].forEach((v,i)=>{if(sub>=v)k=i});return k}
 function calc(){const lines=flat().filter(l=>cart[l.key]).map(l=>({...l,q:cart[l.key]}));
- const sub=lines.reduce((s,l)=>s+l.p*l.q,0),k=tier(sub),pct=k<0?0:TIER_PCT[k],tot=lines.reduce((s,l)=>s+pk(l.rub,k)*l.q,0),dsc=Math.round((sub-tot)*100)/100;
+ const sub=lines.reduce((s,l)=>s+l.p*l.q,0),k=tier(sub),pct=k<0?0:TIER_PCT[k],tot=lines.reduce((s,l)=>s+pk(l.iid,k)*l.q,0),dsc=Math.round((sub-tot)*100)/100;
  return{lines,sub,k,pct,dsc,tot,n:lines.reduce((s,l)=>s+l.q,0)}}
 
 function build(){
@@ -334,12 +334,12 @@ function build(){
  if(!featC){featC=CATS[0];featI=0}
  const m=featC,fit=m.items[featI];
  $('#feat').style.backgroundImage=`url(${IMG.tex})`;
- $('#feat').innerHTML=`<h2 class="h2">${tr('newH')}</h2><div class="cover"><img src="${fit[7]||IMG[m.id]}" alt=""></div><p class="fc">${fit[lang==='ru'?1:0]} · ${money(unit(fit[2]))}</p><button class="addp" data-d="1" data-k="${m.id}${featI}">+ ${tr('add')}</button>`;
+ $('#feat').innerHTML=`<h2 class="h2">${tr('newH')}</h2><div class="cover"><img src="${fit[7]||IMG[m.id]}" alt=""></div><p class="fc">${fit[lang==='ru'?1:0]} · ${money(unit(fit[3]))}</p><button class="addp" data-d="1" data-k="${m.id}${featI}">+ ${tr('add')}</button>`;
  $('#tk2').innerHTML=`<h2 class="ser">${tr('tH')}</h2><p class="note">${tr('tN')}</p><div class="acts"><button class="btn" data-act="open">${tr('review')}</button></div>`;
  $('#open').textContent=tr('review');
  subTexts();
  $('#catalog').innerHTML=CATS.map(c=>`<section class="cat card" id="c-${c.id}"><div class="ch"><h2 class="h2">${c.t[lang]}</h2><div class="cimg"><img src="${IMG[c.id]}" alt=""></div></div><p class="story">${c.d[lang]}</p><div class="th"><span>${tr('item')}</span><span>${tr('price')}</span><span>${tr('qty')}</span></div>`+
-  c.items.map((it,i)=>`<div class="row" data-row="${c.id+i}"><div class="nmcell">${it[6]?colorSw(it[6]):''}<div>${nm(it)}${it[5]?'<span class="art">'+it[5]+'</span>':''}</div></div><div class="price" data-p="${it[2]}"></div><div class="step"><button data-d="-1" data-k="${c.id+i}" aria-label="−" title="${tr('minus')}">−</button><input class="qin" data-q="${c.id+i}" value="0" inputmode="numeric" autocomplete="off" aria-label="${tr('qty')}"><button data-d="1" data-k="${c.id+i}" aria-label="+" title="${tr('plus')}">+</button></div></div>`).join('')+`</section>`).join('');
+  c.items.map((it,i)=>`<div class="row" data-row="${c.id+i}"><div class="nmcell">${it[6]?colorSw(it[6]):''}<div>${nm(it)}${it[5]?'<span class="art">'+it[5]+'</span>':''}</div></div><div class="price" data-p="${it[3]}"></div><div class="step"><button data-d="-1" data-k="${c.id+i}" aria-label="−" title="${tr('minus')}">−</button><input class="qin" data-q="${c.id+i}" value="0" inputmode="numeric" autocomplete="off" aria-label="${tr('qty')}"><button data-d="1" data-k="${c.id+i}" aria-label="+" title="${tr('plus')}">+</button></div></div>`).join('')+`</section>`).join('');
  update();
 }
 function renderBar(c){

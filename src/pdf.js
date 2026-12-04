@@ -143,7 +143,8 @@ async function generatePricePdf({ catalog, pricing, lang, currency }) {
     doc.moveTo(50, doc.y).lineTo(545, doc.y).lineWidth(0.5).strokeColor('#999').stroke();
     doc.moveDown(0.2);
     for (const item of cat.items) {
-      const p = priceFor(item.priceRub, currency, -1, pricing);
+      const base = currency === 'USD' ? item.priceUsd : currency === 'EUR' ? item.priceEur : item.priceRub;
+      const p = priceFor(base, -1, pricing);
       ensureSpace(doc, 14);
       const y = doc.y;
       const nm = (item.name[lang] || item.name.ru) + (item.article ? ` · ${item.article}` : '');

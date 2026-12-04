@@ -54,13 +54,13 @@ function seed(force = false) {
       'INSERT INTO categories(slug, sort, title_en, title_ru, desc_en, desc_ru, image) VALUES(?,?,?,?,?,?,?)'
     );
     const insItem = db.prepare(
-      'INSERT INTO items(category_id, sort, name_en, name_ru, article, price_rub, is_new) VALUES(?,?,?,?,?,?,?)'
+      'INSERT INTO items(category_id, sort, name_en, name_ru, article, price_rub, price_usd, price_eur, is_new) VALUES(?,?,?,?,?,?,?,?,?)'
     );
     data.categories.forEach((c, ci) => {
       const image = fs.existsSync(path.join(UPLOADS, c.slug + '.jpg')) ? c.slug + '.jpg' : '';
       const catId = insCat.run(c.slug, ci, c.title.en, c.title.ru, c.desc.en, c.desc.ru, image).lastInsertRowid;
       c.items.forEach((it, ii) =>
-        insItem.run(catId, ii, it.name_en, it.name_ru, it.article || '', it.price, it.is_new ? 1 : 0)
+        insItem.run(catId, ii, it.name_en, it.name_ru, it.article || '', it.price, it.price_usd || 0, it.price_eur || 0, it.is_new ? 1 : 0)
       );
     });
     db.exec('COMMIT');

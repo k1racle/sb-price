@@ -17,6 +17,8 @@
      "name_en": "TBC bur PRO",
      "article": "FRZ-TVS-PRO-001",
      "price": 790,
+     "price_usd": 9.88,
+     "price_eur": 8.78,
      "is_new": 0
     },
     {
@@ -24,6 +26,8 @@
      "name_en": "TBC bur Green",
      "article": "FRZ-TVS-GRN-001",
      "price": 790,
+     "price_usd": 9.88,
+     "price_eur": 8.78,
      "is_new": 0
     },
     {
@@ -31,6 +35,8 @@
      "name_en": "TBC bur Green, left-handed",
      "article": "FRZ-TVS-GRN-L-01",
      "price": 1100,
+     "price_usd": 13.75,
+     "price_eur": 12.22,
      "is_new": 0
     },
     {
@@ -38,6 +44,8 @@
      "name_en": "TBC bur Blue",
      "article": "FRZ-TVS-BLU-001",
      "price": 790,
+     "price_usd": 9.88,
+     "price_eur": 8.78,
      "is_new": 0
     },
     {
@@ -45,6 +53,8 @@
      "name_en": "TBC bur Green Premium",
      "article": "FRZ-TVS-GRN-PRM-001",
      "price": 998,
+     "price_usd": 12.48,
+     "price_eur": 11.09,
      "is_new": 0
     }
    ]
@@ -65,6 +75,8 @@
      "name_en": "Diamond bur Flame, sharp tip · 5 pcs",
      "article": "FRZ-ALM-FLM-SHR-05",
      "price": 820,
+     "price_usd": 10.25,
+     "price_eur": 9.11,
      "is_new": 0
     },
     {
@@ -72,6 +84,8 @@
      "name_en": "Diamond bur Flame, rounded tip · 5 pcs",
      "article": "FRZ-ALM-FLM-DUL-05",
      "price": 820,
+     "price_usd": 10.25,
+     "price_eur": 9.11,
      "is_new": 0
     },
     {
@@ -79,6 +93,8 @@
      "name_en": "Diamond bur Ball 3.5 mm · 5 pcs",
      "article": "FRZ-ALM-SPH-35-05",
      "price": 920,
+     "price_usd": 11.5,
+     "price_eur": 10.22,
      "is_new": 0
     },
     {
@@ -86,6 +102,8 @@
      "name_en": "Diamond bur Ball 4 mm · 5 pcs",
      "article": "FRZ-ALM-SPH-40-05",
      "price": 920,
+     "price_usd": 11.5,
+     "price_eur": 10.22,
      "is_new": 0
     },
     {
@@ -93,6 +111,8 @@
      "name_en": "Diamond bur Ball 5 mm · 5 pcs",
      "article": "FRZ-ALM-SPH-50-05",
      "price": 1120,
+     "price_usd": 14,
+     "price_eur": 12.44,
      "is_new": 0
     }
    ]
@@ -113,6 +133,8 @@
      "name_en": "PRO scissors, right-handed",
      "article": "SCN-PRO-RHT",
      "price": 2100,
+     "price_usd": 26.25,
+     "price_eur": 23.33,
      "is_new": 0
     },
     {
@@ -120,6 +142,8 @@
      "name_en": "PRO scissors, left-handed",
      "article": "SCN-PRO-LFT",
      "price": 2100,
+     "price_usd": 26.25,
+     "price_eur": 23.33,
      "is_new": 0
     },
     {
@@ -127,6 +151,8 @@
      "name_en": "Scissors No. 002",
      "article": "SCN-002-RHT",
      "price": 3200,
+     "price_usd": 40,
+     "price_eur": 35.56,
      "is_new": 1
     }
    ]
@@ -147,6 +173,8 @@
      "name_en": "Gel mousse, clear, 15 g",
      "article": "GM-PRO-00-15",
      "price": 780,
+     "price_usd": 9.75,
+     "price_eur": 8.67,
      "is_new": 0
     },
     {
@@ -154,6 +182,8 @@
      "name_en": "Building camouflage gel mousse No. 01, 15 g",
      "article": "GM-KAM-01-15",
      "price": 780,
+     "price_usd": 9.75,
+     "price_eur": 8.67,
      "is_new": 0
     },
     {
@@ -161,6 +191,8 @@
      "name_en": "Building camouflage gel mousse No. 02, 15 g",
      "article": "GM-KAM-02-15",
      "price": 780,
+     "price_usd": 9.75,
+     "price_eur": 8.67,
      "is_new": 0
     },
     {
@@ -168,6 +200,8 @@
      "name_en": "Building camouflage gel mousse No. 04, 15 g",
      "article": "GM-KAM-04-15",
      "price": 780,
+     "price_usd": 9.75,
+     "price_eur": 8.67,
      "is_new": 0
     },
     {
@@ -175,6 +209,8 @@
      "name_en": "Building camouflage gel mousse No. 23, 15 g",
      "article": "GM-KAM-23-15",
      "price": 780,
+     "price_usd": 9.75,
+     "price_eur": 8.67,
      "is_new": 0
     },
     {
@@ -182,6 +218,8 @@
      "name_en": "Building colored gel mousse No. 12, 15 g",
      "article": "GM-COL-12-15",
      "price": 780,
+     "price_usd": 9.75,
+     "price_eur": 8.67,
      "is_new": 0
     },
     {
@@ -189,6 +227,8 @@
      "name_en": "Building colored gel mousse No. 13, 15 g",
      "article": "GM-COL-13-15",
      "price": 780,
+     "price_usd": 9.75,
+     "price_eur": 8.67,
      "is_new": 0
     },
     {
@@ -196,6 +236,8 @@
      "name_en": "Building colored gel mousse No. 15, 15 g",
      "article": "GM-COL-15-15",
      "price": 780,
+     "price_usd": 9.75,
+     "price_eur": 8.67,
      "is_new": 0
     }
    ]
@@ -216,6 +258,8 @@
      "name_en": "Nail degreaser, 250 ml",
      "article": "OBJ-N-250",
      "price": 620,
+     "price_usd": 7.75,
+     "price_eur": 6.89,
      "is_new": 0
     },
     {
@@ -223,6 +267,8 @@
      "name_en": "Nail degreaser, 1000 ml",
      "article": "OBJ-N-1000",
      "price": 2100,
+     "price_usd": 26.25,
+     "price_eur": 23.33,
      "is_new": 0
     }
    ]
@@ -243,6 +289,8 @@
      "name_en": "Cold cream-paraffin for hands, Lavender, 20 ml",
      "article": "CRP-LAV-20",
      "price": 440,
+     "price_usd": 5.5,
+     "price_eur": 4.89,
      "is_new": 0
     },
     {
@@ -250,6 +298,8 @@
      "name_en": "Cold cream-paraffin for hands, Watermelon, 20 ml",
      "article": "CRP-ARB-20",
      "price": 440,
+     "price_usd": 5.5,
+     "price_eur": 4.89,
      "is_new": 0
     },
     {
@@ -257,6 +307,8 @@
      "name_en": "Cold cream-paraffin for hands, Grape, 20 ml",
      "article": "CRP-VIN-20",
      "price": 440,
+     "price_usd": 5.5,
+     "price_eur": 4.89,
      "is_new": 0
     },
     {
@@ -264,6 +316,8 @@
      "name_en": "Paraffin hand mask, Journey through France, 20 ml",
      "article": "PAR-FR-20",
      "price": 520,
+     "price_usd": 6.5,
+     "price_eur": 5.78,
      "is_new": 0
     },
     {
@@ -271,6 +325,8 @@
      "name_en": "Paraffin hand mask, Flowers of France, 20 ml",
      "article": "PAR-FL-20",
      "price": 520,
+     "price_usd": 6.5,
+     "price_eur": 5.78,
      "is_new": 0
     },
     {
@@ -278,6 +334,8 @@
      "name_en": "Dry cuticle oil, Banana, 33 ml",
      "article": "OIL-BAN-33",
      "price": 670,
+     "price_usd": 8.38,
+     "price_eur": 7.44,
      "is_new": 0
     },
     {
@@ -285,6 +343,8 @@
      "name_en": "Dry cuticle oil, Ocean, 33 ml",
      "article": "OIL-OCE-33",
      "price": 670,
+     "price_usd": 8.38,
+     "price_eur": 7.44,
      "is_new": 0
     },
     {
@@ -292,6 +352,8 @@
      "name_en": "Dry cuticle oil, Strawberry, 33 ml",
      "article": "OIL-STR-33",
      "price": 670,
+     "price_usd": 8.38,
+     "price_eur": 7.44,
      "is_new": 0
     },
     {
@@ -299,6 +361,8 @@
      "name_en": "Dry cuticle oil, Watermelon, 33 ml",
      "article": "OIL-ARB-33",
      "price": 670,
+     "price_usd": 8.38,
+     "price_eur": 7.44,
      "is_new": 0
     },
     {
@@ -306,6 +370,8 @@
      "name_en": "Cuticle wax, Honey, 12 g",
      "article": "WAX-HON-12",
      "price": 490,
+     "price_usd": 6.13,
+     "price_eur": 5.44,
      "is_new": 0
     }
    ]
@@ -326,6 +392,8 @@
      "name_en": "Gel polish No. 001, 8 ml",
      "article": "GL-001-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -333,6 +401,8 @@
      "name_en": "Gel polish No. 002, 8 ml",
      "article": "GL-002-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -340,6 +410,8 @@
      "name_en": "Gel polish No. 003, 8 ml",
      "article": "GL-003-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -347,6 +419,8 @@
      "name_en": "Gel polish No. 004, 8 ml",
      "article": "GL-004-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -354,6 +428,8 @@
      "name_en": "Gel polish No. 005, 8 ml",
      "article": "GL-005-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -361,6 +437,8 @@
      "name_en": "Gel polish No. 006, 8 ml",
      "article": "GL-006-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -368,6 +446,8 @@
      "name_en": "Gel polish No. 007, 8 ml",
      "article": "GL-007-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -375,6 +455,8 @@
      "name_en": "Gel polish No. 008, 8 ml",
      "article": "GL-008-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -382,6 +464,8 @@
      "name_en": "Gel polish No. 009, 8 ml",
      "article": "GL-009-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -389,6 +473,8 @@
      "name_en": "Gel polish No. 010, 8 ml",
      "article": "GL-010-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -396,6 +482,8 @@
      "name_en": "Gel polish No. 011, 8 ml",
      "article": "GL-011-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -403,6 +491,8 @@
      "name_en": "Gel polish No. 012, 8 ml",
      "article": "GL-012-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -410,6 +500,8 @@
      "name_en": "Gel polish No. 013, 8 ml",
      "article": "GL-013-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -417,6 +509,8 @@
      "name_en": "Gel polish No. 014, 8 ml",
      "article": "GL-014-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -424,6 +518,8 @@
      "name_en": "Gel polish No. 015, 8 ml",
      "article": "GL-015-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -431,6 +527,8 @@
      "name_en": "Gel polish No. 016, 8 ml",
      "article": "GL-016-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -438,6 +536,8 @@
      "name_en": "Gel polish No. 017, 8 ml",
      "article": "GL-017-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -445,6 +545,8 @@
      "name_en": "Gel polish No. 018, 8 ml",
      "article": "GL-018-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -452,6 +554,8 @@
      "name_en": "Gel polish No. 019, 8 ml",
      "article": "GL-019-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -459,6 +563,8 @@
      "name_en": "Gel polish No. 020, 8 ml",
      "article": "GL-020-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -466,6 +572,8 @@
      "name_en": "Gel polish No. 021, 8 ml",
      "article": "GL-021-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -473,6 +581,8 @@
      "name_en": "Gel polish No. 022, 8 ml",
      "article": "GL-022-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -480,6 +590,8 @@
      "name_en": "Gel polish No. 023, 8 ml",
      "article": "GL-023-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -487,6 +599,8 @@
      "name_en": "Gel polish No. 024, 8 ml",
      "article": "GL-024-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -494,6 +608,8 @@
      "name_en": "Gel polish No. 025, 8 ml",
      "article": "GL-025-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -501,6 +617,8 @@
      "name_en": "Gel polish No. 026, 8 ml",
      "article": "GL-026-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -508,6 +626,8 @@
      "name_en": "Gel polish No. 027, 8 ml",
      "article": "GL-027-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -515,6 +635,8 @@
      "name_en": "Gel polish No. 028, 8 ml",
      "article": "GL-028-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -522,6 +644,8 @@
      "name_en": "Gel polish No. 029, 8 ml",
      "article": "GL-029-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -529,6 +653,8 @@
      "name_en": "Gel polish No. 030, 8 ml",
      "article": "GL-030-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -536,6 +662,8 @@
      "name_en": "Gel polish No. 031, 8 ml",
      "article": "GL-031-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -543,6 +671,8 @@
      "name_en": "Gel polish No. 032, 8 ml",
      "article": "GL-032-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -550,6 +680,8 @@
      "name_en": "Gel polish No. 033 with duochrome particles, 8 ml",
      "article": "GL-DCH-033-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -557,6 +689,8 @@
      "name_en": "Gel polish No. 034, 8 ml",
      "article": "GL-034-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -564,6 +698,8 @@
      "name_en": "Gel polish No. 035, 8 ml",
      "article": "GL-035-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -571,6 +707,8 @@
      "name_en": "Gel polish No. 036, 8 ml",
      "article": "GL-036-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -578,6 +716,8 @@
      "name_en": "Gel polish No. 037, 8 ml",
      "article": "GL-037-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -585,6 +725,8 @@
      "name_en": "Gel polish No. 038, 8 ml",
      "article": "GL-038-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -592,6 +734,8 @@
      "name_en": "Gel polish No. 039, 8 ml",
      "article": "GL-039-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -599,6 +743,8 @@
      "name_en": "Gel polish No. 040, 8 ml",
      "article": "GL-040-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -606,6 +752,8 @@
      "name_en": "Gel polish No. 041, 8 ml",
      "article": "GL-041-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -613,6 +761,8 @@
      "name_en": "Gel polish No. 042, 8 ml",
      "article": "GL-042-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -620,6 +770,8 @@
      "name_en": "Gel polish No. 043, 8 ml",
      "article": "GL-043-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -627,6 +779,8 @@
      "name_en": "Gel polish No. 044, 8 ml",
      "article": "GL-044-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -634,6 +788,8 @@
      "name_en": "Gel polish No. 045, 8 ml",
      "article": "GL-045-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -641,6 +797,8 @@
      "name_en": "Gel polish No. 046, 8 ml",
      "article": "GL-046-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -648,6 +806,8 @@
      "name_en": "Gel polish No. 047, 8 ml",
      "article": "GL-047-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -655,6 +815,8 @@
      "name_en": "Gel polish No. 048, 8 ml",
      "article": "GL-048-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -662,6 +824,8 @@
      "name_en": "Gel polish No. 101, 8 ml",
      "article": "GL-101-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -669,6 +833,8 @@
      "name_en": "Gel polish No. 102, 8 ml",
      "article": "GL-102-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -676,6 +842,8 @@
      "name_en": "Gel polish No. 103, 8 ml",
      "article": "GL-103-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -683,6 +851,8 @@
      "name_en": "Gel polish No. 104, 8 ml",
      "article": "GL-104-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -690,6 +860,8 @@
      "name_en": "Gel polish No. 105, 8 ml",
      "article": "GL-105-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -697,6 +869,8 @@
      "name_en": "Gel polish No. 106, 8 ml",
      "article": "GL-106-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -704,6 +878,8 @@
      "name_en": "Gel polish No. 107, 8 ml",
      "article": "GL-107-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -711,6 +887,8 @@
      "name_en": "Gel polish No. 108, 8 ml",
      "article": "GL-108-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -718,6 +896,8 @@
      "name_en": "Gel polish No. 109, 8 ml",
      "article": "GL-109-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -725,6 +905,8 @@
      "name_en": "Gel polish No. 110, 8 ml",
      "article": "GL-110-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -732,6 +914,8 @@
      "name_en": "Gel polish No. 111, 8 ml",
      "article": "GL-111-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -739,6 +923,8 @@
      "name_en": "Gel polish No. 201, pearl effect, 8 ml",
      "article": "GL-PER-201-8",
      "price": 590,
+     "price_usd": 7.38,
+     "price_eur": 6.56,
      "is_new": 0
     },
     {
@@ -746,6 +932,8 @@
      "name_en": "Gel polish No. 202, pearl effect, 8 ml",
      "article": "GL-PER-202-8",
      "price": 590,
+     "price_usd": 7.38,
+     "price_eur": 6.56,
      "is_new": 0
     },
     {
@@ -753,6 +941,8 @@
      "name_en": "Gel polish No. 203, pearl effect, 8 ml",
      "article": "GL-PER-203-8",
      "price": 590,
+     "price_usd": 7.38,
+     "price_eur": 6.56,
      "is_new": 0
     },
     {
@@ -760,6 +950,8 @@
      "name_en": "Gel polish No. 204, pearl effect, 8 ml",
      "article": "GL-PER-204-8",
      "price": 590,
+     "price_usd": 7.38,
+     "price_eur": 6.56,
      "is_new": 0
     },
     {
@@ -767,6 +959,8 @@
      "name_en": "Gel polish No. 205, pearl effect, 8 ml",
      "article": "GL-PER-205-8",
      "price": 590,
+     "price_usd": 7.38,
+     "price_eur": 6.56,
      "is_new": 0
     },
     {
@@ -774,6 +968,8 @@
      "name_en": "Gel polish No. 301, light-reflective, 8 ml",
      "article": "GL-REF-301-8",
      "price": 670,
+     "price_usd": 8.38,
+     "price_eur": 7.44,
      "is_new": 0
     },
     {
@@ -781,6 +977,8 @@
      "name_en": "Gel polish No. 302, light-reflective, 8 ml",
      "article": "GL-REF-302-8",
      "price": 670,
+     "price_usd": 8.38,
+     "price_eur": 7.44,
      "is_new": 0
     },
     {
@@ -788,6 +986,8 @@
      "name_en": "Gel polish No. 303, light-reflective, 8 ml",
      "article": "GL-REF-303-8",
      "price": 670,
+     "price_usd": 8.38,
+     "price_eur": 7.44,
      "is_new": 0
     },
     {
@@ -795,6 +995,8 @@
      "name_en": "Gel polish No. 304, light-reflective, 8 ml",
      "article": "GL-REF-304-8",
      "price": 670,
+     "price_usd": 8.38,
+     "price_eur": 7.44,
      "is_new": 0
     },
     {
@@ -802,6 +1004,8 @@
      "name_en": "Gel polish No. 305, light-reflective, 8 ml",
      "article": "GL-REF-305-8",
      "price": 670,
+     "price_usd": 8.38,
+     "price_eur": 7.44,
      "is_new": 0
     },
     {
@@ -809,6 +1013,8 @@
      "name_en": "Gel polish No. 306, light-reflective, 8 ml",
      "article": "GL-REF-306-8",
      "price": 670,
+     "price_usd": 8.38,
+     "price_eur": 7.44,
      "is_new": 0
     },
     {
@@ -816,6 +1022,8 @@
      "name_en": "Gel polish No. 401 with foil, 8 ml",
      "article": "GL-FOI-401-8",
      "price": 590,
+     "price_usd": 7.38,
+     "price_eur": 6.56,
      "is_new": 0
     },
     {
@@ -823,6 +1031,8 @@
      "name_en": "Gel polish No. 402 with foil, 8 ml",
      "article": "GL-FOI-402-8",
      "price": 590,
+     "price_usd": 7.38,
+     "price_eur": 6.56,
      "is_new": 0
     },
     {
@@ -830,6 +1040,8 @@
      "name_en": "Gel polish No. 403 with foil, 8 ml",
      "article": "GL-FOI-403-8",
      "price": 590,
+     "price_usd": 7.38,
+     "price_eur": 6.56,
      "is_new": 0
     },
     {
@@ -837,6 +1049,8 @@
      "name_en": "Gel polish No. 404 with foil, 8 ml",
      "article": "GL-FOI-404-8",
      "price": 590,
+     "price_usd": 7.38,
+     "price_eur": 6.56,
      "is_new": 0
     },
     {
@@ -844,6 +1058,8 @@
      "name_en": "Gel polish No. 501, cat eye 13D, 8 ml",
      "article": "GL-CEY-13D-501-8",
      "price": 720,
+     "price_usd": 9,
+     "price_eur": 8,
      "is_new": 0
     },
     {
@@ -851,6 +1067,8 @@
      "name_en": "Gel polish No. 502, cat eye, 8 ml",
      "article": "GL-CEY-502-8",
      "price": 590,
+     "price_usd": 7.38,
+     "price_eur": 6.56,
      "is_new": 0
     },
     {
@@ -858,6 +1076,8 @@
      "name_en": "Gel polish No. 503, cat eye 9D, 8 ml",
      "article": "GL-CEY-9D-503-8",
      "price": 670,
+     "price_usd": 8.38,
+     "price_eur": 7.44,
      "is_new": 0
     },
     {
@@ -865,6 +1085,8 @@
      "name_en": "Gel polish No. 504, cat eye 9D, 8 ml",
      "article": "GL-CEY-9D-504-8",
      "price": 670,
+     "price_usd": 8.38,
+     "price_eur": 7.44,
      "is_new": 0
     },
     {
@@ -872,6 +1094,8 @@
      "name_en": "Gel polish No. 505, cat eye 9D, 8 ml",
      "article": "GL-CEY-9D-505-8",
      "price": 670,
+     "price_usd": 8.38,
+     "price_eur": 7.44,
      "is_new": 0
     },
     {
@@ -879,6 +1103,8 @@
      "name_en": "Gel polish No. 506, cat eye, 8 ml",
      "article": "GL-CEY-506-8",
      "price": 590,
+     "price_usd": 7.38,
+     "price_eur": 6.56,
      "is_new": 0
     },
     {
@@ -886,6 +1112,8 @@
      "name_en": "Gel polish No. 507, cat eye 9D, 8 ml",
      "article": "GL-CEY-9D-507-8",
      "price": 670,
+     "price_usd": 8.38,
+     "price_eur": 7.44,
      "is_new": 0
     },
     {
@@ -893,6 +1121,8 @@
      "name_en": "Gel polish No. 508, cat eye 13D, 8 ml",
      "article": "GL-CEY-13D-508-8",
      "price": 720,
+     "price_usd": 9,
+     "price_eur": 8,
      "is_new": 0
     },
     {
@@ -900,6 +1130,8 @@
      "name_en": "Gel polish No. 509, cat eye, 8 ml",
      "article": "GL-CEY-509-8",
      "price": 590,
+     "price_usd": 7.38,
+     "price_eur": 6.56,
      "is_new": 0
     },
     {
@@ -907,6 +1139,8 @@
      "name_en": "Gel polish No. 601, camouflage, 8 ml",
      "article": "GL-CAM-601-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -914,6 +1148,8 @@
      "name_en": "Gel polish No. 602, camouflage, 8 ml",
      "article": "GL-CAM-602-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -921,6 +1157,8 @@
      "name_en": "Gel polish No. 603, camouflage, 8 ml",
      "article": "GL-CAM-603-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -928,6 +1166,8 @@
      "name_en": "Gel polish No. 604, camouflage, 8 ml",
      "article": "GL-CAM-604-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -935,6 +1175,8 @@
      "name_en": "Gel polish No. 605, camouflage, 8 ml",
      "article": "GL-CAM-605-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     },
     {
@@ -942,6 +1184,8 @@
      "name_en": "Gel polish No. 606, camouflage, 8 ml",
      "article": "GL-CAM-606-8",
      "price": 560,
+     "price_usd": 7,
+     "price_eur": 6.22,
      "is_new": 0
     }
    ]
@@ -962,6 +1206,8 @@
      "name_en": "Top for light shades, 15 ml",
      "article": "TP-LGT-15",
      "price": 860,
+     "price_usd": 10.75,
+     "price_eur": 9.56,
      "is_new": 0
     },
     {
@@ -969,6 +1215,8 @@
      "name_en": "Top for dark and neon shades, 15 ml",
      "article": "TP-DARK-15",
      "price": 860,
+     "price_usd": 10.75,
+     "price_eur": 9.56,
      "is_new": 0
     },
     {
@@ -976,6 +1224,8 @@
      "name_en": "Light-reflective top, 15 ml",
      "article": "TP-REF-15",
      "price": 890,
+     "price_usd": 11.13,
+     "price_eur": 9.89,
      "is_new": 0
     },
     {
@@ -983,6 +1233,8 @@
      "name_en": "Camouflage top No. 01, 15 ml",
      "article": "TP-CAM-01-15",
      "price": 890,
+     "price_usd": 11.13,
+     "price_eur": 9.89,
      "is_new": 0
     },
     {
@@ -990,6 +1242,8 @@
      "name_en": "Camouflage top No. 02, 15 ml",
      "article": "TP-CAM-02-15",
      "price": 890,
+     "price_usd": 11.13,
+     "price_eur": 9.89,
      "is_new": 0
     },
     {
@@ -997,6 +1251,8 @@
      "name_en": "Camouflage top No. 23, 15 ml",
      "article": "TP-CAM-23-15",
      "price": 890,
+     "price_usd": 11.13,
+     "price_eur": 9.89,
      "is_new": 0
     },
     {
@@ -1004,6 +1260,8 @@
      "name_en": "Cat eye top, 15 ml",
      "article": "TP-CEY-15",
      "price": 890,
+     "price_usd": 11.13,
+     "price_eur": 9.89,
      "is_new": 0
     },
     {
@@ -1011,6 +1269,8 @@
      "name_en": "Velvet top, 15 ml",
      "article": "TP-VEL-15",
      "price": 860,
+     "price_usd": 10.75,
+     "price_eur": 9.56,
      "is_new": 0
     }
    ]
@@ -1031,6 +1291,8 @@
      "name_en": "Thick universal base, 15 ml",
      "article": "BA-UG-15",
      "price": 720,
+     "price_usd": 9,
+     "price_eur": 8,
      "is_new": 0
     },
     {
@@ -1038,6 +1300,8 @@
      "name_en": "Liquid matte base, 15 ml",
      "article": "BA-ML-15",
      "price": 720,
+     "price_usd": 9,
+     "price_eur": 8,
      "is_new": 0
     }
    ]
@@ -1058,6 +1322,8 @@
      "name_en": "Speed gel No. 001, 30 ml",
      "article": "GS-001-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1065,6 +1331,8 @@
      "name_en": "Speed gel No. 002, 30 ml",
      "article": "GS-002-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1072,6 +1340,8 @@
      "name_en": "Speed gel No. 003, 30 ml",
      "article": "GS-003-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1079,6 +1349,8 @@
      "name_en": "Speed gel No. 004, 30 ml",
      "article": "GS-004-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1086,6 +1358,8 @@
      "name_en": "Speed gel No. 005, 30 ml",
      "article": "GS-005-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1093,6 +1367,8 @@
      "name_en": "Speed gel No. 006, 30 ml",
      "article": "GS-006-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1100,6 +1376,8 @@
      "name_en": "Speed gel No. 007, 30 ml",
      "article": "GS-007-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1107,6 +1385,8 @@
      "name_en": "Speed gel No. 008, 30 ml",
      "article": "GS-008-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1114,6 +1394,8 @@
      "name_en": "Speed gel No. 009, 30 ml",
      "article": "GS-009-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1121,6 +1403,8 @@
      "name_en": "Speed gel No. 010, 30 ml",
      "article": "GS-010-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1128,6 +1412,8 @@
      "name_en": "Speed gel No. 011, 30 ml",
      "article": "GS-011-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1135,6 +1421,8 @@
      "name_en": "Speed gel No. 012, 30 ml",
      "article": "GS-012-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1142,6 +1430,8 @@
      "name_en": "Speed gel No. 013, 30 ml",
      "article": "GS-013-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1149,6 +1439,8 @@
      "name_en": "Speed gel No. 014 with shimmer, 30 ml",
      "article": "GS-SHM-014-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1156,6 +1448,8 @@
      "name_en": "Speed gel No. 015 with shimmer, 30 ml",
      "article": "GS-SHM-015-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1163,6 +1457,8 @@
      "name_en": "Speed gel No. 016 with shimmer, 30 ml",
      "article": "GS-SHM-016-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1170,6 +1466,8 @@
      "name_en": "Speed gel No. 017 with shimmer, 30 ml",
      "article": "GS-SHM-017-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1177,6 +1475,8 @@
      "name_en": "Speed gel No. 018 with shimmer, 30 ml",
      "article": "GS-SHM-018-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1184,6 +1484,8 @@
      "name_en": "Speed gel No. 019 with shimmer, 30 ml",
      "article": "GS-SHM-019-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1191,6 +1493,8 @@
      "name_en": "Speed gel No. 020 with shimmer, 30 ml",
      "article": "GS-SHM-020-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1198,6 +1502,8 @@
      "name_en": "Speed gel No. 021 with shimmer, 30 ml",
      "article": "GS-SHM-021-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1205,6 +1511,8 @@
      "name_en": "Speed gel No. 022 with shimmer, 30 ml",
      "article": "GS-SHM-022-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1212,6 +1520,8 @@
      "name_en": "Speed gel No. 023, 30 ml",
      "article": "GS-023-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1219,6 +1529,8 @@
      "name_en": "Speed gel No. 024, 30 ml",
      "article": "GS-024-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1226,6 +1538,8 @@
      "name_en": "Thick speed gel No. 101, 30 ml",
      "article": "GSG-101-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1233,6 +1547,8 @@
      "name_en": "Thick speed gel No. 102 with shimmer, 30 ml",
      "article": "GSG-SHM-102-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1240,6 +1556,8 @@
      "name_en": "Thick speed gel No. 103 with shimmer, 30 ml",
      "article": "GSG-SHM-103-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1247,6 +1565,8 @@
      "name_en": "Thick speed gel No. 104 with shimmer, 30 ml",
      "article": "GSG-SHM-104-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1254,6 +1574,8 @@
      "name_en": "Thick speed gel No. 105 with shimmer, 30 ml",
      "article": "GSG-SHM-105-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1261,6 +1583,8 @@
      "name_en": "Thick speed gel No. 106, 30 ml",
      "article": "GSG-106-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1268,6 +1592,8 @@
      "name_en": "Thick speed gel No. 107, 30 ml",
      "article": "GSG-107-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1275,6 +1601,8 @@
      "name_en": "Thick speed gel No. 108, 30 ml",
      "article": "GSG-108-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1282,6 +1610,8 @@
      "name_en": "Thick speed gel No. 109, 30 ml",
      "article": "GSG-109-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1289,6 +1619,8 @@
      "name_en": "Thick speed gel No. 110, 30 ml",
      "article": "GSG-110-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1296,6 +1628,8 @@
      "name_en": "Thick speed gel No. 111, 30 ml",
      "article": "GSG-111-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1303,6 +1637,8 @@
      "name_en": "Modeling gel No. 201, 30 ml",
      "article": "GM-201-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1310,6 +1646,8 @@
      "name_en": "Modeling gel No. 202, 30 ml",
      "article": "GM-202-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1317,6 +1655,8 @@
      "name_en": "Modeling gel No. 203, 30 ml",
      "article": "GM-203-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1324,6 +1664,8 @@
      "name_en": "Modeling gel No. 204 with shimmer, 30 ml",
      "article": "GM-SHM-204-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1331,6 +1673,8 @@
      "name_en": "Modeling gel No. 205 with shimmer, 30 ml",
      "article": "GM-SHM-205-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1338,6 +1682,8 @@
      "name_en": "Modeling gel No. 206, 30 ml",
      "article": "GM-206-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1345,6 +1691,8 @@
      "name_en": "Modeling gel No. 207, 30 ml",
      "article": "GM-207-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1352,6 +1700,8 @@
      "name_en": "Modeling gel No. 208, 30 ml",
      "article": "GM-208-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1359,6 +1709,8 @@
      "name_en": "Modeling gel No. 209, 30 ml",
      "article": "GM-209-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     },
     {
@@ -1366,6 +1718,8 @@
      "name_en": "Modeling gel No. 210, 30 ml",
      "article": "GM-210-30",
      "price": 1440,
+     "price_usd": 18,
+     "price_eur": 16,
      "is_new": 0
     }
    ]
@@ -1386,6 +1740,8 @@
      "name_en": "Speed gel No. 001, 20 g",
      "article": "GS-001-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1393,6 +1749,8 @@
      "name_en": "Speed gel No. 002, 20 g",
      "article": "GS-002-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1400,6 +1758,8 @@
      "name_en": "Speed gel No. 003, 20 g",
      "article": "GS-003-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1407,6 +1767,8 @@
      "name_en": "Speed gel No. 004, 20 g",
      "article": "GS-004-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1414,6 +1776,8 @@
      "name_en": "Speed gel No. 005, 20 g",
      "article": "GS-005-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1421,6 +1785,8 @@
      "name_en": "Speed gel No. 006, 20 g",
      "article": "GS-006-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1428,6 +1794,8 @@
      "name_en": "Speed gel No. 007, 20 g",
      "article": "GS-007-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1435,6 +1803,8 @@
      "name_en": "Speed gel No. 008, 20 g",
      "article": "GS-008-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1442,6 +1812,8 @@
      "name_en": "Speed gel No. 009, 20 g",
      "article": "GS-009-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1449,6 +1821,8 @@
      "name_en": "Speed gel No. 010, 20 g",
      "article": "GS-010-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1456,6 +1830,8 @@
      "name_en": "Speed gel No. 011, 20 g",
      "article": "GS-011-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1463,6 +1839,8 @@
      "name_en": "Speed gel No. 012, 20 g",
      "article": "GS-012-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1470,6 +1848,8 @@
      "name_en": "Speed gel No. 013, 20 g",
      "article": "GS-013-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1477,6 +1857,8 @@
      "name_en": "Speed gel No. 014 with shimmer, 20 g",
      "article": "GS-SHM-014-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1484,6 +1866,8 @@
      "name_en": "Speed gel No. 015 with shimmer, 20 g",
      "article": "GS-SHM-015-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1491,6 +1875,8 @@
      "name_en": "Speed gel No. 016 with shimmer, 20 g",
      "article": "GS-SHM-016-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1498,6 +1884,8 @@
      "name_en": "Speed gel No. 017 with shimmer, 20 g",
      "article": "GS-SHM-017-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1505,6 +1893,8 @@
      "name_en": "Speed gel No. 018 with shimmer, 20 g",
      "article": "GS-SHM-018-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1512,6 +1902,8 @@
      "name_en": "Speed gel No. 019 with shimmer, 20 g",
      "article": "GS-SHM-019-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1519,6 +1911,8 @@
      "name_en": "Speed gel No. 020 with shimmer, 20 g",
      "article": "GS-SHM-020-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1526,6 +1920,8 @@
      "name_en": "Speed gel No. 021 with shimmer, 20 g",
      "article": "GS-SHM-021-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1533,6 +1929,8 @@
      "name_en": "Speed gel No. 022 with shimmer, 20 g",
      "article": "GS-SHM-022-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1540,6 +1938,8 @@
      "name_en": "Speed gel No. 023, 20 g",
      "article": "GS-023-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1547,6 +1947,8 @@
      "name_en": "Speed gel No. 024, 20 g",
      "article": "GS-024-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1554,6 +1956,8 @@
      "name_en": "Speed gel No. 025 with shimmer, 20 g",
      "article": "GS-SHM-025-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1561,6 +1965,8 @@
      "name_en": "Speed gel No. 026 with shimmer, 20 g",
      "article": "GS-SHM-026-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1568,6 +1974,8 @@
      "name_en": "Speed gel No. 027 with shimmer, 20 g",
      "article": "GS-SHM-027-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1575,6 +1983,8 @@
      "name_en": "Speed gel No. 028 with shimmer, 20 g",
      "article": "GS-SHM-028-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1582,6 +1992,8 @@
      "name_en": "Speed gel No. 029 with shimmer, 20 g",
      "article": "GS-SHM-029-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1589,6 +2001,8 @@
      "name_en": "Speed gel No. 030, 20 g",
      "article": "GS-030-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1596,6 +2010,8 @@
      "name_en": "Thick speed gel No. 102 with shimmer, 20 g",
      "article": "GSG-SHM-102-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1603,6 +2019,8 @@
      "name_en": "Thick speed gel No. 106, 20 g",
      "article": "GSG-106-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1610,6 +2028,8 @@
      "name_en": "Thick speed gel No. 112, 20 g",
      "article": "GSG-112-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1617,6 +2037,8 @@
      "name_en": "Thick speed gel No. 113, 20 g",
      "article": "GSG-113-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1624,6 +2046,8 @@
      "name_en": "Thick speed gel No. 114, 20 g",
      "article": "GSG-114-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1631,6 +2055,8 @@
      "name_en": "Thick speed gel No. 115, 20 g",
      "article": "GSG-115-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1638,6 +2064,8 @@
      "name_en": "Thick speed gel No. 116, 20 g",
      "article": "GSG-116-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1645,6 +2073,8 @@
      "name_en": "Modeling gel No. 201, 20 g",
      "article": "GM-201-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1652,6 +2082,8 @@
      "name_en": "Modeling gel No. 207, 20 g",
      "article": "GM-207-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1659,6 +2091,8 @@
      "name_en": "Speed gel No. 301 with pearl, 20 g",
      "article": "GS-PER-301-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1666,6 +2100,8 @@
      "name_en": "Speed gel No. 302 with pearl, 20 g",
      "article": "GS-PER-302-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1673,6 +2109,8 @@
      "name_en": "Speed gel No. 303 with pearl, 20 g",
      "article": "GS-PER-303-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1680,6 +2118,8 @@
      "name_en": "Speed gel No. 310 with dried flowers, 20 g",
      "article": "GS-DRY-310-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1687,6 +2127,8 @@
      "name_en": "Speed gel No. 311 with dried flowers, 20 g",
      "article": "GS-DRY-311-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1694,6 +2136,8 @@
      "name_en": "Speed gel No. 312 with dried flowers, 20 g",
      "article": "GS-DRY-312-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1701,6 +2145,8 @@
      "name_en": "Speed gel No. 313 with dried flowers, 20 g",
      "article": "GS-DRY-313-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1708,6 +2154,8 @@
      "name_en": "Speed gel No. 314 with shimmer and dried flowers, 20 g",
      "article": "GS-SHM-DRY-314-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     },
     {
@@ -1715,6 +2163,8 @@
      "name_en": "Speed gel No. 315 with shimmer and dried flowers, 20 g",
      "article": "GS-SHM-DRY-315-20",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     }
    ]
@@ -1735,6 +2185,8 @@
      "name_en": "Table tripod, magnetic",
      "article": "SH-TAB-MAG",
      "price": 3400,
+     "price_usd": 42.5,
+     "price_eur": 37.78,
      "is_new": 0
     },
     {
@@ -1742,6 +2194,8 @@
      "name_en": "Floor tripod, magnetic",
      "article": "SH-FLO-MAG",
      "price": 4980,
+     "price_usd": 62.25,
+     "price_eur": 55.33,
      "is_new": 0
     }
    ]
@@ -1762,6 +2216,8 @@
      "name_en": "Acid-free primer, 15 ml",
      "article": "PRM-BK-15",
      "price": 520,
+     "price_usd": 6.5,
+     "price_eur": 5.78,
      "is_new": 0
     }
    ]
@@ -1782,6 +2238,8 @@
      "name_en": "Magnet set, 3 pcs",
      "article": "MAG-SET-003",
      "price": 1690,
+     "price_usd": 21.13,
+     "price_eur": 18.78,
      "is_new": 0
     }
    ]
@@ -1802,6 +2260,8 @@
      "name_en": "Brush 4, brown synthetic, oval, glossy black figured handle",
      "article": "BR-S4-OV-BK",
      "price": 480,
+     "price_usd": 6,
+     "price_eur": 5.33,
      "is_new": 0
     },
     {
@@ -1809,6 +2269,8 @@
      "name_en": "Brush 5, brown synthetic, oval, glossy black figured handle",
      "article": "BR-S5-OV-BK",
      "price": 480,
+     "price_usd": 6,
+     "price_eur": 5.33,
      "is_new": 0
     },
     {
@@ -1816,6 +2278,8 @@
      "name_en": "Brush 5/0, synthetic kolinsky imitation, striper, glossy black figured handle",
      "article": "BR-S50-STR-BK",
      "price": 620,
+     "price_usd": 7.75,
+     "price_eur": 6.89,
      "is_new": 0
     },
     {
@@ -1823,6 +2287,8 @@
      "name_en": "Brush 10/0, synthetic kolinsky imitation, striper, glossy black figured handle",
      "article": "BR-S100-STR-BK",
      "price": 620,
+     "price_usd": 7.75,
+     "price_eur": 6.89,
      "is_new": 0
     },
     {
@@ -1830,6 +2296,8 @@
      "name_en": "Brush 6, synthetic kolinsky imitation, oval, foldable silver handle",
      "article": "BR-S6-OV-SL",
      "price": 980,
+     "price_usd": 12.25,
+     "price_eur": 10.89,
      "is_new": 0
     }
    ]

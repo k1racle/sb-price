@@ -33,10 +33,10 @@ let P={},RATE={USD:80,EUR:90},TIER_PCT=[15,25,35,40],TIER_FROM={USD:[],EUR:[]};
 const LOCALE={en:'en-US',ru:'ru-RU'};
 const round2=v=>Math.round(v*100+1e-6)/100;
 function buildPricing(d){
- RATE=d.rates;TIER_PCT=d.tierPct;TIER_FROM=d.tierFrom;P={};
+ TIER_PCT=d.tierPct;TIER_FROM=d.tierFrom;P={};
  for(const c of d.categories)for(const it of c.items){
-  const rub=it.priceRub;if(P[rub])continue;
-  P[rub]=['USD','EUR','RUB'].map(cu=>[round2(rub/RATE[cu]),...TIER_PCT.map(p=>round2(rub*(1-p/100)/RATE[cu]))]);
+  P[it.id]=['USD','EUR','RUB'].map(cu=>{const b=cu==='USD'?it.priceUsd:cu==='EUR'?it.priceEur:it.priceRub;
+   return [round2(b),...TIER_PCT.map(p=>round2(b*(1-p/100)))]});
  }
 }`
 );
@@ -56,7 +56,7 @@ T.en.sending='Sending…';T.ru.sending='Отправляем…';
 function loadCatalog(){
  if(!catalogPromise)catalogPromise=fetch('/api/catalog').then(r=>r.json()).then(d=>{
   buildPricing(d);
-  CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id,it.isNew?1:0,it.article||'',it.color||'',it.image||''])}));
+  CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id,it.isNew?1:0,it.article||'',it.color||'',it.image||'',it.priceUsd,it.priceEur])}));
   for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;
  });
  return catalogPromise;
@@ -219,15 +219,18 @@ replaceOnce(
   '.cap{position:static;color:#f4f4f4;padding:12px 8px 6px;font-size:16px;font-weight:600;line-height:1.25;text-align:center}'
 );
 
-// 11. Валюта RUB: кнопка в гейте + индекс валюты
+// 11. Валюта RUB: кнопка в гейте + цены по id товара (без курсов)
 replaceOnce(
   '<button class="big" data-cur="EUR">EUR · €</button>',
   '<button class="big" data-cur="EUR">EUR · €</button>\n    <button class="big" data-cur="RUB">RUB · ₽</button>'
 );
 replaceOnce(
-  "const ci=()=>cur==='USD'?0:1",
-  "const ci=()=>({USD:0,EUR:1,RUB:2})[cur]"
+  "const ci=()=>cur==='USD'?0:1,pk=(rub,k)=>P[rub][ci()][k+1],unit=rub=>pk(rub,-1);",
+  "const ci=()=>({USD:0,EUR:1,RUB:2})[cur],pk=(id,k)=>P[id][ci()][k+1],unit=id=>pk(id,-1);"
 );
+replaceOnce('s+pk(l.rub,k)*l.q', 's+pk(l.iid,k)*l.q');
+replaceOnce('data-p="${it[2]}"', 'data-p="${it[3]}"');
+replaceOnce('${money(unit(fit[2]))}', '${money(unit(fit[3]))}');
 
 // 12. Шрифты: Mont (текст) + заголовки Intro/Mont
 replaceOnce(

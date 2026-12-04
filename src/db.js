@@ -28,6 +28,8 @@ CREATE TABLE IF NOT EXISTS items (
   name_ru TEXT NOT NULL DEFAULT '',
   article TEXT NOT NULL DEFAULT '',
   price_rub REAL NOT NULL DEFAULT 0,
+  price_usd REAL NOT NULL DEFAULT 0,
+  price_eur REAL NOT NULL DEFAULT 0,
   is_new INTEGER NOT NULL DEFAULT 0,
   color TEXT NOT NULL DEFAULT '',
   image TEXT NOT NULL DEFAULT ''
@@ -64,15 +66,21 @@ for (const sql of [
   'ALTER TABLE items ADD COLUMN is_new INTEGER NOT NULL DEFAULT 0',
   "ALTER TABLE items ADD COLUMN color TEXT NOT NULL DEFAULT ''",
   "ALTER TABLE items ADD COLUMN image TEXT NOT NULL DEFAULT ''",
+  'ALTER TABLE items ADD COLUMN price_usd REAL NOT NULL DEFAULT 0',
+  'ALTER TABLE items ADD COLUMN price_eur REAL NOT NULL DEFAULT 0',
 ]) {
   try { db.exec(sql); } catch { /* колонка уже есть */ }
 }
 
+// заполняем $/€ из ₽ по старым курсам (одноразово, только где 0)
+db.exec('UPDATE items SET price_usd = ROUND(price_rub / 80.0, 2) WHERE price_usd = 0 AND price_rub > 0');
+db.exec('UPDATE items SET price_eur = ROUND(price_rub / 90.0, 2) WHERE price_eur = 0 AND price_rub > 0');
+
 const DEFAULT_SETTINGS = {
-  rate_usd: '80',
-  rate_eur: '90',
   tier_pct: '15,25,35,40',
   tier_from_rub: '30000,100000,300000,500000',
+  tier_from_usd: '375,1250,3750,6250',
+  tier_from_eur: '334,1112,3334,5556',
   manager_email: '',
   telegram_chat_id: '',
   max_chat_id: '',
@@ -125,7 +133,7 @@ function getCatalog() {
     image: c.image ? '/uploads/' + c.image : '',
     items: items
       .filter((i) => i.category_id === c.id)
-      .map((i) => ({ id: i.id, name: { en: i.name_en, ru: i.name_ru }, article: i.article, priceRub: i.price_rub, isNew: !!i.is_new, color: i.color || '', image: i.image || '' })),
+      .map((i) => ({ id: i.id, name: { en: i.name_en, ru: i.name_ru }, article: i.article, priceRub: i.price_rub, priceUsd: i.price_usd, priceEur: i.price_eur, isNew: !!i.is_new, color: i.color || '', image: i.image || '' })),
   }));
 }
 

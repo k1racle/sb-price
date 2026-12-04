@@ -77,12 +77,12 @@ td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-s
 
   <section id="tab-settings" class="hidden">
     <div class="card">
-      <h2>Курсы и скидки</h2>
+      <h2>Скидки и пороги</h2>
       <div class="grid2">
-        <div><label>Курс USD (₽)</label><input id="s_rate_usd"></div>
-        <div><label>Курс EUR (₽)</label><input id="s_rate_eur"></div>
         <div><label>Скидки по уровням, % (через запятую)</label><input id="s_tier_pct"></div>
-        <div><label>Пороги сумм в ₽ (через запятую)</label><input id="s_tier_from_rub"></div>
+        <div><label>Пороги сумм в ₽ (RU-версия)</label><input id="s_tier_from_rub"></div>
+        <div><label>Пороги сумм в $ (EN-версия)</label><input id="s_tier_from_usd"></div>
+        <div><label>Пороги сумм в € (EN-версия)</label><input id="s_tier_from_eur"></div>
       </div>
     </div>
     <div class="card">
@@ -245,9 +245,9 @@ async function loadCatalog(){
       </div>
     </div>
     <div style="margin-top:14px">
-      <div class="irow head">${SITE_LANG?`<span style="grid-column:span 2">Товар</span>`:`<span>Товар (RU)</span><span>Товар (EN)</span>`}<span>Артикул</span><span>Цвет (код или картинка)</span><span>Цена ₽</span><span></span><span></span></div>
+      <div class="irow head" style="grid-template-columns:${irowCols()}">${SITE_LANG?`<span style="grid-column:span 2">Товар</span>`:`<span>Товар (RU)</span><span>Товар (EN)</span>`}<span>Артикул</span><span>Цвет (код или картинка)</span>${SITE_CURS.map(cu=>`<span>Цена ${curSign(cu)}</span>`).join('')}<span></span><span></span></div>
       ${c.items.map(it=>`
-      <div class="irow" data-item="${it.id}">
+      <div class="irow" data-item="${it.id}" style="grid-template-columns:${irowCols()}">
         ${SITE_LANG?`<input style="grid-column:span 2" data-f="name_${SITE_LANG}" value="${esc(it.name[SITE_LANG])}">`:`<input data-f="name_ru" value="${esc(it.name.ru)}"><input data-f="name_en" value="${esc(it.name.en)}">`}
         <input data-f="article" value="${esc(it.article||'')}">
         <div class="colorcell">
@@ -255,11 +255,11 @@ async function loadCatalog(){
           <label class="upl" title="Загрузить картинку цвета">📷<input type="file" accept="image/*" data-act="colorimg" style="display:none"></label>
           <span class="swp"></span>
         </div>
-        <input data-f="price_rub" value="${it.priceRub}">
+        ${SITE_CURS.map(cu=>`<input data-f="${priceField(cu)}" value="${priceVal(it,cu)}" title="${cu}">`).join('')}
         <button data-act="saveitem">✓</button>
         <button class="danger" data-act="delitem">×</button>
       </div>`).join('')}
-      <div class="irow" data-newitem>
+      <div class="irow" data-newitem style="grid-template-columns:${irowCols()}">
         ${SITE_LANG?`<input style="grid-column:span 2" data-f="name_${SITE_LANG}" placeholder="Новый товар">`:`<input data-f="name_ru" placeholder="Новый товар (RU)"><input data-f="name_en" placeholder="Name (EN)">`}
         <input data-f="article" placeholder="Артикул">
         <div class="colorcell">
@@ -267,7 +267,7 @@ async function loadCatalog(){
           <label class="upl" title="Загрузить картинку цвета">📷<input type="file" accept="image/*" data-act="colorimg" style="display:none"></label>
           <span class="swp"></span>
         </div>
-        <input data-f="price_rub" placeholder="Цена ₽">
+        ${SITE_CURS.map(cu=>`<input data-f="${priceField(cu)}" placeholder="${curSign(cu)}">`).join('')}
         <button data-act="additem">+</button><span></span>
       </div>
     </div>
@@ -336,7 +336,7 @@ $('#addcat').onclick=async()=>{
 };
 
 // ===== настройки =====
-const SETTING_KEYS=['rate_usd','rate_eur','tier_pct','tier_from_rub','manager_email','telegram_chat_id','max_chat_id','smtp_host','smtp_port','smtp_secure','smtp_user','smtp_pass','smtp_from','telegram_bot_token','telegram_proxy','max_bot_token','soc_telegram','soc_facebook','soc_whatsapp','soc_vk','soc_instagram'];
+const SETTING_KEYS=['tier_pct','tier_from_rub','tier_from_usd','tier_from_eur','manager_email','telegram_chat_id','max_chat_id','smtp_host','smtp_port','smtp_secure','smtp_user','smtp_pass','smtp_from','telegram_bot_token','telegram_proxy','max_bot_token','soc_telegram','soc_facebook','soc_whatsapp','soc_vk','soc_instagram'];
 async function loadSettings(){
   const {settings:s}=await api('/api/admin/settings');
   for(const k of SETTING_KEYS)$('#s_'+k).value=s[k]||'';
@@ -426,11 +426,19 @@ fetch('/api/admin/settings').then(r=>{if(r.ok)showApp();else showLogin()}).catch
 
 // языки/валюты сайта — из конфига
 let SITE_LANG=null; // 'ru'|'en' если сайт одноязычный, иначе null (оба поля)
+let SITE_CURS=['RUB']; // валюты сайта -> колонки цен
 fetch('/api/catalog').then(r=>r.json()).then(d=>{
   if(d.langs)$('#send_lang').innerHTML=d.langs.map(l=>'<option value="'+l+'">'+(l==='ru'?'Русский':'English')+'</option>').join('');
   if(d.currencies)$('#send_cur').innerHTML=d.currencies.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
-  if(d.langs&&d.langs.length===1&&SITE_LANG!==d.langs[0]){SITE_LANG=d.langs[0];loadCatalog()}
+  if(d.currencies)SITE_CURS=d.currencies;
+  if(d.langs&&d.langs.length===1){SITE_LANG=d.langs[0];}
+  loadCatalog();
 }).catch(()=>{});
+
+const priceField=cu=>cu==='USD'?'price_usd':cu==='EUR'?'price_eur':'price_rub';
+const priceVal=(it,cu)=>cu==='USD'?it.priceUsd:cu==='EUR'?it.priceEur:it.priceRub;
+const curSign=cu=>cu==='USD'?'$':cu==='EUR'?'€':'₽';
+const irowCols=()=>'2fr 2fr 110px 180px '+SITE_CURS.map(()=>'90px').join(' ')+' 36px 36px';
 
 // в одноязычном режиме дублируем значение в обе колонки БД
 function uniFields(o){

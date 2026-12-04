@@ -84,9 +84,7 @@ app.get('/api/catalog', (req, res) => {
   const cfgSite = siteConfig();
   res.json({
     categories: getCatalog(),
-    rates: pricing.rates,
     tierPct: pricing.tierPct,
-    tierFromRub: pricing.tierFromRub,
     tierFrom: pricing.tierFrom,
     langs: cfgSite.langs,
     currencies: cfgSite.currencies,
@@ -115,6 +113,8 @@ function buildOrderLines(items, lang) {
       id: row.id,
       name: (lang === 'ru' ? row.name_ru : row.name_en) || row.name_ru || row.name_en,
       article: row.article || '',
+      priceUsd: row.price_usd,
+      priceEur: row.price_eur,
       qty,
       priceRub: row.price_rub,
     });
@@ -288,17 +288,25 @@ app.post('/api/admin/items', requireAuth, (req, res) => {
   if (!cat) return res.status(400).json({ ok: false, error: 'bad category' });
   const maxSort = db.prepare('SELECT COALESCE(MAX(sort),0)+1 AS s FROM items WHERE category_id = ?').get(cat.id).s;
   const id = db.prepare(
-    'INSERT INTO items(category_id, sort, name_en, name_ru, article, color, price_rub) VALUES(?,?,?,?,?,?,?)'
-  ).run(cat.id, maxSort, str(b.name_en), str(b.name_ru), str(b.article), str(b.color), Number(b.price_rub) || 0).lastInsertRowid;
+    'INSERT INTO items(category_id, sort, name_en, name_ru, article, color, price_rub, price_usd, price_eur) VALUES(?,?,?,?,?,?,?,?,?)'
+  ).run(cat.id, maxSort, str(b.name_en), str(b.name_ru), str(b.article), str(b.color), Number(b.price_rub) || 0, Number(b.price_usd) || 0, Number(b.price_eur) || 0).lastInsertRowid;
   res.json({ ok: true, id });
 });
 
 app.put('/api/admin/items/:id', requireAuth, (req, res) => {
   const b = req.body || {};
-  const r = db.prepare(
-    'UPDATE items SET name_en=?, name_ru=?, article=?, color=?, price_rub=?, sort=? WHERE id=?'
-  ).run(str(b.name_en), str(b.name_ru), str(b.article), str(b.color), Number(b.price_rub) || 0, Number(b.sort) || 0, req.params.id);
-  if (!r.changes) return res.status(404).json({ ok: false, error: 'not found' });
+  const ex = db.prepare('SELECT * FROM items WHERE id = ?').get(req.params.id);
+  if (!ex) return res.status(404).json({ ok: false, error: 'not found' });
+  // цены обновляем только если переданы (админка одновалютного сайта шлёт только свои)
+  db.prepare(
+    'UPDATE items SET name_en=?, name_ru=?, article=?, color=?, price_rub=?, price_usd=?, price_eur=?, sort=? WHERE id=?'
+  ).run(
+    str(b.name_en), str(b.name_ru), str(b.article), str(b.color),
+    b.price_rub !== undefined ? Number(b.price_rub) || 0 : ex.price_rub,
+    b.price_usd !== undefined ? Number(b.price_usd) || 0 : ex.price_usd,
+    b.price_eur !== undefined ? Number(b.price_eur) || 0 : ex.price_eur,
+    Number(b.sort) || 0, req.params.id
+  );
   res.json({ ok: true });
 });
 

@@ -1,48 +1,54 @@
-// Расчёт цен: розница и оптовые уровни из цены в ₽, курса и скидочных порогов.
+// Расчёт цен: розничные цены задаются напрямую в каждой валюте (₽/$/€),
+// оптовые уровни — процент скидки от розничной цены этой валюты.
 const { getSettings } = require('./db');
 
 const round2 = (v) => Math.round(v * 100 + 1e-6) / 100;
+const parseList = (s) => String(s || '').split(',').map((x) => Number(x.trim())).filter((x) => !isNaN(x) && x > 0);
 
 function getPricing() {
   const s = getSettings();
-  const tierPct = s.tier_pct.split(',').map((x) => Number(x.trim())).filter((x) => !isNaN(x));
-  const tierFromRub = s.tier_from_rub.split(',').map((x) => Number(x.trim())).filter((x) => !isNaN(x));
-  const rates = { USD: Number(s.rate_usd) || 80, EUR: Number(s.rate_eur) || 90, RUB: 1 };
-  const tierFrom = {};
-  for (const cur of ['USD', 'EUR', 'RUB']) {
-    tierFrom[cur] = tierFromRub.map((v) => Math.ceil(v / rates[cur]));
-  }
-  return { rates, tierPct, tierFromRub, tierFrom };
+  return {
+    tierPct: parseList(s.tier_pct),
+    tierFrom: {
+      RUB: parseList(s.tier_from_rub),
+      USD: parseList(s.tier_from_usd),
+      EUR: parseList(s.tier_from_eur),
+    },
+  };
+}
+
+function baseOf(p, currency) {
+  return currency === 'USD' ? p.usd : currency === 'EUR' ? p.eur : p.rub;
 }
 
 // tierIndex: -1 = розница, 0..3 = оптовый уровень
-function priceFor(rub, currency, tierIndex, pricing) {
-  const rate = pricing.rates[currency];
-  const base = rub / rate;
-  if (tierIndex < 0) return round2(base);
-  const pct = pricing.tierPct[tierIndex] || 0;
-  return round2((rub * (1 - pct / 100)) / rate);
+function priceFor(base, tierIndex, pricing) {
+  const b = Number(base);
+  if (!b || isNaN(b)) return 0;
+  if (tierIndex < 0) return round2(b);
+  return round2((b * (1 - (pricing.tierPct[tierIndex] || 0) / 100)));
 }
 
 function tierFor(subtotal, currency, pricing) {
   let k = -1;
-  pricing.tierFrom[currency].forEach((v, i) => {
+  (pricing.tierFrom[currency] || []).forEach((v, i) => {
     if (subtotal >= v) k = i;
   });
   return k;
 }
 
-// lines: [{id, name, qty, priceRub}] -> полный расчёт заказа
+// lines: [{..., priceRub, priceUsd, priceEur, qty}] -> полный расчёт заказа
 function computeOrder(lines, currency, pricing) {
-  const sub = lines.reduce((s, l) => s + priceFor(l.priceRub, currency, -1, pricing) * l.qty, 0);
+  const bp = (l) => (currency === 'USD' ? l.priceUsd : currency === 'EUR' ? l.priceEur : l.priceRub);
+  const sub = lines.reduce((s, l) => s + priceFor(bp(l), -1, pricing) * l.qty, 0);
   const k = tierFor(sub, currency, pricing);
   const pct = k < 0 ? 0 : pricing.tierPct[k];
-  const tot = lines.reduce((s, l) => s + priceFor(l.priceRub, currency, k, pricing) * l.qty, 0);
+  const tot = lines.reduce((s, l) => s + priceFor(bp(l), k, pricing) * l.qty, 0);
   return {
     lines: lines.map((l) => ({
       ...l,
-      unit: priceFor(l.priceRub, currency, k, pricing),
-      sum: round2(priceFor(l.priceRub, currency, k, pricing) * l.qty),
+      unit: priceFor(bp(l), k, pricing),
+      sum: round2(priceFor(bp(l), k, pricing) * l.qty),
     })),
     sub: round2(sub),
     tier: k,

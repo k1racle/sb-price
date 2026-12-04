@@ -119,7 +119,7 @@ const categories = RANGES.map(([from, to, slug]) => {
     items: list.map((it) => {
       const en = translate(it.name);
       if (!en) console.warn('NO TRANSLATION:', it.name);
-      return { name_ru: it.name, name_en: en || it.name, article: it.article, price: it.price, is_new: it.isNew ? 1 : 0 };
+      return { name_ru: it.name, name_en: en || it.name, article: it.article, price: it.price, price_usd: Math.round(it.price / 80 * 100) / 100, price_eur: Math.round(it.price / 90 * 100) / 100, is_new: it.isNew ? 1 : 0 };
     }),
   };
 });
