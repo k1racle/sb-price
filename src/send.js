@@ -41,6 +41,9 @@ async function sendEmail({ pdfBuffer, filename, subject, text }) {
     host,
     port: Number(cfg('smtp_port', 'SMTP_PORT')) || 465,
     secure: cfg('smtp_secure', 'SMTP_SECURE') !== 'false',
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 20000,
     auth: user ? { user, pass: cfg('smtp_pass', 'SMTP_PASS') } : undefined,
   });
   await transporter.sendMail({
@@ -167,6 +170,9 @@ async function sendEmailText(subject, text) {
     host,
     port: Number(cfg('smtp_port', 'SMTP_PORT')) || 465,
     secure: cfg('smtp_secure', 'SMTP_SECURE') !== 'false',
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 20000,
     auth: user ? { user, pass: cfg('smtp_pass', 'SMTP_PASS') } : undefined,
   });
   await transporter.sendMail({ from: cfg('smtp_from', 'SMTP_FROM') || user, to, subject, text });
