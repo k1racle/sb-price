@@ -109,7 +109,8 @@ th,td{padding:8px 6px;border-bottom:1px dotted var(--line);text-align:left}th:no
 .soc{width:54px;height:54px;border-radius:50%;background:#f4f4f4;display:flex;align-items:center;justify-content:center;transition:transform .15s}
 .soc:hover{transform:translateY(-2px)}
 .soc svg{width:24px;height:24px}
-.sw{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-4px;margin-right:8px;border:1px solid rgba(0,0,0,.18);object-fit:cover}
+.nmcell{display:flex;align-items:center;gap:10px;min-width:0}
+.sw{display:inline-block;width:24px;height:24px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.18);object-fit:cover}
 .bp{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:22px;color:#111;letter-spacing:-.02em}
 .bp em{display:none}
 .sc{height:5px;background:rgba(255,255,255,.55);border-radius:99px;overflow:hidden;margin:8px 0 12px}
@@ -337,7 +338,7 @@ function build(){
  $('#open').textContent=tr('review');
  subTexts();
  $('#catalog').innerHTML=CATS.map(c=>`<section class="cat card" id="c-${c.id}"><div class="ch"><h2 class="h2">${c.t[lang]}</h2><div class="cimg"><img src="${IMG[c.id]}" alt=""></div></div><p class="story">${c.d[lang]}</p><div class="th"><span>${tr('item')}</span><span>${tr('price')}</span><span>${tr('qty')}</span></div>`+
-  c.items.map((it,i)=>`<div class="row" data-row="${c.id+i}"><div>${it[6]?colorSw(it[6]):''}${nm(it)}${it[5]?'<span class="art">'+it[5]+'</span>':''}</div><div class="price" data-p="${it[2]}"></div><div class="step"><button data-d="-1" data-k="${c.id+i}" aria-label="−" title="${tr('minus')}">−</button><input class="qin" data-q="${c.id+i}" value="0" inputmode="numeric" autocomplete="off" aria-label="${tr('qty')}"><button data-d="1" data-k="${c.id+i}" aria-label="+" title="${tr('plus')}">+</button></div></div>`).join('')+`</section>`).join('');
+  c.items.map((it,i)=>`<div class="row" data-row="${c.id+i}"><div class="nmcell">${it[6]?colorSw(it[6]):''}<div>${nm(it)}${it[5]?'<span class="art">'+it[5]+'</span>':''}</div></div><div class="price" data-p="${it[2]}"></div><div class="step"><button data-d="-1" data-k="${c.id+i}" aria-label="−" title="${tr('minus')}">−</button><input class="qin" data-q="${c.id+i}" value="0" inputmode="numeric" autocomplete="off" aria-label="${tr('qty')}"><button data-d="1" data-k="${c.id+i}" aria-label="+" title="${tr('plus')}">+</button></div></div>`).join('')+`</section>`).join('');
  update();
 }
 function renderBar(c){

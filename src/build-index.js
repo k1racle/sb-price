@@ -265,7 +265,8 @@ replaceOnce(
 .soc{width:54px;height:54px;border-radius:50%;background:#f4f4f4;display:flex;align-items:center;justify-content:center;transition:transform .15s}
 .soc:hover{transform:translateY(-2px)}
 .soc svg{width:24px;height:24px}
-.sw{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-4px;margin-right:8px;border:1px solid rgba(0,0,0,.18);object-fit:cover}
+.nmcell{display:flex;align-items:center;gap:10px;min-width:0}
+.sw{display:inline-block;width:24px;height:24px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.18);object-fit:cover}
 .bp{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:22px;color:#111;letter-spacing:-.02em}
 .bp em{display:none}
 .sc{height:5px;background:rgba(255,255,255,.55);border-radius:99px;overflow:hidden;margin:8px 0 12px}
@@ -386,7 +387,7 @@ $('#subgo').onclick=async()=>{
 // 17. Количество — поле ввода, а не только +/−
 replaceOnce(
   '<div class="row" data-row="${c.id+i}"><div>${nm(it)}</div>',
-  `<div class="row" data-row="\${c.id+i}"><div>\${it[6]?colorSw(it[6]):''}\${nm(it)}\${it[5]?'<span class="art">'+it[5]+'</span>':''}</div>`
+  `<div class="row" data-row="\${c.id+i}"><div class="nmcell">\${it[6]?colorSw(it[6]):''}<div>\${nm(it)}\${it[5]?'<span class="art">'+it[5]+'</span>':''}</div></div>`
 );
 replaceOnce(
   '<tr><td>${l.name}</td><td>${l.q}</td><td>${money(l.p)}</td>',
