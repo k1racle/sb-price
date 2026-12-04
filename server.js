@@ -308,6 +308,23 @@ app.delete('/api/admin/items/:id', requireAuth, (req, res) => {
   res.json({ ok: true });
 });
 
+// назначить товар «новинкой» (единственной)
+app.post('/api/admin/items/:id/feature', requireAuth, (req, res) => {
+  const item = db.prepare('SELECT id FROM items WHERE id = ?').get(req.params.id);
+  if (!item) return res.status(404).json({ ok: false, error: 'not found' });
+  db.exec('UPDATE items SET is_new = 0');
+  db.prepare('UPDATE items SET is_new = 1 WHERE id = ?').run(req.params.id);
+  res.json({ ok: true });
+});
+
+// картинка товара (для блока «Новинка»)
+app.post('/api/admin/items/:id/image', requireAuth, upload.single('image'), (req, res) => {
+  if (!req.file) return res.status(400).json({ ok: false, error: 'no file' });
+  const r = db.prepare('UPDATE items SET image = ? WHERE id = ?').run(req.file.filename, req.params.id);
+  if (!r.changes) return res.status(404).json({ ok: false, error: 'not found' });
+  res.json({ ok: true, image: '/uploads/' + req.file.filename });
+});
+
 // --- админка: тексты сайта ---
 app.get('/api/admin/texts', requireAuth, (req, res) => {
   res.json({ fields: getEditableFields(siteConfig().langs[0]) });

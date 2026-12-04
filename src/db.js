@@ -29,7 +29,8 @@ CREATE TABLE IF NOT EXISTS items (
   article TEXT NOT NULL DEFAULT '',
   price_rub REAL NOT NULL DEFAULT 0,
   is_new INTEGER NOT NULL DEFAULT 0,
-  color TEXT NOT NULL DEFAULT ''
+  color TEXT NOT NULL DEFAULT '',
+  image TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_items_cat ON items(category_id);
 CREATE TABLE IF NOT EXISTS settings (
@@ -62,6 +63,7 @@ for (const sql of [
   "ALTER TABLE items ADD COLUMN article TEXT NOT NULL DEFAULT ''",
   'ALTER TABLE items ADD COLUMN is_new INTEGER NOT NULL DEFAULT 0',
   "ALTER TABLE items ADD COLUMN color TEXT NOT NULL DEFAULT ''",
+  "ALTER TABLE items ADD COLUMN image TEXT NOT NULL DEFAULT ''",
 ]) {
   try { db.exec(sql); } catch { /* колонка уже есть */ }
 }
@@ -122,7 +124,7 @@ function getCatalog() {
     image: c.image ? '/uploads/' + c.image : '',
     items: items
       .filter((i) => i.category_id === c.id)
-      .map((i) => ({ id: i.id, name: { en: i.name_en, ru: i.name_ru }, article: i.article, priceRub: i.price_rub, isNew: !!i.is_new, color: i.color || '' })),
+      .map((i) => ({ id: i.id, name: { en: i.name_en, ru: i.name_ru }, article: i.article, priceRub: i.price_rub, isNew: !!i.is_new, color: i.color || '', image: i.image || '' })),
   }));
 }
 

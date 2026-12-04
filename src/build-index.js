@@ -56,7 +56,7 @@ T.en.sending='Sending…';T.ru.sending='Отправляем…';
 function loadCatalog(){
  if(!catalogPromise)catalogPromise=fetch('/api/catalog').then(r=>r.json()).then(d=>{
   buildPricing(d);
-  CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id,it.isNew?1:0,it.article||'',it.color||''])}));
+  CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id,it.isNew?1:0,it.article||'',it.color||'',it.image||''])}));
   for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;
  });
  return catalogPromise;
@@ -99,7 +99,7 @@ replaceOnce(
  if(!featC){featC=CATS[0];featI=0}
  const m=featC,fit=m.items[featI];
  $('#feat').style.backgroundImage=\`url(\${IMG.tex})\`;
- $('#feat').innerHTML=\`<h2 class="h2">\${tr('newH')}</h2><div class="cover"><img src="\${IMG[m.id]}" alt=""></div><p class="fc">\${fit[lang==='ru'?1:0]} · \${money(unit(fit[2]))}</p><button class="addp" data-d="1" data-k="\${m.id}\${featI}">+ \${tr('add')}</button>\`;`
+ $('#feat').innerHTML=\`<h2 class="h2">\${tr('newH')}</h2><div class="cover"><img src="\${fit[7]||IMG[m.id]}" alt=""></div><p class="fc">\${fit[lang==='ru'?1:0]} · \${money(unit(fit[2]))}</p><button class="addp" data-d="1" data-k="\${m.id}\${featI}">+ \${tr('add')}</button>\`;`
 );
 
 // 6. flat(): id товара из БД + артикул

@@ -69,6 +69,7 @@ td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-s
   </div>
 
   <section id="tab-catalog">
+    <div id="featcard"></div>
     <div id="cats"></div>
     <button class="primary" id="addcat">+ Добавить категорию</button>
     <div class="msg" id="catmsg"></div>
@@ -201,6 +202,23 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
 // ===== каталог =====
 async function loadCatalog(){
   const {categories}=await api('/api/admin/catalog');
+  // блок «Новинка»
+  let feat=null;
+  const opts=[];
+  for(const c of categories)for(const it of c.items){
+    opts.push(`<option value="${it.id}"${it.isNew?' selected':''}>${esc(c.title[SITE_LANG||'ru']||c.title.ru)} — ${esc(it.name[SITE_LANG||'ru']||it.name.ru)}</option>`);
+    if(it.isNew)feat=it;
+  }
+  $('#featcard').innerHTML=`
+  <div class="card">
+    <h2>Новинка (блок на главной)</h2>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <img class="thumb" src="${feat&&feat.image?'/uploads/'+feat.image:''}" onerror="this.style.visibility='hidden'" style="visibility:${feat&&feat.image?'visible':'hidden'}">
+      <select id="featitem" style="flex:1;min-width:220px">${opts.join('')}</select>
+      <label class="upl" style="padding:9px 14px">Картинка новинки…<input type="file" id="featimg" accept="image/*" style="display:none"></label>
+    </div>
+    <p class="mut">Название и цена на сайте берутся из выбранного товара. Картинка показывается в блоке «Новинка»; если не загружена — используется картинка категории.</p>
+  </div>`;
   $('#cats').innerHTML=categories.map(c=>`
   <div class="card" data-cat="${c.id}">
     <div style="display:flex;gap:12px;align-items:flex-start">
@@ -255,6 +273,19 @@ async function loadCatalog(){
   </div>`).join('');
   document.querySelectorAll('#cats input[data-f="color"]').forEach(paintSw);
 }
+
+// ===== блок «Новинка» =====
+$('#featcard').addEventListener('change',async e=>{
+  if(e.target.id==='featitem'){
+    await api('/api/admin/items/'+e.target.value+'/feature',{method:'POST'});
+    loadCatalog();flash('catmsg','Новинка обновлена');
+  }
+  if(e.target.id==='featimg'&&e.target.files[0]){
+    const fd=new FormData();fd.append('image',e.target.files[0]);
+    await api('/api/admin/items/'+$('#featitem').value+'/image',{method:'POST',body:fd});
+    loadCatalog();flash('catmsg','Картинка новинки загружена');
+  }
+});
 
 $('#cats').addEventListener('click',async e=>{
   const btn=e.target.closest('button');if(!btn)return;
