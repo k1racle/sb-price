@@ -87,10 +87,6 @@ replaceOnce(
   'padding:clamp(20px,4vw,48px) clamp(16px,5vw,64px) 34px 14px;text-align:right}'
 );
 replaceOnce(
-  '.cover{width:min(340px,72%);margin:-10px auto 0;',
-  '.cover{width:min(280px,60%);margin:10px 0 0 auto;'
-);
-replaceOnce(
   ` const m=CATS.find(c=>c.id==='mousse');
  $('#feat').style.backgroundImage=\`url(\${IMG.tex})\`;
  $('#feat').innerHTML=\`<h2 class="h2">\${tr('newH')}</h2><div class="cover"><img src="\${IMG.mousse}" alt=""></div><p class="fc">\${m.t[lang]} · \${money(unit(780))}</p><button class="addp" data-d="1" data-k="mousse0">+ \${tr('add')}</button>\`;`,
@@ -163,14 +159,14 @@ replaceOnce(
 async function sendOrder(btn){`
 );
 
-// 10e. Плитки и картинки категорий без белого фона: фото во всю плитку, название под фото
+// 10e. Плитки и картинки категорий: без белого фона, без обрезки фото, название под фото
 replaceOnce(
   '.tile{position:relative;display:block;aspect-ratio:4/5;background:#fff;border-radius:6px;overflow:hidden}',
-  '.tile{position:relative;display:flex;flex-direction:column;aspect-ratio:4/5;border-radius:6px;overflow:hidden}'
+  '.tile{position:relative;display:flex;flex-direction:column;border-radius:6px;overflow:hidden}'
 );
 replaceOnce(
   '.tile img{width:100%;height:100%;object-fit:contain;padding:14px 14px 84px}',
-  '.tile img{flex:1;min-height:0;width:100%;object-fit:cover;display:block}'
+  '.tile img{width:100%;height:auto;display:block;object-fit:contain}'
 );
 replaceOnce(
   '.cimg{background:#fff;border-radius:4px;padding:10px}',
@@ -178,7 +174,11 @@ replaceOnce(
 );
 replaceOnce(
   '.cimg img{display:block;width:100%;max-height:420px;object-fit:contain}',
-  '.cimg img{display:block;width:100%;max-height:420px;object-fit:cover}'
+  '.cimg img{display:block;width:100%;height:auto}'
+);
+replaceOnce(
+  '.cover{width:min(340px,72%);margin:-10px auto 0;background:#fff;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.6)}',
+  '.cover{width:min(280px,60%);margin:10px 0 0 auto;border-radius:6px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}'
 );
 
 // 10d. Hero: кадрирование нового вертикального фото (выше), надпись во всю ширину
