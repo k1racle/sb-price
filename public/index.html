@@ -92,22 +92,30 @@ th,td{padding:8px 6px;border-bottom:1px dotted var(--line);text-align:left}th:no
 #subbtn svg{width:24px;height:24px}
 #subbtn:after{content:"";position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#f4f4f4;animation:subpulse 2s infinite}
 @keyframes subpulse{0%,100%{opacity:1}50%{opacity:.3}}
-#subpop{position:absolute;left:0;bottom:64px;width:300px;max-width:calc(100vw - 32px);background:#1b1b1c;border:1px solid #2e2e30;border-radius:14px;padding:20px;box-shadow:0 16px 48px rgba(0,0,0,.6);color:#f4f4f4}
-#subpop h3{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.02em}
-#subpop p{margin:0 0 14px;font-size:13px;color:#9b9b9d}
+#subpop{position:absolute;left:0;bottom:64px;width:340px;max-width:calc(100vw - 32px);background:#121212;border:1px solid #2e2e30;border-radius:20px;padding:26px 24px;box-shadow:0 16px 48px rgba(0,0,0,.6);color:#f4f4f4}
+#subpop h3{margin:0 0 8px;font-family:Intro,Mont,Unbounded,Inter,sans-serif;font-weight:800;font-size:clamp(26px,8vw,34px);letter-spacing:-.02em;line-height:.95;text-transform:uppercase}
+#subpop p{margin:0 0 18px;font-size:14px;color:#c9c9cc}
 #subpop .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#9b9b9d;font-size:22px;padding:4px;line-height:1}
-.subrow{display:flex;gap:8px}
-#subem{flex:1;min-width:0;background:#121212;border:1px solid #2e2e30;border-radius:8px;padding:10px 12px;color:#f4f4f4;font:inherit;font-size:14px}
+.subrow{display:flex;gap:10px}
+#subem{flex:1;min-width:0;background:none;border:1.5px solid #f4f4f4;border-radius:999px;padding:12px 18px;color:#f4f4f4;font:inherit;font-size:14px}
+#subem::placeholder{color:#9b9b9d}
 #subem:focus{outline:2px solid #a4c8f4;outline-offset:1px}
-#subgo{background:#f4f4f4;color:#121212;border:0;border-radius:8px;padding:10px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+#subgo{background:#f4f4f4;color:#121212;border:0;border-radius:999px;padding:12px 22px;font-weight:600;font-size:14px;white-space:nowrap}
 .submsg{font-size:13px;min-height:18px;margin-top:8px}
 .submsg.ok{color:#81c995}.submsg.err{color:#f28b82}
-#subsoc{margin-top:12px;border-top:1px solid #2e2e30;padding-top:14px}
-#subsocl{font-size:12px;color:#9b9b9d;display:block;margin-bottom:10px}
-#subsocicons{display:flex;gap:8px}
-.soc{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+#subsoc{margin-top:16px;border-top:1px solid #2e2e30;padding-top:16px}
+#subsocl{font-size:12px;color:#9b9b9d;display:block;margin-bottom:12px}
+#subsocicons{display:flex;gap:12px;flex-wrap:wrap}
+.soc{width:54px;height:54px;border-radius:50%;background:#f4f4f4;display:flex;align-items:center;justify-content:center;transition:transform .15s}
 .soc:hover{transform:translateY(-2px)}
-.soc svg{width:20px;height:20px}
+.soc svg{width:24px;height:24px}
+.sw{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-4px;margin-left:8px;border:1px solid rgba(0,0,0,.18);object-fit:cover}
+.bp{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:22px;color:#111;letter-spacing:-.02em}
+.bp em{display:none}
+.sc{height:5px;background:rgba(255,255,255,.55);border-radius:99px;overflow:hidden;margin:8px 0 12px}
+.sc i{display:block;height:100%;background:#111;border-radius:99px}
+.bm{background:#f4f4f4;border-radius:999px;padding:12px 18px;text-align:center;font-weight:600;color:#111;font-size:14px}
+.bm b{font-weight:800}
 @media(max-width:760px){#subw{bottom:16px}}
 @media print{body{background:#fff}body>*:not(#doc-print){display:none!important}#doc-print{display:block!important;--ink:#000;--bg:#fff;--line:#ccc;--mut:#555;color:#000}}
 #doc-print{display:none}
@@ -222,11 +230,11 @@ ru:{lack:'Не хватает',wsum:'Сумма заказа',wdisc:'Скидк�
 const IMG={hero:'/uploads/hero.jpg',tex:'/uploads/tex.jpg'};
 let lang='en',cur='USD',cart={},lastOrder=null,catalogPromise=null,SOCIAL={};
 const SUB_ICONS={
- telegram:{c:'#229ED9',svg:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M21.9 4.7 18.9 19c-.2 1-.8 1.3-1.6.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.1 13.3l-4.4-1.4c-1-.3-1-1 .2-1.4l17.5-6.7c.8-.3 1.5.2 1.5.9z"/></svg>'},
- facebook:{c:'#1877F2',svg:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M13.5 21v-7.2h2.5l.4-3h-2.9V8.9c0-.9.3-1.5 1.6-1.5h1.4V4.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.3V21h3.2z"/></svg>'},
- whatsapp:{c:'#25D366',svg:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5zm4.6 11.9c-.2.6-1.1 1.1-1.6 1.2-.4 0-1 .1-1.6-.1-2.7-.9-4.6-2.8-5.5-4.7-.5-1-.6-1.9-.3-2.5.2-.4.8-.9 1.1-.9h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.4.7 1.5 1.9 2.6 2.4.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.4 0 .1 0 .3-.1.5z"/></svg>'},
- vk:{c:'#0077FF',svg:'<svg viewBox="0 0 24 24"><text x="12" y="15.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#fff">VK</text></svg>'},
- instagram:{c:'#C13584',svg:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.7" cy="7.3" r="1.1" fill="#fff"/></svg>'}
+ telegram:{c:'#229ED9',svg:'<svg viewBox="0 0 24 24"><path fill="#111" d="M21.9 4.7 18.9 19c-.2 1-.8 1.3-1.6.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.1 13.3l-4.4-1.4c-1-.3-1-1 .2-1.4l17.5-6.7c.8-.3 1.5.2 1.5.9z"/></svg>'},
+ facebook:{c:'#1877F2',svg:'<svg viewBox="0 0 24 24"><path fill="#111" d="M13.5 21v-7.2h2.5l.4-3h-2.9V8.9c0-.9.3-1.5 1.6-1.5h1.4V4.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.3V21h3.2z"/></svg>'},
+ whatsapp:{c:'#25D366',svg:'<svg viewBox="0 0 24 24"><path fill="#111" d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5zm4.6 11.9c-.2.6-1.1 1.1-1.6 1.2-.4 0-1 .1-1.6-.1-2.7-.9-4.6-2.8-5.5-4.7-.5-1-.6-1.9-.3-2.5.2-.4.8-.9 1.1-.9h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.4.7 1.5 1.9 2.6 2.4.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.4 0 .1 0 .3-.1.5z"/></svg>'},
+ vk:{c:'#0077FF',svg:'<svg viewBox="0 0 24 24"><text x="12" y="15.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#111">VK</text></svg>'},
+ instagram:{c:'#C13584',svg:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="#111" stroke-width="1.8"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="#111" stroke-width="1.8"/><circle cx="16.7" cy="7.3" r="1.1" fill="#111"/></svg>'}
 };
 function subTexts(){
  $('#subt').textContent=tr('subT');$('#subn').textContent=tr('subN');
@@ -235,15 +243,17 @@ function subTexts(){
 }
 function renderSubSoc(){
  const el=$('#subsocicons');
- el.innerHTML=Object.keys(SUB_ICONS).filter(k=>SOCIAL[k]).map(k=>'<a href="'+SOCIAL[k]+'" target="_blank" rel="noopener" class="soc" style="background:'+SUB_ICONS[k].c+'" title="'+k+'">'+SUB_ICONS[k].svg+'</a>').join('');
+ el.innerHTML=Object.keys(SUB_ICONS).filter(k=>SOCIAL[k]).map(k=>'<a href="'+SOCIAL[k]+'" target="_blank" rel="noopener" class="soc" title="'+k+'">'+SUB_ICONS[k].svg+'</a>').join('');
  $('#subsoc').style.display=el.innerHTML?'':'none';
 }
+const colorSw=v=>/^(#|rgb|hsl)/i.test(v)?'<span class="sw" style="background:'+v+'"></span>':((v.startsWith('http')||v.startsWith('/'))?'<img class="sw" src="'+v+'" alt="">':'');
 T.en.send='Send to manager';T.ru.send='Отправить менеджеру';
 T.en.sent='Sent!';T.ru.sent='Отправлено!';
 T.en.dl='Download PDF';T.ru.dl='Скачать PDF';
 T.en.print='Print';T.ru.print='Печать';
 T.en.subT='Stay in touch';T.ru.subT='Будьте в курсе';
-T.en.subN='New products and wholesale offers — first in your inbox.';T.ru.subN='Новинки и оптовые предложения — первыми на вашей почте.';
+T.en.subN='New products and wholesale offers – first in the box';T.ru.subN='Новинки и оптовые предложения — первыми в вашей почте.';
+T.ru.country='Город';
 T.en.subEmail='Your email';T.ru.subEmail='Ваш email';
 T.en.subBtn='Subscribe';T.ru.subBtn='Подписаться';
 T.en.subOk='You are subscribed!';T.ru.subOk='Вы подписаны!';
@@ -253,7 +263,7 @@ T.en.sending='Sending…';T.ru.sending='Отправляем…';
 function loadCatalog(){
  if(!catalogPromise)catalogPromise=fetch('/api/catalog').then(r=>r.json()).then(d=>{
   buildPricing(d);
-  CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id,it.isNew?1:0,it.article||''])}));
+  CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id,it.isNew?1:0,it.article||'',it.color||''])}));
   for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;
   SOCIAL=d.social||{};
   const langs=d.langs||['en','ru'],curs=d.currencies||['USD','EUR','RUB'];
@@ -326,13 +336,13 @@ function build(){
  $('#open').textContent=tr('review');
  subTexts();
  $('#catalog').innerHTML=CATS.map(c=>`<section class="cat card" id="c-${c.id}"><div class="ch"><h2 class="h2">${c.t[lang]}</h2><div class="cimg"><img src="${IMG[c.id]}" alt=""></div></div><p class="story">${c.d[lang]}</p><div class="th"><span>${tr('item')}</span><span>${tr('price')}</span><span>${tr('qty')}</span></div>`+
-  c.items.map((it,i)=>`<div class="row" data-row="${c.id+i}"><div>${nm(it)}${it[5]?'<span class="art">'+it[5]+'</span>':''}</div><div class="price" data-p="${it[2]}"></div><div class="step"><button data-d="-1" data-k="${c.id+i}" aria-label="−" title="${tr('minus')}">−</button><input class="qin" data-q="${c.id+i}" value="0" inputmode="numeric" autocomplete="off" aria-label="${tr('qty')}"><button data-d="1" data-k="${c.id+i}" aria-label="+" title="${tr('plus')}">+</button></div></div>`).join('')+`</section>`).join('');
+  c.items.map((it,i)=>`<div class="row" data-row="${c.id+i}"><div>${nm(it)}${it[6]?colorSw(it[6]):''}${it[5]?'<span class="art">'+it[5]+'</span>':''}</div><div class="price" data-p="${it[2]}"></div><div class="step"><button data-d="-1" data-k="${c.id+i}" aria-label="−" title="${tr('minus')}">−</button><input class="qin" data-q="${c.id+i}" value="0" inputmode="numeric" autocomplete="off" aria-label="${tr('qty')}"><button data-d="1" data-k="${c.id+i}" aria-label="+" title="${tr('plus')}">+</button></div></div>`).join('')+`</section>`).join('');
  update();
 }
 function renderBar(c){
  const Q=TIER_FROM[cur],nx=c.k<3?Q[c.k+1]:null,base=c.k<0?0:Q[c.k];
  const p=nx?Math.max(0,Math.min(100,(c.sub-base)/(nx-base)*100)):100,cp=c.pct?'−'+c.pct+'%':'0%';
- $('#bw').innerHTML=nx?`<div class="bp"><span>${cp}</span><em>→</em><span>−${TIER_PCT[c.k+1]}%</span></div><div class="sc"><i style="width:${p}%"></i></div><div class="bm">${tr('lack')} <b>${money(Math.round((nx-c.sub)*100)/100)}</b></div>`:`<div class="bp"><span>${cp}</span></div><div class="sc"><i style="width:100%"></i></div><div class="bm">${tr('max')}</div>`;
+ $('#bw').innerHTML=nx?`<div class="bp"><span>${cp}</span><span>${TIER_PCT[c.k+1]}%</span></div><div class="sc"><i style="width:${p}%"></i></div><div class="bm">${tr('lack')} <b>${money(Math.round((nx-c.sub)*100)/100)}</b></div>`:`<div class="bp"><span>${cp}</span></div><div class="sc"><i style="width:100%"></i></div><div class="bm">${tr('max')}</div>`;
 }
 function update(){
  const c=calc();

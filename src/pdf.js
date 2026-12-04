@@ -14,6 +14,7 @@ const STR = {
     order: 'Order request', price: 'Price list', date: 'Date', item: 'Item', qty: 'Qty',
     priceCol: 'Price', sum: 'Sum', subtotal: 'Subtotal', discount: 'Discount', total: 'Total',
     comment: 'Comment',
+    fields: { name: 'Name', company: 'Company', email: 'Email', phone: 'Phone / messenger', country: 'Country, city', comment: 'Comment' },
     orderNote: 'Final prices and delivery are confirmed by the SARKISIAN manager.',
     priceNote: 'Prices in {cur}. Volume discounts: {tiers}. Final terms are confirmed by the manager.',
     retail: 'Retail',
@@ -22,6 +23,7 @@ const STR = {
     order: 'Заявка на заказ', price: 'Прайс-лист', date: 'Дата', item: 'Позиция', qty: 'Кол-во',
     priceCol: 'Цена', sum: 'Сумма', subtotal: 'Сумма без скидки', discount: 'Скидка', total: 'Итого',
     comment: 'Комментарий',
+    fields: { name: 'Имя', company: 'Компания', email: 'Email', phone: 'Телефон / мессенджер', country: 'Город', comment: 'Комментарий' },
     orderNote: 'Итоговые цены и доставку подтверждает менеджер SARKISIAN.',
     priceNote: 'Цены в {cur}. Оптовые скидки: {tiers}. Итоговые условия подтверждает менеджер.',
     retail: 'Розница',
@@ -89,7 +91,7 @@ async function generateOrderPdf({ order, contact, lang, currency, orderRef }) {
 
   doc.font('reg').fontSize(10).fillColor('#111');
   for (const [k, v] of Object.entries(contact)) {
-    if (v) doc.text(`${k}: ${v}`);
+    if (v) doc.text(`${t.fields[k] || k}: ${v}`);
   }
   doc.moveDown(0.8);
 

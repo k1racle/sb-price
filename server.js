@@ -280,16 +280,16 @@ app.post('/api/admin/items', requireAuth, (req, res) => {
   if (!cat) return res.status(400).json({ ok: false, error: 'bad category' });
   const maxSort = db.prepare('SELECT COALESCE(MAX(sort),0)+1 AS s FROM items WHERE category_id = ?').get(cat.id).s;
   const id = db.prepare(
-    'INSERT INTO items(category_id, sort, name_en, name_ru, article, price_rub) VALUES(?,?,?,?,?,?)'
-  ).run(cat.id, maxSort, str(b.name_en), str(b.name_ru), str(b.article), Number(b.price_rub) || 0).lastInsertRowid;
+    'INSERT INTO items(category_id, sort, name_en, name_ru, article, color, price_rub) VALUES(?,?,?,?,?,?,?)'
+  ).run(cat.id, maxSort, str(b.name_en), str(b.name_ru), str(b.article), str(b.color), Number(b.price_rub) || 0).lastInsertRowid;
   res.json({ ok: true, id });
 });
 
 app.put('/api/admin/items/:id', requireAuth, (req, res) => {
   const b = req.body || {};
   const r = db.prepare(
-    'UPDATE items SET name_en=?, name_ru=?, price_rub=?, sort=? WHERE id=?'
-  ).run(str(b.name_en), str(b.name_ru), str(b.article), Number(b.price_rub) || 0, Number(b.sort) || 0, req.params.id);
+    'UPDATE items SET name_en=?, name_ru=?, article=?, color=?, price_rub=?, sort=? WHERE id=?'
+  ).run(str(b.name_en), str(b.name_ru), str(b.article), str(b.color), Number(b.price_rub) || 0, Number(b.sort) || 0, req.params.id);
   if (!r.changes) return res.status(404).json({ ok: false, error: 'not found' });
   res.json({ ok: true });
 });
