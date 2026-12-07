@@ -69,6 +69,7 @@ for (const sql of [
   'ALTER TABLE items ADD COLUMN price_usd REAL NOT NULL DEFAULT 0',
   'ALTER TABLE items ADD COLUMN price_eur REAL NOT NULL DEFAULT 0',
   'ALTER TABLE categories ADD COLUMN min_sum REAL NOT NULL DEFAULT 0',
+  'ALTER TABLE categories ADD COLUMN is_burs INTEGER NOT NULL DEFAULT 0',
 ]) {
   try { db.exec(sql); } catch { /* колонка уже есть */ }
 }
@@ -76,12 +77,21 @@ for (const sql of [
 // заполняем $/€ из ₽ по старым курсам (одноразово, только где 0)
 db.exec('UPDATE items SET price_usd = ROUND(price_rub / 80.0, 2) WHERE price_usd = 0 AND price_rub > 0');
 db.exec('UPDATE items SET price_eur = ROUND(price_rub / 90.0, 2) WHERE price_eur = 0 AND price_rub > 0');
+// новые градации скидок (вместо 15/25/35/40)
+db.exec("UPDATE settings SET value='15,25,30,35,40,45,50,55,60' WHERE key='tier_pct' AND value='15,25,35,40'");
+db.exec("UPDATE settings SET value='30000,100000,300000,500000,800000,1000000,1500000,2000000,3000000' WHERE key='tier_from_rub' AND value='30000,100000,300000,500000'");
+db.exec("UPDATE settings SET value='375,1250,3750,6250,10000,12500,18750,25000,37500' WHERE key='tier_from_usd' AND value='375,1250,3750,6250'");
+db.exec("UPDATE settings SET value='334,1112,3334,5556,8889,11112,16667,22223,33334' WHERE key='tier_from_eur' AND value='334,1112,3334,5556'");
+// фрезы по умолчанию — категории tbc и diamond
+db.exec("UPDATE categories SET is_burs = 1 WHERE slug IN ('tbc','diamond')");
 
 const DEFAULT_SETTINGS = {
-  tier_pct: '15,25,35,40',
-  tier_from_rub: '30000,100000,300000,500000',
-  tier_from_usd: '375,1250,3750,6250',
-  tier_from_eur: '334,1112,3334,5556',
+  tier_pct: '15,25,30,35,40,45,50,55,60',
+  tier_from_rub: '30000,100000,300000,500000,800000,1000000,1500000,2000000,3000000',
+  tier_from_usd: '375,1250,3750,6250,10000,12500,18750,25000,37500',
+  tier_from_eur: '334,1112,3334,5556,8889,11112,16667,22223,33334',
+  burs_max_pct: '30',
+  burs_max_from: '40',
   manager_email: '',
   telegram_chat_id: '',
   max_chat_id: '',
@@ -130,6 +140,7 @@ function getCatalog() {
     slug: c.slug,
     sort: c.sort,
     minSum: c.min_sum,
+    isBurs: !!c.is_burs,
     title: { en: c.title_en, ru: c.title_ru },
     desc: { en: c.desc_en, ru: c.desc_ru },
     image: c.image ? '/uploads/' + c.image : '',

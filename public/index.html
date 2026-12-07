@@ -42,7 +42,7 @@ h1,h2,h3,p{margin:0}button{font:inherit;cursor:pointer}:focus-visible{outline:2p
 .tk{position:relative;margin:6px 0;background:var(--blue);color:#111;padding:clamp(22px,4vw,52px);border-left:2px dashed #111;border-right:2px dashed #111;border-radius:6px}
 .tk:before,.tk:after{content:"";position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#121212}.tk:before{left:-8px}.tk:after{right:-8px}
 .tk .ser{font-size:clamp(30px,5vw,60px);line-height:1.05}
-.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:22px 0}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:22px 0}
 .tiers div{background:rgba(255,255,255,.55);padding:16px;border-radius:6px}
 .tiers b{display:block;font-size:clamp(26px,4vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.1}.tiers span{font-size:clamp(16px,1.8vw,20px);font-weight:700;display:block;margin-top:4px}
 .note{color:var(--mut);font-size:14px;max-width:70ch}.tk .note{color:#222;margin-top:12px}
@@ -85,7 +85,7 @@ th,td{padding:8px 6px;border-bottom:1px dotted var(--line);text-align:left}th:no
 .prog{height:6px;background:var(--soft);margin:6px 0 4px;border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:#111;width:0;transition:width .3s}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.empty{color:var(--mut);padding:20px 0}
 .foot{padding:48px 6px 120px;text-align:center}.foot .wm{font-size:min(10.6vw,138px)}.foot .note{margin:18px auto 0}
-@media(max-width:820px){.tiles{grid-template-columns:1fr 1fr}.cols,.ch{grid-template-columns:1fr}.cat{display:block}.hero{aspect-ratio:4/5}.hero img{object-position:68% 20%}.tiers{grid-template-columns:1fr 1fr}.th{display:none}.row{grid-template-columns:1fr auto}.row .price{grid-column:1;text-align:left;grid-row:2}.row .step{grid-column:2;grid-row:1/3;width:112px}.form{grid-template-columns:1fr}.sheet{padding:20px 14px}.chip{padding:7px 10px;font-size:13px}}
+@media(max-width:820px){.tiles{grid-template-columns:1fr 1fr}.cols,.ch{grid-template-columns:1fr}.cat{display:block}.hero{aspect-ratio:4/5}.hero img{object-position:68% 20%}.tiers{grid-template-columns:repeat(3,1fr)}.th{display:none}.row{grid-template-columns:1fr auto}.row .price{grid-column:1;text-align:left;grid-row:2}.row .step{grid-column:2;grid-row:1/3;width:112px}.form{grid-template-columns:1fr}.sheet{padding:20px 14px}.chip{padding:7px 10px;font-size:13px}}
 #subw{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30}
 #subbtn{position:relative;width:52px;height:52px;border-radius:50%;border:0;background:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform .15s}
 #subbtn:hover{transform:scale(1.07)}
@@ -120,6 +120,7 @@ th,td{padding:8px 6px;border-bottom:1px dotted var(--line);text-align:left}th:no
 .fdots{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;padding-right:2px}
 .fdot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.4);cursor:pointer}
 .fdot.on{background:#fff}
+.bnote{display:block;font-size:11px;font-style:normal;font-weight:600;opacity:.75;margin-top:3px;line-height:1.25}
 @media(max-width:760px){#subw{bottom:16px}}
 @media print{body{background:#fff}body>*:not(#doc-print){display:none!important}#doc-print{display:block!important;--ink:#000;--bg:#fff;--line:#ccc;--mut:#555;color:#000}}
 #doc-print{display:none}
@@ -232,7 +233,7 @@ ru:{lack:'Не хватает',wsum:'Сумма заказа',wdisc:'Скидк�
 };
 
 const IMG={hero:'/uploads/hero.jpg',tex:'/uploads/tex.jpg'};
-let lang='en',cur='USD',cart={},lastOrder=null,catalogPromise=null,SOCIAL={};
+let lang='en',cur='USD',cart={},lastOrder=null,catalogPromise=null,SOCIAL={},BURS={max:0,from:0};
 const SUB_ICONS={
  telegram:{c:'#229ED9',svg:'<svg viewBox="0 0 24 24"><path fill="#111" d="M21.9 4.7 18.9 19c-.2 1-.8 1.3-1.6.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.1 13.3l-4.4-1.4c-1-.3-1-1 .2-1.4l17.5-6.7c.8-.3 1.5.2 1.5.9z"/></svg>'},
  facebook:{c:'#1877F2',svg:'<svg viewBox="0 0 24 24"><path fill="#111" d="M13.5 21v-7.2h2.5l.4-3h-2.9V8.9c0-.9.3-1.5 1.6-1.5h1.4V4.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.3V21h3.2z"/></svg>'},
@@ -261,6 +262,8 @@ T.ru.country='Город';
 T.ru.sub='от мастера — мастерам';T.en.sub='from master to masters';
 T.en.minof='Minimum order for';T.ru.minof='Минимальная сумма заказа';
 T.en.have='currently';T.ru.have='сейчас';
+T.en.bursNote='burs — no more than {p}% of the order total';T.ru.bursNote='фрезы — не более {p}% от суммы заказа';
+T.en.bursBlock='Burs must be no more than {p}% of the order total (now {n}%). Remove some burs or add other products.';T.ru.bursBlock='Фрезы должны быть не более {p}% от суммы заказа (сейчас {n}%). Уберите часть фрез или добавьте другие товары.';
 T.en.subEmail='Your email';T.ru.subEmail='Ваш email';
 T.en.subBtn='Subscribe';T.ru.subBtn='Подписаться';
 T.en.subOk='You are subscribed!';T.ru.subOk='Вы подписаны!';
@@ -270,9 +273,10 @@ T.en.sending='Sending…';T.ru.sending='Отправляем…';
 function loadCatalog(){
  if(!catalogPromise)catalogPromise=fetch('/api/catalog').then(r=>r.json()).then(d=>{
   buildPricing(d);
-  CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,minSum:c.minSum||0,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id,it.isNew?1:0,it.article||'',it.color||'',it.image||'',it.priceUsd,it.priceEur])}));
+  CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,minSum:c.minSum||0,isBurs:!!c.isBurs,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id,it.isNew?1:0,it.article||'',it.color||'',it.image||'',it.priceUsd,it.priceEur])}));
   for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;
   SOCIAL=d.social||{};
+  if(d.burs)BURS={max:Number(d.burs.max)||0,from:Number(d.burs.from)||0};
   if(d.texts)for(const k in d.texts){if(!d.texts[k])continue;const v=k==='about'?d.texts[k].split(RegExp('\n\s*\n')):d.texts[k];T.en[k]=v;T.ru[k]=v}
   const langs=d.langs||['en','ru'],curs=d.currencies||['USD','EUR','RUB'];
   $('#langs').innerHTML=langs.map(l=>'<button class="big" data-lang="'+l+'">'+(l==='ru'?'Русский':'English')+'</button>').join('');
@@ -289,6 +293,13 @@ function catMinViol(){
  const sums={};calc().lines.forEach(l=>{sums[l.cat]=(sums[l.cat]||0)+l.p*l.q});
  const bad=[];CATS.forEach(c=>{const s=sums[c.id];if(c.minSum>0&&s>0&&s<c.minSum)bad.push(tr('minof')+' «'+c.t[lang]+'»: '+money(c.minSum)+' ('+tr('have')+' '+money(Math.round(s*100)/100)+')')});
  return bad;
+}
+function bursViol(c){
+ if(!BURS.max||!BURS.from||!c.sub||c.pct<BURS.from)return null;
+ let bs=0;c.lines.forEach(l=>{const cat=CATS.find(x=>x.id===l.cat);if(cat&&cat.isBurs)bs+=l.p*l.q});
+ const cur=Math.round(bs/c.sub*1000)/10;
+ if(cur>BURS.max)return tr('bursBlock').split('{p}').join(BURS.max).split('{n}').join(cur);
+ return null;
 }
 async function downloadPdf(btn){
  if(!lastOrder)return;
@@ -337,7 +348,7 @@ function build(){
  $('#heroimg').src=IMG.hero;$('#guide').textContent=tr('guide');
  $('#about').innerHTML=`<h2 class="h2">${tr('aboutH')}</h2><div class="cols">${tr('about').map(p=>`<p>${p}</p>`).join('')}</div><p class="tag ser">${tr('tag')}</p>`;
  $('#wt').textContent=tr('wt');$('#wn').textContent=tr('wn');$('#wf').textContent=tr('wf');$('#foot').textContent=tr('foot');
- $('#tiers').innerHTML=TIER_FROM[cur].map((v,i)=>`<div><b>−${TIER_PCT[i]}%</b><span>${tr('from')} ${money(v)}</span></div>`).join('');
+ $('#tiers').innerHTML=TIER_FROM[cur].map((v,i)=>`<div><b>−${TIER_PCT[i]}%</b><span>${tr('from')} ${money(v)}</span>${BURS.from>0&&TIER_PCT[i]>=BURS.from?`<i class='bnote'>${tr('bursNote').split('{p}').join(BURS.max)}</i>`:''}</div>`).join('');
  $('#tiles').innerHTML=CATS.map(c=>`<a class="tile" href="#c-${c.id}"><img src="${IMG[c.id]}" alt=""><span class="cap"><b>${c.t[lang]}</b></span></a>`).join('');
  let feats=[];
  CATS.forEach(c=>c.items.forEach((it,i)=>{if(it[4])feats.push({c,i})}));
@@ -384,7 +395,7 @@ function renderCart(){
  $('#sheet').innerHTML=`<button class="x" id="cl" aria-label="Close">×</button><h2>${tr('yourorder')}</h2>`+
  (c.n?`<table><tr><th>${tr('item')}</th><th>${tr('qty')}</th><th>${tr('sum')}</th></tr>${c.lines.map(l=>`<tr><td>${l.name}</td><td>${l.q} × ${money(l.p)}</td><td>${money(Math.round(l.p*l.q*100)/100)}</td></tr>`).join('')}</table>
  <div class="prog"><i style="width:${prog}%"></i></div><div class="note">${hint}</div>
- <table class="tot"><tr><td>${tr('sub2')}</td><td>${money(c.sub)}</td></tr><tr><td>${tr('disc')} ${c.pct?'−'+c.pct+'%':'0%'}</td><td>${c.pct?'−'+money(c.dsc):'—'}</td></tr><tr class="g"><td class="g">${tr('total')}</td><td class="g">${money(Math.round(c.tot*100)/100)}</td></tr></table>${catMinViol().length?`<div class="note" style="color:#c0392b;font-weight:600">${catMinViol().join('<br>')}</div>`:''}<div class="form">${[['name',0],['company',0],['email',0],['phone',0],['country',1],['comment',1]].map(([f,w],i)=>`<${f==='comment'?'textarea rows="2"':'input'} class="${w?'w':''}" id="f_${f}" placeholder="${tr(f)}" value="${keep[i]}">${f==='comment'?keep[i]+'</textarea>':''}`).join('')}</div>
+ <table class="tot"><tr><td>${tr('sub2')}</td><td>${money(c.sub)}</td></tr><tr><td>${tr('disc')} ${c.pct?'−'+c.pct+'%':'0%'}</td><td>${c.pct?'−'+money(c.dsc):'—'}</td></tr><tr class="g"><td class="g">${tr('total')}</td><td class="g">${money(Math.round(c.tot*100)/100)}</td></tr></table>${(()=>{const w=catMinViol();const bv=bursViol(calc());if(bv)w.push(bv);return w.length?`<div class="note" style="color:#c0392b;font-weight:600">${w.join('<br>')}</div>`:''})()}<div class="form">${[['name',0],['company',0],['email',0],['phone',0],['country',1],['comment',1]].map(([f,w],i)=>`<${f==='comment'?'textarea rows="2"':'input'} class="${w?'w':''}" id="f_${f}" placeholder="${tr(f)}" value="${keep[i]}">${f==='comment'?keep[i]+'</textarea>':''}`).join('')}</div>
  <div class="acts"><button class="btn" id="mk">${tr('make')}</button></div>`:`<p class="empty">${tr('empty')}</p>`);
 }
 function docText(){
@@ -422,7 +433,8 @@ document.addEventListener('click',e=>{
  else if(t.id==='cl')closeM();
  else if(t.id==='mk'){const v=id=>$('#f_'+id).value.trim();
   if(!v('name')||!(v('email')||v('phone'))){alert(tr('req'));return}
-  const bad=catMinViol();if(bad.length){alert(bad.join('\n'));return}
+  const bad=catMinViol();const bv=bursViol(calc());if(bv)bad.push(bv);
+  if(bad.length){alert(bad.join('\n'));return}
   renderDoc()}
  else if(t.id==='bk')renderCart();
  else if(t.id==='send')sendOrder(t);

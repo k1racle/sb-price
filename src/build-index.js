@@ -143,7 +143,8 @@ replaceOnce(
   "else if(t.id==='mk'){const v=id=>$('#f_'+id).value.trim();if(!v('name')||!(v('email')||v('phone'))){alert(tr('req'));return}renderDoc()}",
   `else if(t.id==='mk'){const v=id=>$('#f_'+id).value.trim();
   if(!v('name')||!(v('email')||v('phone'))){alert(tr('req'));return}
-  const bad=catMinViol();if(bad.length){alert(bad.join('\\n'));return}
+  const bad=catMinViol();const bv=bursViol(calc());if(bv)bad.push(bv);
+  if(bad.length){alert(bad.join('\\n'));return}
   renderDoc()}`
 );
 
@@ -186,6 +187,13 @@ replaceOnce(
  const sums={};calc().lines.forEach(l=>{sums[l.cat]=(sums[l.cat]||0)+l.p*l.q});
  const bad=[];CATS.forEach(c=>{const s=sums[c.id];if(c.minSum>0&&s>0&&s<c.minSum)bad.push(tr('minof')+' «'+c.t[lang]+'»: '+money(c.minSum)+' ('+tr('have')+' '+money(Math.round(s*100)/100)+')')});
  return bad;
+}
+function bursViol(c){
+ if(!BURS.max||!BURS.from||!c.sub||c.pct<BURS.from)return null;
+ let bs=0;c.lines.forEach(l=>{const cat=CATS.find(x=>x.id===l.cat);if(cat&&cat.isBurs)bs+=l.p*l.q});
+ const cur=Math.round(bs/c.sub*1000)/10;
+ if(cur>BURS.max)return tr('bursBlock').split('{p}').join(BURS.max).split('{n}').join(cur);
+ return null;
 }
 async function downloadPdf(btn){`
 );
@@ -250,10 +258,16 @@ replaceOnce(
   '.cap{position:static;color:#f4f4f4;padding:12px 8px 6px;font-size:16px;font-weight:600;line-height:1.25;text-align:center}'
 );
 
-// 10h. Предупреждение о мин. сумме в корзине
+// 10h. Предупреждения в корзине (мин. суммы + доля фрез)
 replaceOnce(
   '</table>\n <div class="form">',
-  '</table>${catMinViol().length?`<div class="note" style="color:#c0392b;font-weight:600">${catMinViol().join(\'<br>\')}</div>`:\'\'}<div class="form">'
+  '</table>${(()=>{const w=catMinViol();const bv=bursViol(calc());if(bv)w.push(bv);return w.length?`<div class="note" style="color:#c0392b;font-weight:600">${w.join(\'<br>\')}</div>`:\'\'})()}<div class="form">'
+);
+
+// 10i. Пометка про фрезы в градациях
+replaceOnce(
+  "$('#tiers').innerHTML=TIER_FROM[cur].map((v,i)=>`<div><b>−${TIER_PCT[i]}%</b><span>${tr('from')} ${money(v)}</span></div>`).join('');",
+  "$('#tiers').innerHTML=TIER_FROM[cur].map((v,i)=>`<div><b>−${TIER_PCT[i]}%</b><span>${tr('from')} ${money(v)}</span>${BURS.from>0&&TIER_PCT[i]>=BURS.from?`<i class='bnote'>${tr('bursNote').split('{p}').join(BURS.max)}</i>`:''}</div>`).join('');"
 );
 
 // 11. Валюта RUB: кнопка в гейте + цены по id товара (без курсов)
@@ -269,7 +283,7 @@ replaceOnce('p:unit(it[2])', 'p:unit(it[3])');
 replaceOnce('({key:c.id+i,iid:it[3],', '({key:c.id+i,cat:c.id,iid:it[3],');
 replaceOnce(
   "({id:c.slug,t:c.title,d:c.desc,items:",
-  "({id:c.slug,t:c.title,d:c.desc,minSum:c.minSum||0,items:"
+  "({id:c.slug,t:c.title,d:c.desc,minSum:c.minSum||0,isBurs:!!c.isBurs,items:"
 );
 replaceOnce('s+pk(l.rub,k)*l.q', 's+pk(l.iid,k)*l.q');
 replaceOnce('data-p="${it[2]}"', 'data-p="${it[3]}"');
@@ -339,6 +353,7 @@ replaceOnce(
 .fdots{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;padding-right:2px}
 .fdot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.4);cursor:pointer}
 .fdot.on{background:#fff}
+.bnote{display:block;font-size:11px;font-style:normal;font-weight:600;opacity:.75;margin-top:3px;line-height:1.25}
 @media(max-width:760px){#subw{bottom:16px}}
 @media print{body{background:#fff}`
 );
@@ -374,6 +389,8 @@ T.ru.country='Город';
 T.ru.sub='от мастера — мастерам';T.en.sub='from master to masters';
 T.en.minof='Minimum order for';T.ru.minof='Минимальная сумма заказа';
 T.en.have='currently';T.ru.have='сейчас';
+T.en.bursNote='burs — no more than {p}% of the order total';T.ru.bursNote='фрезы — не более {p}% от суммы заказа';
+T.en.bursBlock='Burs must be no more than {p}% of the order total (now {n}%). Remove some burs or add other products.';T.ru.bursBlock='Фрезы должны быть не более {p}% от суммы заказа (сейчас {n}%). Уберите часть фрез или добавьте другие товары.';
 T.en.subEmail='Your email';T.ru.subEmail='Ваш email';
 T.en.subBtn='Subscribe';T.ru.subBtn='Подписаться';
 T.en.subOk='You are subscribed!';T.ru.subOk='Вы подписаны!';
@@ -385,6 +402,7 @@ replaceOnce(
   'for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;',
   `for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;
   SOCIAL=d.social||{};
+  if(d.burs)BURS={max:Number(d.burs.max)||0,from:Number(d.burs.from)||0};
   if(d.texts)for(const k in d.texts){if(!d.texts[k])continue;const v=k==='about'?d.texts[k].split(RegExp('\\n\\s*\\n')):d.texts[k];T.en[k]=v;T.ru[k]=v}
   const langs=d.langs||['en','ru'],curs=d.currencies||['USD','EUR','RUB'];
   $('#langs').innerHTML=langs.map(l=>'<button class="big" data-lang="'+l+'">'+(l==='ru'?'Русский':'English')+'</button>').join('');
@@ -398,7 +416,7 @@ replaceOnce(
 
 replaceOnce(
   "let lang='en',cur='USD',cart={},lastOrder=null,catalogPromise=null;",
-  `let lang='en',cur='USD',cart={},lastOrder=null,catalogPromise=null,SOCIAL={};
+  `let lang='en',cur='USD',cart={},lastOrder=null,catalogPromise=null,SOCIAL={},BURS={max:0,from:0};
 const SUB_ICONS={
  telegram:{c:'#229ED9',svg:'<svg viewBox="0 0 24 24"><path fill="#111" d="M21.9 4.7 18.9 19c-.2 1-.8 1.3-1.6.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.1 13.3l-4.4-1.4c-1-.3-1-1 .2-1.4l17.5-6.7c.8-.3 1.5.2 1.5.9z"/></svg>'},
  facebook:{c:'#1877F2',svg:'<svg viewBox="0 0 24 24"><path fill="#111" d="M13.5 21v-7.2h2.5l.4-3h-2.9V8.9c0-.9.3-1.5 1.6-1.5h1.4V4.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.3V21h3.2z"/></svg>'},
@@ -500,6 +518,8 @@ replaceOnce(
 // 18. Шрифты заголовков меньше; описание категории — низом по картинке; «от N» крупнее; подпись под логотипом на гейтах
 replaceOnce('font-size:clamp(40px,8.4vw,112px)', 'font-size:clamp(30px,6vw,72px)');
 replaceOnce('.cat .h2{font-size:clamp(34px,6vw,84px)}', '.cat .h2{font-size:clamp(26px,4.5vw,56px)}');
+replaceOnce('.tiers{display:grid;grid-template-columns:repeat(4,1fr)', '.tiers{display:grid;grid-template-columns:repeat(3,1fr)');
+replaceOnce('.tiers{grid-template-columns:1fr 1fr}', '.tiers{grid-template-columns:repeat(3,1fr)}');
 replaceOnce(
   '.cat{margin-top:6px;border-radius:6px;padding:clamp(18px,3vw,40px)}',
   '.cat{margin-top:6px;border-radius:6px;padding:clamp(18px,3vw,40px);display:grid;grid-template-columns:1.4fr 1fr;gap:0 24px}'

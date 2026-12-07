@@ -83,6 +83,8 @@ td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-s
         <div><label>Пороги сумм в ₽ (RU-версия)</label><input id="s_tier_from_rub"></div>
         <div><label>Пороги сумм в $ (EN-версия)</label><input id="s_tier_from_usd"></div>
         <div><label>Пороги сумм в € (EN-версия)</label><input id="s_tier_from_eur"></div>
+        <div><label>Макс. доля фрез в заказе, %</label><input id="s_burs_max_pct" placeholder="30"></div>
+        <div><label>Лимит действует со скидки, %</label><input id="s_burs_max_from" placeholder="40"></div>
       </div>
     </div>
     <div class="card">
@@ -241,7 +243,7 @@ async function loadCatalog(){
           <button data-act="savecat">Сохранить</button>
           <label style="margin:0"><input type="file" accept="image/*" data-act="img" style="display:none"><span class="mut" style="border:1px solid var(--line);border-radius:6px;padding:7px 14px;cursor:pointer">Картинка…</span></label>
           <button class="danger" data-act="delcat">Удалить категорию</button>
-          <span style="margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="mut">Порядок:</span><input data-f="sort" value="${c.sort||0}" style="width:64px"><span class="mut">Мин. сумма по категории (в валюте сайта, 0 — без ограничения):</span><input data-f="min_sum" value="${c.minSum||0}" style="width:90px"></span>
+          <span style="margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><label style="margin:0;display:flex;align-items:center;gap:6px"><input type="checkbox" data-f="is_burs" ${c.isBurs?'checked':''} style="width:auto"> Фрезы (лимит %)</label><span class="mut">Порядок:</span><input data-f="sort" value="${c.sort||0}" style="width:64px"><span class="mut">Мин. сумма по категории (в валюте сайта, 0 — без ограничения):</span><input data-f="min_sum" value="${c.minSum||0}" style="width:90px"></span>
         </div>
       </div>
     </div>
@@ -300,7 +302,7 @@ $('#cats').addEventListener('click',async e=>{
   const btn=e.target.closest('button');if(!btn)return;
   const card=btn.closest('[data-cat]');const catId=card.dataset.cat;
   const act=btn.dataset.act;
-  const fields=el=>{const o={};el.querySelectorAll('[data-f]').forEach(i=>o[i.dataset.f]=i.value);return o};
+  const fields=el=>{const o={};el.querySelectorAll('[data-f]').forEach(i=>o[i.dataset.f]=i.type==='checkbox'?(i.checked?1:0):i.value);return o};
   try{
     if(act==='savecat'){await api('/api/admin/categories/'+catId,{method:'PUT',body:uniFields(fields(card))});flash('catmsg','Сохранено');loadCatalog()}
     if(act==='delcat'){if(!confirm('Удалить категорию со всеми товарами?'))return;await api('/api/admin/categories/'+catId,{method:'DELETE'});loadCatalog()}
@@ -344,7 +346,7 @@ $('#addcat').onclick=async()=>{
 };
 
 // ===== настройки =====
-const SETTING_KEYS=['tier_pct','tier_from_rub','tier_from_usd','tier_from_eur','manager_email','telegram_chat_id','max_chat_id','smtp_host','smtp_port','smtp_secure','smtp_user','smtp_pass','smtp_from','telegram_bot_token','telegram_proxy','max_bot_token','soc_telegram','soc_facebook','soc_whatsapp','soc_vk','soc_instagram'];
+const SETTING_KEYS=['tier_pct','tier_from_rub','tier_from_usd','tier_from_eur','burs_max_pct','burs_max_from','manager_email','telegram_chat_id','max_chat_id','smtp_host','smtp_port','smtp_secure','smtp_user','smtp_pass','smtp_from','telegram_bot_token','telegram_proxy','max_bot_token','soc_telegram','soc_facebook','soc_whatsapp','soc_vk','soc_instagram'];
 async function loadSettings(){
   const {settings:s}=await api('/api/admin/settings');
   for(const k of SETTING_KEYS)$('#s_'+k).value=s[k]||'';

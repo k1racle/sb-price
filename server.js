@@ -17,7 +17,7 @@ const multer = require('multer');
 const { db, getCatalog, getSettings, getSetting, setSetting, DEFAULT_SETTINGS } = require('./src/db');
 const { ensureSeeded } = require('./src/seed');
 const { getTextOverrides, getEditableFields, saveTexts } = require('./src/texts');
-const { getPricing, computeOrder, priceFor } = require('./src/pricing');
+const { getPricing, computeOrder, priceFor, tierFor } = require('./src/pricing');
 const { generateOrderPdf, generatePricePdf, PDF_DIR } = require('./src/pdf');
 const { sendToManager, sendTelegramText, sendMaxText, sendEmailText, proxiedFetch, tgProxy } = require('./src/send');
 
@@ -89,6 +89,7 @@ app.get('/api/catalog', (req, res) => {
     langs: cfgSite.langs,
     currencies: cfgSite.currencies,
     texts: getTextOverrides(),
+    burs: { max: Number(getSetting('burs_max_pct')) || 0, from: Number(getSetting('burs_max_from')) || 0 },
     social: {
       telegram: getSetting('soc_telegram'),
       facebook: getSetting('soc_facebook'),
@@ -103,6 +104,7 @@ app.get('/api/catalog', (req, res) => {
 
 // Собрать позиции заказа из БД по id (клиенту не доверяем)
 function buildOrderLines(items, lang) {
+  const catBurs = new Map(db.prepare('SELECT id, is_burs FROM categories').all().map((r) => [r.id, r.is_burs]));
   const getItem = db.prepare('SELECT * FROM items WHERE id = ?');
   const lines = [];
   for (const it of (Array.isArray(items) ? items : []).slice(0, 500)) {
@@ -115,6 +117,7 @@ function buildOrderLines(items, lang) {
       article: row.article || '',
       priceUsd: row.price_usd,
       catId: row.category_id,
+      isBurs: !!catBurs.get(row.category_id),
       priceEur: row.price_eur,
       qty,
       priceRub: row.price_rub,
@@ -166,6 +169,21 @@ app.post('/api/order', async (req, res) => {
     const catSums = {};
     for (const l of lines) {
       catSums[l.catId] = (catSums[l.catId] || 0) + priceFor(currency === 'USD' ? l.priceUsd : currency === 'EUR' ? l.priceEur : l.priceRub, -1, pricing0) * l.qty;
+    }
+    let subTotal = 0, bursTotal = 0;
+    for (const l of lines) {
+      const u = priceFor(currency === 'USD' ? l.priceUsd : currency === 'EUR' ? l.priceEur : l.priceRub, -1, pricing0) * l.qty;
+      subTotal += u;
+      if (l.isBurs) bursTotal += u;
+    }
+    const bMax = Number(getSetting('burs_max_pct')) || 0;
+    const bFrom = Number(getSetting('burs_max_from')) || 0;
+    if (bMax > 0 && bFrom > 0) {
+      const kk = tierFor(subTotal, currency, pricing0);
+      const pct0 = kk < 0 ? 0 : pricing0.tierPct[kk];
+      if (pct0 >= bFrom && subTotal > 0 && (bursTotal / subTotal) * 100 > bMax) {
+        return res.status(400).json({ ok: false, error: 'burs share: max ' + bMax + '% of order total (now ' + Math.round((bursTotal / subTotal) * 1000) / 10 + '%)' });
+      }
     }
     for (const cid of Object.keys(catSums)) {
       const c = catRow.get(Number(cid));
@@ -280,11 +298,12 @@ app.put('/api/admin/categories/:id', requireAuth, (req, res) => {
   const ex = db.prepare('SELECT * FROM categories WHERE id = ?').get(req.params.id);
   if (!ex) return res.status(404).json({ ok: false, error: 'not found' });
   db.prepare(
-    'UPDATE categories SET title_en=?, title_ru=?, desc_en=?, desc_ru=?, sort=?, min_sum=? WHERE id=?'
+    'UPDATE categories SET title_en=?, title_ru=?, desc_en=?, desc_ru=?, sort=?, min_sum=?, is_burs=? WHERE id=?'
   ).run(
     str(b.title_en), str(b.title_ru), str(b.desc_en), str(b.desc_ru),
     Number(b.sort) || 0,
     b.min_sum !== undefined ? Number(b.min_sum) || 0 : ex.min_sum,
+    b.is_burs !== undefined ? (b.is_burs ? 1 : 0) : ex.is_burs,
     req.params.id
   );
   res.json({ ok: true });
