@@ -68,6 +68,7 @@ for (const sql of [
   "ALTER TABLE items ADD COLUMN image TEXT NOT NULL DEFAULT ''",
   'ALTER TABLE items ADD COLUMN price_usd REAL NOT NULL DEFAULT 0',
   'ALTER TABLE items ADD COLUMN price_eur REAL NOT NULL DEFAULT 0',
+  'ALTER TABLE categories ADD COLUMN min_sum REAL NOT NULL DEFAULT 0',
 ]) {
   try { db.exec(sql); } catch { /* колонка уже есть */ }
 }
@@ -128,6 +129,7 @@ function getCatalog() {
     id: c.id,
     slug: c.slug,
     sort: c.sort,
+    minSum: c.min_sum,
     title: { en: c.title_en, ru: c.title_ru },
     desc: { en: c.desc_en, ru: c.desc_ru },
     image: c.image ? '/uploads/' + c.image : '',

@@ -90,12 +90,22 @@ replaceOnce(
   ` const m=CATS.find(c=>c.id==='mousse');
  $('#feat').style.backgroundImage=\`url(\${IMG.tex})\`;
  $('#feat').innerHTML=\`<h2 class="h2">\${tr('newH')}</h2><div class="cover"><img src="\${IMG.mousse}" alt=""></div><p class="fc">\${m.t[lang]} · \${money(unit(780))}</p><button class="addp" data-d="1" data-k="mousse0">+ \${tr('add')}</button>\`;`,
-  ` let featC=null,featI=0;
- CATS.forEach(c=>c.items.forEach((it,i)=>{if(it[4]&&!featC){featC=c;featI=i}}));
- if(!featC){featC=CATS[0];featI=0}
- const m=featC,fit=m.items[featI];
+  ` let feats=[];
+ CATS.forEach(c=>c.items.forEach((it,i)=>{if(it[4])feats.push({c,i})}));
+ if(!feats.length)feats.push({c:CATS[0],i:0});
  $('#feat').style.backgroundImage=\`url(\${IMG.tex})\`;
- $('#feat').innerHTML=\`<h2 class="h2">\${tr('newH')}</h2><div class="cover"><img src="\${fit[7]||IMG[m.id]}" alt=""></div><p class="fc">\${fit[lang==='ru'?1:0]} · \${money(unit(fit[2]))}</p><button class="addp" data-d="1" data-k="\${m.id}\${featI}">+ \${tr('add')}</button>\`;`
+ window._featN=0;
+ window._renderFeat=n=>{window._featN=n;const f=feats[n%feats.length],m=f.c,fit=m.items[f.i];
+  const im=$('#feat .cover img');im.style.opacity=0;
+  setTimeout(()=>{im.src=fit[7]||IMG[m.id];im.style.opacity=1},250);
+  $('#feat .fc').textContent=\`\${fit[lang==='ru'?1:0]} · \${money(unit(fit[3]))}\`;
+  $('#feat .addp').dataset.k=m.id+f.i;
+  document.querySelectorAll('#feat .fdot').forEach((d,x)=>d.classList.toggle('on',x===n%feats.length));};
+ $('#feat').innerHTML=\`<h2 class="h2">\${tr('newH')}</h2><div class="cover"><img alt="" style="transition:opacity .25s"></div><p class="fc"></p><button class="addp" data-d="1">+ \${tr('add')}</button>\`+
+ (feats.length>1?\`<div class="fdots">\${feats.map((_,x)=>\`<button class="fdot\${x?'':' on'}" data-fn="\${x}" aria-label="new \${x+1}"></button>\`).join('')}</div>\`:'');
+ window._renderFeat(0);
+ clearInterval(window._featT);
+ if(feats.length>1)window._featT=setInterval(()=>window._renderFeat(window._featN+1),4500);`
 );
 
 // 6. flat(): id товара из БД + артикул
@@ -128,12 +138,24 @@ replaceOnce(
   '<div class="acts"><button class="btn" id="cp">${tr(\'copy\')}</button><button class="btn alt" id="dl">${tr(\'dl\')}</button><button class="btn alt" id="pr">${tr(\'print\')}</button><button class="btn alt" id="bk">${tr(\'back\')}</button></div>',
   `<div class="acts"><button class="btn" id="send">${ICO.send}\${tr('send')}</button><button class="btn alt" id="dl">${ICO.dl}\${tr('dl')}</button><button class="btn alt" id="pr">${ICO.print}\${tr('print')}</button><button class="btn alt" id="bk">${ICO.back}\${tr('back')}</button></div>`
 );
-// (статусная строка под попапом убрана — результат показывает сама кнопка)
+// 10g. Минимальная сумма по категориям: проверка перед формированием документа
+replaceOnce(
+  "else if(t.id==='mk'){const v=id=>$('#f_'+id).value.trim();if(!v('name')||!(v('email')||v('phone'))){alert(tr('req'));return}renderDoc()}",
+  `else if(t.id==='mk'){const v=id=>$('#f_'+id).value.trim();
+  if(!v('name')||!(v('email')||v('phone'))){alert(tr('req'));return}
+  const bad=catMinViol();if(bad.length){alert(bad.join('\\n'));return}
+  renderDoc()}`
+);
 
 // 10. Обработчик кнопки отправки
 replaceOnce(
   "else if(t.id==='bk')renderCart();",
   "else if(t.id==='bk')renderCart();\n else if(t.id==='send')sendOrder(t);"
+);
+// 10f. Точки карусели новинок
+replaceOnce(
+  "else if(t.id==='send')sendOrder(t);",
+  "else if(t.id==='send')sendOrder(t);\n else if(t.dataset.fn!==undefined&&window._renderFeat){window._renderFeat(+t.dataset.fn)}"
 );
 
 // 10a. Скачивание PDF заказа
@@ -157,6 +179,15 @@ replaceOnce(
  btn.disabled=false;
 }
 async function sendOrder(btn){`
+);
+replaceOnce(
+  'async function downloadPdf(btn){',
+  `function catMinViol(){
+ const sums={};calc().lines.forEach(l=>{sums[l.cat]=(sums[l.cat]||0)+l.p*l.q});
+ const bad=[];CATS.forEach(c=>{const s=sums[c.id];if(c.minSum>0&&s>0&&s<c.minSum)bad.push(tr('minof')+' «'+c.t[lang]+'»: '+money(c.minSum)+' ('+tr('have')+' '+money(Math.round(s*100)/100)+')')});
+ return bad;
+}
+async function downloadPdf(btn){`
 );
 
 // 10e. Плитки и картинки категорий: без белого фона, без обрезки фото, название под фото
@@ -219,6 +250,12 @@ replaceOnce(
   '.cap{position:static;color:#f4f4f4;padding:12px 8px 6px;font-size:16px;font-weight:600;line-height:1.25;text-align:center}'
 );
 
+// 10h. Предупреждение о мин. сумме в корзине
+replaceOnce(
+  '</table>\n <div class="form">',
+  '</table>${catMinViol().length?`<div class="note" style="color:#c0392b;font-weight:600">${catMinViol().join(\'<br>\')}</div>`:\'\'}<div class="form">'
+);
+
 // 11. Валюта RUB: кнопка в гейте + цены по id товара (без курсов)
 replaceOnce(
   '<button class="big" data-cur="EUR">EUR · €</button>',
@@ -228,9 +265,14 @@ replaceOnce(
   "const ci=()=>cur==='USD'?0:1,pk=(rub,k)=>P[rub][ci()][k+1],unit=rub=>pk(rub,-1);",
   "const ci=()=>({USD:0,EUR:1,RUB:2})[cur],pk=(id,k)=>P[id][ci()][k+1],unit=id=>pk(id,-1);"
 );
+replaceOnce('p:unit(it[2])', 'p:unit(it[3])');
+replaceOnce('({key:c.id+i,iid:it[3],', '({key:c.id+i,cat:c.id,iid:it[3],');
+replaceOnce(
+  "({id:c.slug,t:c.title,d:c.desc,items:",
+  "({id:c.slug,t:c.title,d:c.desc,minSum:c.minSum||0,items:"
+);
 replaceOnce('s+pk(l.rub,k)*l.q', 's+pk(l.iid,k)*l.q');
 replaceOnce('data-p="${it[2]}"', 'data-p="${it[3]}"');
-replaceOnce('${money(unit(fit[2]))}', '${money(unit(fit[3]))}');
 
 // 12. Шрифты: Mont (текст) + заголовки Intro/Mont
 replaceOnce(
@@ -294,6 +336,9 @@ replaceOnce(
 .sc i{display:block;height:100%;background:#111;border-radius:99px}
 .bm{background:#f4f4f4;border-radius:999px;padding:12px 18px;text-align:center;font-weight:600;color:#111;font-size:14px}
 .bm b{font-weight:800}
+.fdots{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;padding-right:2px}
+.fdot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.4);cursor:pointer}
+.fdot.on{background:#fff}
 @media(max-width:760px){#subw{bottom:16px}}
 @media print{body{background:#fff}`
 );
@@ -327,6 +372,8 @@ T.en.subT='Stay in touch';T.ru.subT='Будьте в курсе';
 T.en.subN='New products and wholesale offers – first in the box';T.ru.subN='Новинки и оптовые предложения — первыми в вашей почте.';
 T.ru.country='Город';
 T.ru.sub='от мастера — мастерам';T.en.sub='from master to masters';
+T.en.minof='Minimum order for';T.ru.minof='Минимальная сумма заказа';
+T.en.have='currently';T.ru.have='сейчас';
 T.en.subEmail='Your email';T.ru.subEmail='Ваш email';
 T.en.subBtn='Subscribe';T.ru.subBtn='Подписаться';
 T.en.subOk='You are subscribed!';T.ru.subOk='Вы подписаны!';

@@ -117,6 +117,9 @@ th,td{padding:8px 6px;border-bottom:1px dotted var(--line);text-align:left}th:no
 .sc i{display:block;height:100%;background:#111;border-radius:99px}
 .bm{background:#f4f4f4;border-radius:999px;padding:12px 18px;text-align:center;font-weight:600;color:#111;font-size:14px}
 .bm b{font-weight:800}
+.fdots{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;padding-right:2px}
+.fdot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.4);cursor:pointer}
+.fdot.on{background:#fff}
 @media(max-width:760px){#subw{bottom:16px}}
 @media print{body{background:#fff}body>*:not(#doc-print){display:none!important}#doc-print{display:block!important;--ink:#000;--bg:#fff;--line:#ccc;--mut:#555;color:#000}}
 #doc-print{display:none}
@@ -256,6 +259,8 @@ T.en.subT='Stay in touch';T.ru.subT='Будьте в курсе';
 T.en.subN='New products and wholesale offers – first in the box';T.ru.subN='Новинки и оптовые предложения — первыми в вашей почте.';
 T.ru.country='Город';
 T.ru.sub='от мастера — мастерам';T.en.sub='from master to masters';
+T.en.minof='Minimum order for';T.ru.minof='Минимальная сумма заказа';
+T.en.have='currently';T.ru.have='сейчас';
 T.en.subEmail='Your email';T.ru.subEmail='Ваш email';
 T.en.subBtn='Subscribe';T.ru.subBtn='Подписаться';
 T.en.subOk='You are subscribed!';T.ru.subOk='Вы подписаны!';
@@ -265,7 +270,7 @@ T.en.sending='Sending…';T.ru.sending='Отправляем…';
 function loadCatalog(){
  if(!catalogPromise)catalogPromise=fetch('/api/catalog').then(r=>r.json()).then(d=>{
   buildPricing(d);
-  CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id,it.isNew?1:0,it.article||'',it.color||'',it.image||'',it.priceUsd,it.priceEur])}));
+  CATS=d.categories.map(c=>({id:c.slug,t:c.title,d:c.desc,minSum:c.minSum||0,items:c.items.map(it=>[it.name.en,it.name.ru,it.priceRub,it.id,it.isNew?1:0,it.article||'',it.color||'',it.image||'',it.priceUsd,it.priceEur])}));
   for(const c of d.categories)if(c.image)IMG[c.slug]=c.image;
   SOCIAL=d.social||{};
   if(d.texts)for(const k in d.texts){if(!d.texts[k])continue;const v=k==='about'?d.texts[k].split(RegExp('\n\s*\n')):d.texts[k];T.en[k]=v;T.ru[k]=v}
@@ -279,6 +284,11 @@ function loadCatalog(){
   }
  });
  return catalogPromise;
+}
+function catMinViol(){
+ const sums={};calc().lines.forEach(l=>{sums[l.cat]=(sums[l.cat]||0)+l.p*l.q});
+ const bad=[];CATS.forEach(c=>{const s=sums[c.id];if(c.minSum>0&&s>0&&s<c.minSum)bad.push(tr('minof')+' «'+c.t[lang]+'»: '+money(c.minSum)+' ('+tr('have')+' '+money(Math.round(s*100)/100)+')')});
+ return bad;
 }
 async function downloadPdf(btn){
  if(!lastOrder)return;
@@ -315,7 +325,7 @@ const $=s=>document.querySelector(s),tr=k=>T[lang][k];
 const money=v=>new Intl.NumberFormat(LOCALE[lang],{style:'currency',currency:cur,minimumFractionDigits:0,maximumFractionDigits:2}).format(v);
 const ci=()=>({USD:0,EUR:1,RUB:2})[cur],pk=(id,k)=>P[id][ci()][k+1],unit=id=>pk(id,-1);
 const nm=i=>i[lang==='ru'?1:0];
-const flat=()=>CATS.flatMap(c=>c.items.map((it,i)=>({key:c.id+i,iid:it[3],name:nm(it),art:it[5]||'',rub:it[2],p:unit(it[2])})));
+const flat=()=>CATS.flatMap(c=>c.items.map((it,i)=>({key:c.id+i,cat:c.id,iid:it[3],name:nm(it),art:it[5]||'',rub:it[2],p:unit(it[3])})));
 function tier(sub){let k=-1;TIER_FROM[cur].forEach((v,i)=>{if(sub>=v)k=i});return k}
 function calc(){const lines=flat().filter(l=>cart[l.key]).map(l=>({...l,q:cart[l.key]}));
  const sub=lines.reduce((s,l)=>s+l.p*l.q,0),k=tier(sub),pct=k<0?0:TIER_PCT[k],tot=lines.reduce((s,l)=>s+pk(l.iid,k)*l.q,0),dsc=Math.round((sub-tot)*100)/100;
@@ -329,12 +339,22 @@ function build(){
  $('#wt').textContent=tr('wt');$('#wn').textContent=tr('wn');$('#wf').textContent=tr('wf');$('#foot').textContent=tr('foot');
  $('#tiers').innerHTML=TIER_FROM[cur].map((v,i)=>`<div><b>−${TIER_PCT[i]}%</b><span>${tr('from')} ${money(v)}</span></div>`).join('');
  $('#tiles').innerHTML=CATS.map(c=>`<a class="tile" href="#c-${c.id}"><img src="${IMG[c.id]}" alt=""><span class="cap"><b>${c.t[lang]}</b></span></a>`).join('');
- let featC=null,featI=0;
- CATS.forEach(c=>c.items.forEach((it,i)=>{if(it[4]&&!featC){featC=c;featI=i}}));
- if(!featC){featC=CATS[0];featI=0}
- const m=featC,fit=m.items[featI];
+ let feats=[];
+ CATS.forEach(c=>c.items.forEach((it,i)=>{if(it[4])feats.push({c,i})}));
+ if(!feats.length)feats.push({c:CATS[0],i:0});
  $('#feat').style.backgroundImage=`url(${IMG.tex})`;
- $('#feat').innerHTML=`<h2 class="h2">${tr('newH')}</h2><div class="cover"><img src="${fit[7]||IMG[m.id]}" alt=""></div><p class="fc">${fit[lang==='ru'?1:0]} · ${money(unit(fit[3]))}</p><button class="addp" data-d="1" data-k="${m.id}${featI}">+ ${tr('add')}</button>`;
+ window._featN=0;
+ window._renderFeat=n=>{window._featN=n;const f=feats[n%feats.length],m=f.c,fit=m.items[f.i];
+  const im=$('#feat .cover img');im.style.opacity=0;
+  setTimeout(()=>{im.src=fit[7]||IMG[m.id];im.style.opacity=1},250);
+  $('#feat .fc').textContent=`${fit[lang==='ru'?1:0]} · ${money(unit(fit[3]))}`;
+  $('#feat .addp').dataset.k=m.id+f.i;
+  document.querySelectorAll('#feat .fdot').forEach((d,x)=>d.classList.toggle('on',x===n%feats.length));};
+ $('#feat').innerHTML=`<h2 class="h2">${tr('newH')}</h2><div class="cover"><img alt="" style="transition:opacity .25s"></div><p class="fc"></p><button class="addp" data-d="1">+ ${tr('add')}</button>`+
+ (feats.length>1?`<div class="fdots">${feats.map((_,x)=>`<button class="fdot${x?'':' on'}" data-fn="${x}" aria-label="new ${x+1}"></button>`).join('')}</div>`:'');
+ window._renderFeat(0);
+ clearInterval(window._featT);
+ if(feats.length>1)window._featT=setInterval(()=>window._renderFeat(window._featN+1),4500);
  $('#tk2').innerHTML=`<h2 class="ser">${tr('tH')}</h2><p class="note">${tr('tN')}</p><div class="acts"><button class="btn" data-act="open">${tr('review')}</button></div>`;
  $('#open').textContent=tr('review');
  subTexts();
@@ -364,8 +384,7 @@ function renderCart(){
  $('#sheet').innerHTML=`<button class="x" id="cl" aria-label="Close">×</button><h2>${tr('yourorder')}</h2>`+
  (c.n?`<table><tr><th>${tr('item')}</th><th>${tr('qty')}</th><th>${tr('sum')}</th></tr>${c.lines.map(l=>`<tr><td>${l.name}</td><td>${l.q} × ${money(l.p)}</td><td>${money(Math.round(l.p*l.q*100)/100)}</td></tr>`).join('')}</table>
  <div class="prog"><i style="width:${prog}%"></i></div><div class="note">${hint}</div>
- <table class="tot"><tr><td>${tr('sub2')}</td><td>${money(c.sub)}</td></tr><tr><td>${tr('disc')} ${c.pct?'−'+c.pct+'%':'0%'}</td><td>${c.pct?'−'+money(c.dsc):'—'}</td></tr><tr class="g"><td class="g">${tr('total')}</td><td class="g">${money(Math.round(c.tot*100)/100)}</td></tr></table>
- <div class="form">${[['name',0],['company',0],['email',0],['phone',0],['country',1],['comment',1]].map(([f,w],i)=>`<${f==='comment'?'textarea rows="2"':'input'} class="${w?'w':''}" id="f_${f}" placeholder="${tr(f)}" value="${keep[i]}">${f==='comment'?keep[i]+'</textarea>':''}`).join('')}</div>
+ <table class="tot"><tr><td>${tr('sub2')}</td><td>${money(c.sub)}</td></tr><tr><td>${tr('disc')} ${c.pct?'−'+c.pct+'%':'0%'}</td><td>${c.pct?'−'+money(c.dsc):'—'}</td></tr><tr class="g"><td class="g">${tr('total')}</td><td class="g">${money(Math.round(c.tot*100)/100)}</td></tr></table>${catMinViol().length?`<div class="note" style="color:#c0392b;font-weight:600">${catMinViol().join('<br>')}</div>`:''}<div class="form">${[['name',0],['company',0],['email',0],['phone',0],['country',1],['comment',1]].map(([f,w],i)=>`<${f==='comment'?'textarea rows="2"':'input'} class="${w?'w':''}" id="f_${f}" placeholder="${tr(f)}" value="${keep[i]}">${f==='comment'?keep[i]+'</textarea>':''}`).join('')}</div>
  <div class="acts"><button class="btn" id="mk">${tr('make')}</button></div>`:`<p class="empty">${tr('empty')}</p>`);
 }
 function docText(){
@@ -401,9 +420,13 @@ document.addEventListener('click',e=>{
  else if(t.dataset.act==='reset'){cart={};$('#app').hidden=true;$('#bar').hidden=true;$('#g1').hidden=false}
  else if((t.id==='open'||t.dataset.act==='open'))openM();
  else if(t.id==='cl')closeM();
- else if(t.id==='mk'){const v=id=>$('#f_'+id).value.trim();if(!v('name')||!(v('email')||v('phone'))){alert(tr('req'));return}renderDoc()}
+ else if(t.id==='mk'){const v=id=>$('#f_'+id).value.trim();
+  if(!v('name')||!(v('email')||v('phone'))){alert(tr('req'));return}
+  const bad=catMinViol();if(bad.length){alert(bad.join('\n'));return}
+  renderDoc()}
  else if(t.id==='bk')renderCart();
  else if(t.id==='send')sendOrder(t);
+ else if(t.dataset.fn!==undefined&&window._renderFeat){window._renderFeat(+t.dataset.fn)}
  else if(t.id==='cp'){navigator.clipboard&&navigator.clipboard.writeText($('#sheet').dataset.text).then(()=>{t.textContent=tr('copied')}).catch(()=>{})}
  else if(t.id==='dl')downloadPdf(t);
  else if(t.id==='pr')window.print();

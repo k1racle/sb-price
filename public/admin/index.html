@@ -202,22 +202,23 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
 // ===== каталог =====
 async function loadCatalog(){
   const {categories}=await api('/api/admin/catalog');
-  // блок «Новинка»
+  // блок «Новинка» (может быть несколько — на сайте карусель)
   let feat=null;
-  const opts=[];
+  const opts=[];const chips=[];
   for(const c of categories)for(const it of c.items){
-    opts.push(`<option value="${it.id}"${it.isNew?' selected':''}>${esc(c.title[SITE_LANG||'ru']||c.title.ru)} — ${esc(it.name[SITE_LANG||'ru']||it.name.ru)}</option>`);
-    if(it.isNew)feat=it;
+    opts.push(`<option value="${it.id}">${esc(c.title[SITE_LANG||'ru']||c.title.ru)} — ${esc(it.name[SITE_LANG||'ru']||it.name.ru)}</option>`);
+    if(it.isNew){chips.push(`<span style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px">${esc(it.name[SITE_LANG||'ru']||it.name.ru)}<button data-featoff="${it.id}" title="Убрать">×</button></span>`);feat=it;}
   }
   $('#featcard').innerHTML=`
   <div class="card">
-    <h2>Новинка (блок на главной)</h2>
+    <h2>Новинки (карусель на главной)</h2>
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
       <img class="thumb" src="${feat&&feat.image?'/uploads/'+feat.image:''}" onerror="this.style.visibility='hidden'" style="visibility:${feat&&feat.image?'visible':'hidden'}">
-      <select id="featitem" style="flex:1;min-width:220px">${opts.join('')}</select>
-      <label class="upl" style="padding:9px 14px">Картинка новинки…<input type="file" id="featimg" accept="image/*" style="display:none"></label>
+      <select id="featadd" style="flex:1;min-width:220px"><option value="">— добавить новинку —</option>${opts.join('')}</select>
+      <label class="upl" style="padding:9px 14px">Картинка первой новинки…<input type="file" id="featimg" accept="image/*" style="display:none"></label>
     </div>
-    <p class="mut">Название и цена на сайте берутся из выбранного товара. Картинка показывается в блоке «Новинка»; если не загружена — используется картинка категории.</p>
+    ${chips.length?`<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${chips.join('')}</div>`:'<p class="mut" style="margin-top:10px">Новинок нет — выберите товар из списка выше.</p>'}
+    <p class="mut">Название и цена на сайте берутся из выбранных товаров. Картинка берётся у каждой новинки; если не загружена — картинка категории. Кнопка 📷 загружает фото первой новинке из списка.</p>
   </div>`;
   $('#cats').innerHTML=categories.map(c=>`
   <div class="card" data-cat="${c.id}">
@@ -240,7 +241,7 @@ async function loadCatalog(){
           <button data-act="savecat">Сохранить</button>
           <label style="margin:0"><input type="file" accept="image/*" data-act="img" style="display:none"><span class="mut" style="border:1px solid var(--line);border-radius:6px;padding:7px 14px;cursor:pointer">Картинка…</span></label>
           <button class="danger" data-act="delcat">Удалить категорию</button>
-          <span style="margin-left:auto;display:flex;align-items:center;gap:6px"><span class="mut">Порядок на странице:</span><input data-f="sort" value="${c.sort||0}" style="width:64px"></span>
+          <span style="margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="mut">Порядок:</span><input data-f="sort" value="${c.sort||0}" style="width:64px"><span class="mut">Мин. сумма по категории (в валюте сайта, 0 — без ограничения):</span><input data-f="min_sum" value="${c.minSum||0}" style="width:90px"></span>
         </div>
       </div>
     </div>
@@ -275,17 +276,24 @@ async function loadCatalog(){
   document.querySelectorAll('#cats input[data-f="color"]').forEach(paintSw);
 }
 
-// ===== блок «Новинка» =====
+// ===== блок «Новинки» =====
 $('#featcard').addEventListener('change',async e=>{
-  if(e.target.id==='featitem'){
+  if(e.target.id==='featadd'&&e.target.value){
     await api('/api/admin/items/'+e.target.value+'/feature',{method:'POST'});
-    loadCatalog();flash('catmsg','Новинка обновлена');
+    loadCatalog();flash('catmsg','Новинки обновлены');
   }
   if(e.target.id==='featimg'&&e.target.files[0]){
+    const firstNew=$('#featcard [data-featoff]');
+    if(!firstNew){alert('Сначала добавьте новинку из списка');return}
     const fd=new FormData();fd.append('image',e.target.files[0]);
-    await api('/api/admin/items/'+$('#featitem').value+'/image',{method:'POST',body:fd});
-    loadCatalog();flash('catmsg','Картинка новинки загружена');
+    await api('/api/admin/items/'+firstNew.dataset.featoff+'/image',{method:'POST',body:fd});
+    loadCatalog();flash('catmsg','Картинка загружена');
   }
+});
+$('#featcard').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-featoff]');if(!b)return;
+  await api('/api/admin/items/'+b.dataset.featoff+'/feature',{method:'POST'});
+  loadCatalog();flash('catmsg','Новинка убрана');
 });
 
 $('#cats').addEventListener('click',async e=>{

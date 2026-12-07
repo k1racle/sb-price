@@ -17,7 +17,7 @@ const multer = require('multer');
 const { db, getCatalog, getSettings, getSetting, setSetting, DEFAULT_SETTINGS } = require('./src/db');
 const { ensureSeeded } = require('./src/seed');
 const { getTextOverrides, getEditableFields, saveTexts } = require('./src/texts');
-const { getPricing, computeOrder } = require('./src/pricing');
+const { getPricing, computeOrder, priceFor } = require('./src/pricing');
 const { generateOrderPdf, generatePricePdf, PDF_DIR } = require('./src/pdf');
 const { sendToManager, sendTelegramText, sendMaxText, sendEmailText, proxiedFetch, tgProxy } = require('./src/send');
 
@@ -114,6 +114,7 @@ function buildOrderLines(items, lang) {
       name: (lang === 'ru' ? row.name_ru : row.name_en) || row.name_ru || row.name_en,
       article: row.article || '',
       priceUsd: row.price_usd,
+      catId: row.category_id,
       priceEur: row.price_eur,
       qty,
       priceRub: row.price_rub,
@@ -158,6 +159,21 @@ app.post('/api/order', async (req, res) => {
 
     const lines = buildOrderLines(items, lang);
     if (!lines.length) return res.status(400).json({ ok: false, error: 'empty order' });
+
+    // минимальная сумма по категориям
+    const pricing0 = getPricing();
+    const catRow = db.prepare('SELECT id, min_sum, title_ru, title_en FROM categories WHERE id = ?');
+    const catSums = {};
+    for (const l of lines) {
+      catSums[l.catId] = (catSums[l.catId] || 0) + priceFor(currency === 'USD' ? l.priceUsd : currency === 'EUR' ? l.priceEur : l.priceRub, -1, pricing0) * l.qty;
+    }
+    for (const cid of Object.keys(catSums)) {
+      const c = catRow.get(Number(cid));
+      if (c && c.min_sum > 0 && catSums[cid] > 0 && catSums[cid] < c.min_sum) {
+        const nm0 = lang === 'ru' ? c.title_ru : c.title_en;
+        return res.status(400).json({ ok: false, error: 'min order: ' + nm0 + ' ' + c.min_sum });
+      }
+    }
 
     const pricing = getPricing();
     const order = computeOrder(lines, currency, pricing);
@@ -261,10 +277,16 @@ app.post('/api/admin/categories', requireAuth, (req, res) => {
 
 app.put('/api/admin/categories/:id', requireAuth, (req, res) => {
   const b = req.body || {};
-  const r = db.prepare(
-    'UPDATE categories SET title_en=?, title_ru=?, desc_en=?, desc_ru=?, sort=? WHERE id=?'
-  ).run(str(b.title_en), str(b.title_ru), str(b.desc_en), str(b.desc_ru), Number(b.sort) || 0, req.params.id);
-  if (!r.changes) return res.status(404).json({ ok: false, error: 'not found' });
+  const ex = db.prepare('SELECT * FROM categories WHERE id = ?').get(req.params.id);
+  if (!ex) return res.status(404).json({ ok: false, error: 'not found' });
+  db.prepare(
+    'UPDATE categories SET title_en=?, title_ru=?, desc_en=?, desc_ru=?, sort=?, min_sum=? WHERE id=?'
+  ).run(
+    str(b.title_en), str(b.title_ru), str(b.desc_en), str(b.desc_ru),
+    Number(b.sort) || 0,
+    b.min_sum !== undefined ? Number(b.min_sum) || 0 : ex.min_sum,
+    req.params.id
+  );
   res.json({ ok: true });
 });
 
@@ -316,13 +338,12 @@ app.delete('/api/admin/items/:id', requireAuth, (req, res) => {
   res.json({ ok: true });
 });
 
-// назначить товар «новинкой» (единственной)
+// переключить флаг «новинка» у товара (может быть несколько — карусель)
 app.post('/api/admin/items/:id/feature', requireAuth, (req, res) => {
-  const item = db.prepare('SELECT id FROM items WHERE id = ?').get(req.params.id);
+  const item = db.prepare('SELECT id, is_new FROM items WHERE id = ?').get(req.params.id);
   if (!item) return res.status(404).json({ ok: false, error: 'not found' });
-  db.exec('UPDATE items SET is_new = 0');
-  db.prepare('UPDATE items SET is_new = 1 WHERE id = ?').run(req.params.id);
-  res.json({ ok: true });
+  db.prepare('UPDATE items SET is_new = ? WHERE id = ?').run(item.is_new ? 0 : 1, req.params.id);
+  res.json({ ok: true, isNew: item.is_new ? 0 : 1 });
 });
 
 // картинка товара (для блока «Новинка»)
