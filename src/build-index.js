@@ -99,9 +99,10 @@ replaceOnce(
   const im=$('#feat .cover img');im.style.opacity=0;
   setTimeout(()=>{im.src=fit[7]||IMG[m.id];im.style.opacity=1},250);
   $('#feat .fc').textContent=\`\${fit[lang==='ru'?1:0]} · \${money(unit(fit[3]))}\`;
-  $('#feat .addp').dataset.k=m.id+f.i;
+  $('#feat .fstep').querySelectorAll('button').forEach(b=>b.dataset.k=m.id+f.i);
+  const fq=$('#feat .fq');fq.dataset.q=m.id+f.i;fq.value=cart[m.id+f.i]||0;
   document.querySelectorAll('#feat .fdot').forEach((d,x)=>d.classList.toggle('on',x===n%feats.length));};
- $('#feat').innerHTML=\`<h2 class="h2">\${tr('newH')}</h2><div class="cover"><img alt="" style="transition:opacity .25s"></div><p class="fc"></p><button class="addp" data-d="1">+ \${tr('add')}</button>\`+
+ $('#feat').innerHTML=\`<h2 class="h2">\${tr('newH')}</h2><div class="cover"><img alt="" style="transition:opacity .25s"></div><p class="fc"></p><div class="step fstep"><button data-d="-1" aria-label="−">−</button><input class="qin fq" value="0" inputmode="numeric" autocomplete="off"><button data-d="1" aria-label="+">+</button></div>\`+
  (feats.length>1?\`<div class="fdots">\${feats.map((_,x)=>\`<button class="fdot\${x?'':' on'}" data-fn="\${x}" aria-label="new \${x+1}"></button>\`).join('')}</div>\`:'');
  window._renderFeat(0);
  clearInterval(window._featT);
@@ -354,6 +355,8 @@ replaceOnce(
 .fdot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.4);cursor:pointer}
 .fdot.on{background:#fff}
 .bnote{display:block;font-size:11px;font-style:normal;font-weight:600;opacity:.75;margin-top:3px;line-height:1.25}
+.fstep{margin:16px 0 0 auto;width:150px}
+.fstep button{width:38px}
 @media(max-width:760px){#subw{bottom:16px}}
 @media print{body{background:#fff}`
 );
@@ -486,7 +489,7 @@ replaceOnce(
 );
 replaceOnce(
   "document.querySelectorAll('[data-q]').forEach(e=>{const q=cart[e.dataset.q]||0;e.textContent=q;e.closest('.row').classList.toggle('on',q>0)});",
-  "document.querySelectorAll('[data-q]').forEach(e=>{const q=cart[e.dataset.q]||0;if(e.tagName==='INPUT'){if(document.activeElement!==e)e.value=q}else e.textContent=q;e.closest('.row').classList.toggle('on',q>0)});"
+  "document.querySelectorAll('[data-q]').forEach(e=>{const q=cart[e.dataset.q]||0;if(e.tagName==='INPUT'){if(document.activeElement!==e)e.value=q}else e.textContent=q;const rw=e.closest('.row');if(rw)rw.classList.toggle('on',q>0)});"
 );
 replaceOnce(
   '.step span{min-width:24px;text-align:center;font-weight:700}',
