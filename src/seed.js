@@ -72,10 +72,38 @@ function seed(force = false) {
   return true;
 }
 
+// Применение USD/EUR цен из catalog-data.json к существующей базе по артикулам.
+// Не трогает ничего, кроме price_usd/price_eur. Запускается один раз на fx_version.
+function applyFxPrices() {
+  const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+  const ver = String(data.fx_version || 0);
+  if (!data.fx_version || getSetting('fx_prices_version') === ver) return false;
+  const upd = db.prepare('UPDATE items SET price_usd = ?, price_eur = ? WHERE article = ?');
+  let n = 0;
+  db.exec('BEGIN');
+  try {
+    for (const c of data.categories) {
+      for (const it of c.items) {
+        if (!it.article) continue;
+        const r = upd.run(it.price_usd || 0, it.price_eur || 0, it.article);
+        n += r.changes;
+      }
+    }
+    db.exec('COMMIT');
+  } catch (e) {
+    db.exec('ROLLBACK');
+    throw e;
+  }
+  setSetting('fx_prices_version', ver);
+  console.log(`FX prices applied v${ver}: ${n} items`);
+  return true;
+}
+
 // вызывается при старте сервера: пересиживает каталог, если версия данных изменилась
 function ensureSeeded() {
-  if (getSetting('data_version') !== DATA_VERSION) return seed(true);
-  return seed(false); // пустая база
+  const done = getSetting('data_version') !== DATA_VERSION ? seed(true) : seed(false);
+  applyFxPrices();
+  return done;
 }
 
 if (require.main === module) {
