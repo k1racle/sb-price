@@ -310,11 +310,11 @@ replaceOnce(
 );
 replaceOnce(
   '.wm{font-family:Unbounded,Inter,sans-serif;',
-  '.wm{font-family:Intro,Mont,Unbounded,Inter,sans-serif;'
+  '.wm{font-family:Mont,Unbounded,Inter,sans-serif;'
 );
 replaceOnce(
   '.logo{font-weight:400;',
-  '.logo{font-family:Intro,Mont,Unbounded,Inter,sans-serif;font-weight:400;'
+  '.logo{font-family:Mont,Unbounded,Inter,sans-serif;font-weight:400;'
 );
 
 // 13. Виджет подписки: CSS
@@ -347,14 +347,14 @@ replaceOnce(
 .sw{display:inline-block;width:24px;height:24px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.18);object-fit:cover}
 .bp{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:22px;color:#111;letter-spacing:-.02em}
 .bp em{display:none}
-#bw .sc{height:6px;background:rgba(255,255,255,.55);border-radius:99px;overflow:hidden;margin:12px 0 22px!important}
+#bw .sc{height:6px;background:rgba(255,255,255,.55);border-radius:99px;overflow:hidden;margin:10px 0 14px!important}
 #bw .sc i{display:block;height:100%;background:#111;border-radius:99px}
-#bw .bm{background:#f4f4f4;border-radius:999px;padding:12px 18px;text-align:center;font-weight:600;color:#111;font-size:14px;margin-top:12px!important}
+#bw .bm{background:#f4f4f4;border-radius:999px;padding:12px 18px;text-align:center;font-weight:600;color:#111;font-size:14px;margin-top:8px!important}
 .bm b{font-weight:800}
 .fdots{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;padding-right:2px}
 .fdot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.4);cursor:pointer}
 .fdot.on{background:#fff}
-.foot .wm{font-family:Intro,Mont,Unbounded,Inter,sans-serif}
+.foot .wm{font-family:Mont,Unbounded,Inter,sans-serif}
 .bnote{display:block;font-size:11px;font-style:normal;font-weight:600;opacity:.75;margin-top:3px;line-height:1.25}
 .fstep{margin:16px 0 0 auto;width:150px}
 .fstep button{width:38px}
