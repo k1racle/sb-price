@@ -302,11 +302,11 @@ replaceOnce(
 );
 replaceOnce(
   'font:400 16px/1.55 Inter,system-ui,Arial,sans-serif',
-  'font:400 16px/1.55 Mont,Inter,system-ui,Arial,sans-serif'
+  'font:400 16px/1.55 Inter,system-ui,Arial,sans-serif'
 );
 replaceOnce(
   '.h2{font-weight:800;',
-  ".h2{font-family:Intro,Mont,Unbounded,Inter,sans-serif;font-weight:800;"
+  ".h2{font-family:Intro,Inter,system-ui,sans-serif;font-weight:800;"
 );
 replaceOnce(
   '.wm{font-family:Unbounded,Inter,sans-serif;',
@@ -327,7 +327,7 @@ replaceOnce(
 #subbtn:after{content:"";position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#f4f4f4;animation:subpulse 2s infinite}
 @keyframes subpulse{0%,100%{opacity:1}50%{opacity:.3}}
 #subpop{position:absolute;left:0;bottom:64px;width:340px;max-width:calc(100vw - 32px);background:#121212;border:1px solid #2e2e30;border-radius:20px;padding:26px 24px;box-shadow:0 16px 48px rgba(0,0,0,.6);color:#f4f4f4}
-#subpop h3{margin:0 0 8px;font-family:Intro,Mont,Unbounded,Inter,sans-serif;font-weight:800;font-size:clamp(26px,8vw,34px);letter-spacing:-.02em;line-height:.95;text-transform:uppercase}
+#subpop h3{margin:0 0 8px;font-family:Intro,Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(26px,8vw,34px);letter-spacing:-.02em;line-height:.95;text-transform:uppercase}
 #subpop p{margin:0 0 18px;font-size:14px;color:#c9c9cc}
 #subpop .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#9b9b9d;font-size:22px;padding:4px;line-height:1}
 .subrow{display:flex;gap:10px}
