@@ -476,14 +476,10 @@ $('#subgo').onclick=async()=>{
 };`
 );
 
-// 17. Количество — поле ввода, а не только +/−; нумерация позиций сквозная
-replaceOnce(
-  "$('#catalog').innerHTML=CATS.map(c=>",
-  "let n=0;$('#catalog').innerHTML=CATS.map(c=>"
-);
+// 17. Количество — поле ввода, а не только +/−
 replaceOnce(
   '<div class="row" data-row="${c.id+i}"><div>${nm(it)}</div>',
-  `<div class="row" data-row="\${c.id+i}"><div class="nmcell"><span class="num">\${++n}</span>\${it[6]?colorSw(it[6]):''}<div>\${nm(it)}\${it[5]?'<span class="art">'+it[5]+'</span>':''}</div></div>`
+  `<div class="row" data-row="\${c.id+i}"><div class="nmcell">\${it[6]?colorSw(it[6]):''}<div>\${nm(it)}\${it[5]?'<span class="art">'+it[5]+'</span>':''}</div></div>`
 );
 replaceOnce(
   '<tr><td>${l.name}</td><td>${l.q}</td><td>${money(l.p)}</td>',

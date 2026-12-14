@@ -104,10 +104,10 @@ async function generateOrderPdf({ order, contact, lang, currency, orderRef }) {
   tableRow(doc, [t.item, t.qty, t.priceCol, t.sum], cols, { bold: true });
   doc.moveTo(50, doc.y).lineTo(545, doc.y).lineWidth(0.5).strokeColor('#999').stroke();
   doc.moveDown(0.3);
-  for (const l of order.lines) {
-    tableRow(doc, [l.name, String(l.qty), money(l.unit, currency, lang), money(l.sum, currency, lang)], cols);
+  order.lines.forEach((l, i) => {
+    tableRow(doc, [`${i + 1}. ${l.name}`, String(l.qty), money(l.unit, currency, lang), money(l.sum, currency, lang)], cols);
     if (l.article) tableRow(doc, [l.article, '', '', ''], cols, { size: 8, color: '#666' });
-  }
+  });
   doc.moveDown(0.3);
   doc.moveTo(50, doc.y).lineTo(545, doc.y).lineWidth(0.5).strokeColor('#999').stroke();
   doc.moveDown(0.4);
