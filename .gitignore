@@ -3,3 +3,6 @@ data/
 .env
 public/uploads/
 *.log
+
+# артефакты
+SARKISIAN-*.pdf
