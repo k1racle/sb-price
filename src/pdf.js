@@ -68,9 +68,9 @@ function ensureSpace(doc, need) {
 }
 
 // cols: [{x, w, align}]
-function tableRow(doc, cells, cols, { bold = false, size = 9, gap = 4 } = {}) {
+function tableRow(doc, cells, cols, { bold = false, size = 9, gap = 4, color = '#111' } = {}) {
   const font = bold ? 'bold' : 'reg';
-  doc.font(font).fontSize(size).fillColor('#111');
+  doc.font(font).fontSize(size).fillColor(color);
   let maxH = 0;
   cells.forEach((cell, i) => {
     const h = doc.heightOfString(String(cell), { width: cols[i].w, align: cols[i].align });
@@ -105,8 +105,8 @@ async function generateOrderPdf({ order, contact, lang, currency, orderRef }) {
   doc.moveTo(50, doc.y).lineTo(545, doc.y).lineWidth(0.5).strokeColor('#999').stroke();
   doc.moveDown(0.3);
   for (const l of order.lines) {
-    const nm = l.article ? `${l.name} · ${l.article}` : l.name;
-    tableRow(doc, [nm, String(l.qty), money(l.unit, currency, lang), money(l.sum, currency, lang)], cols);
+    tableRow(doc, [l.name, String(l.qty), money(l.unit, currency, lang), money(l.sum, currency, lang)], cols);
+    if (l.article) tableRow(doc, [l.article, '', '', ''], cols, { size: 8, color: '#666' });
   }
   doc.moveDown(0.3);
   doc.moveTo(50, doc.y).lineTo(545, doc.y).lineWidth(0.5).strokeColor('#999').stroke();
