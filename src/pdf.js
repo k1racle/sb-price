@@ -71,13 +71,13 @@ function ensureSpace(doc, need) {
 function tableRow(doc, cells, cols, { bold = false, size = 9, gap = 4 } = {}) {
   const font = bold ? 'bold' : 'reg';
   doc.font(font).fontSize(size).fillColor('#111');
-  const y = doc.y;
   let maxH = 0;
   cells.forEach((cell, i) => {
     const h = doc.heightOfString(String(cell), { width: cols[i].w, align: cols[i].align });
     maxH = Math.max(maxH, h);
   });
   ensureSpace(doc, maxH + gap);
+  const y = doc.y; // берём y ПОСЛЕ возможной пагинации, иначе pdfkit добавит ещё одну страницу сам
   cells.forEach((cell, i) => {
     doc.text(String(cell), cols[i].x, y, { width: cols[i].w, align: cols[i].align });
   });
