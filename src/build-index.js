@@ -476,10 +476,14 @@ $('#subgo').onclick=async()=>{
 };`
 );
 
-// 17. Количество — поле ввода, а не только +/−
+// 17. Количество — поле ввода, а не только +/−; нумерация позиций сквозная
+replaceOnce(
+  "$('#catalog').innerHTML=CATS.map(c=>",
+  "let n=0;$('#catalog').innerHTML=CATS.map(c=>"
+);
 replaceOnce(
   '<div class="row" data-row="${c.id+i}"><div>${nm(it)}</div>',
-  `<div class="row" data-row="\${c.id+i}"><div class="nmcell">\${it[6]?colorSw(it[6]):''}<div>\${nm(it)}\${it[5]?'<span class="art">'+it[5]+'</span>':''}</div></div>`
+  `<div class="row" data-row="\${c.id+i}"><div class="nmcell"><span class="num">\${++n}</span>\${it[6]?colorSw(it[6]):''}<div>\${nm(it)}\${it[5]?'<span class="art">'+it[5]+'</span>':''}</div></div>`
 );
 replaceOnce(
   '<tr><td>${l.name}</td><td>${l.q}</td><td>${money(l.p)}</td>',
@@ -495,7 +499,7 @@ replaceOnce(
 );
 replaceOnce(
   '.step span{min-width:24px;text-align:center;font-weight:700}',
-  '.step span{min-width:24px;text-align:center;font-weight:700}.qin{width:44px;border:0;background:none;text-align:center;font:inherit;font-weight:700;color:#111;padding:0;-moz-appearance:textfield}.qin:focus{outline:none;background:#e8f0fb;border-radius:4px}.art{display:block;font-size:11px;color:var(--mut);font-weight:400;letter-spacing:.03em;margin-top:2px}'
+  '.step span{min-width:24px;text-align:center;font-weight:700}.qin{width:44px;border:0;background:none;text-align:center;font:inherit;font-weight:700;color:#111;padding:0;-moz-appearance:textfield}.qin:focus{outline:none;background:#e8f0fb;border-radius:4px}.art{display:block;font-size:11px;color:var(--mut);font-weight:400;letter-spacing:.03em;margin-top:2px}.num{flex:none;font-size:12px;color:var(--mut);font-weight:500;min-width:28px}'
 );
 replaceOnce(
   "$('#subgo').onclick=async()=>{",
@@ -554,6 +558,14 @@ replaceOnce(
   "if(t.dataset.lang){lang=t.dataset.lang;$('#g1').hidden=true;$('#g2').hidden=false;$('#g2t').textContent=tr('cur')}",
   "if(t.dataset.lang){lang=t.dataset.lang;$('#g1').hidden=true;$('#g2').hidden=false;$('#g2t').textContent=tr('cur');document.querySelectorAll('.gsub').forEach(e=>e.textContent=tr('sub'))}"
 );
+
+// 19. Мобильная вёрстка: градации по 2, таблица корзины без переполнения
+replaceOnce('.tiers{grid-template-columns:repeat(3,1fr)}', '.tiers{grid-template-columns:1fr 1fr}');
+replaceOnce(
+  '.sheet{padding:20px 14px}',
+  '.sheet{padding:20px 14px}.sheet table{table-layout:fixed;width:100%}.sheet td,.sheet th{overflow-wrap:anywhere}'
+);
+
 
 fs.writeFileSync(OUT, html);
 console.log('public/index.html written:', html.length, 'bytes');
